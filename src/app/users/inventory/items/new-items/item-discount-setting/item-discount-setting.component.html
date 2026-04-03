@@ -1,0 +1,132 @@
+<div class="card card-theme card-forms">
+    <div class="card-body p-0">
+        <div class="row" [formGroup]="discountSettingFG">
+            <div class="col-xl-10">
+                <div class="inner-title-wrapper">
+                    <div class="inner-title-left">
+                        <div class="inner-title-text">
+                            <h6 class="">Discount Setting</h6>
+                        </div>
+                    </div>
+                    <div class="inner-title-rigth">
+                    </div>
+                </div>
+                <div class="table-responsive" formArrayName="setting">
+                    <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                            <tr>
+                                <th>Order Qty From</th>
+                                <th>Order Qty To</th>
+                                <th>Discount %</th>
+                                <th class="text-center">Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- <tr *ngFor="let item of [1,2,3,4]">
+                                <td>200</td>
+                                <td>500</td>
+                                <td>10</td>
+                                <td class="tbl-action">
+                                    <div class="tbl-action-group">
+                                        <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                                            data-bs-target="#DiscountdeleteModal" ngbTooltip="Delete" placement="bottom"
+                                            container="body" triggers="hover">
+                                            <i class="th th-outline-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr> -->
+                            <tr class="tbl-add-row" *ngFor="let contact of setting.controls; index as i"
+                                [formGroupName]="i">
+                                <td class="">
+                                    <div class="form-group"
+                                        [ngClass]="{'form-error': (contact.get('orderQtyFrom').invalid && contact.get('orderQtyFrom').touched) || (contact.hasError('discount') && (contact.get('orderQtyTo').touched || contact.get('orderQtyFrom').touched))}">
+                                        <input mask="0*" [maxlength]="utilsService.validationService.MAX_20"
+                                            [(ngModel)]="discountSettingList[i].orderQtyFrom"
+                                            formControlName="orderQtyFrom" type="text" class="form-control"
+                                            placeholder="Qty From">
+                                    </div>
+                                </td>
+                                <td class="">
+                                    <div class="form-group"
+                                        [ngClass]="{'form-error': (contact.get('orderQtyTo').invalid && contact.get('orderQtyTo').touched) || (contact.hasError('discount') && (contact.get('orderQtyTo').touched || contact.get('orderQtyFrom').touched))}">
+                                        <input mask="0*" [maxlength]="utilsService.validationService.MAX_20"
+                                            [(ngModel)]="discountSettingList[i].orderQtyTo" formControlName="orderQtyTo"
+                                            type="text" class="form-control" placeholder="Qty To">
+                                    </div>
+                                </td>
+                                <td class="">
+                                    <div class="form-group"
+                                        [ngClass]="{'form-error': contact.get('discount').invalid && contact.get('discount').touched}">
+                                        <input mask="separator.3" thousandSeparator="" [maxlength]="utilsService.validationService.MAX_10"
+                                            [(ngModel)]="discountSettingList[i].discount" formControlName="discount"
+                                            type="text" class="form-control" placeholder="Enter Discount %">
+                                    </div>
+                                </td>
+                                <td class="tbl-action">
+                                    <div class="tbl-action-group">
+                                        <button (click)="openRemoveModal(i)"
+                                            class="btn btn-xs btn-light-danger btn-icon"
+                                            ngbTooltip="Remove Discount Setting" placement="bottom" container="body"
+                                            triggers="hover">
+                                            <i class="th th-outline-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(discountSettingList)">
+                                <td colspan="20" class="text-center">
+                                    <span
+                                        class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="tbl-add-new">
+                                <td colspan="100">
+                                    <button (click)="addSetting.emit()"
+                                        class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                                            class="th-bold-add-circle"></i>
+                                        Add New Row
+                                    </button>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ---------------------------- Delete Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="DiscountdeleteModal" tabindex="-1"
+    aria-labelledby="DiscountdeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{"SelectedRecords"}}</b> Discount Setting.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ---------------------------- Delete Modal ----------------------------- -->

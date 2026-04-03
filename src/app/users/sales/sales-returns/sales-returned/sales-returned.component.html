@@ -1,0 +1,227 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder"></i>
+        <input type="text" class="form-control" placeholder="Search by Bill No">
+      </div>
+    </div>
+    <div class="form-group form-group-sm">
+      <div class="form-group-icon-end">
+        <i class="th th-outline-calendar"></i>
+        <input type="text" class="form-control" placeholder="Select Date">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <ng-select placeholder="Customer" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+        bindValue="id" [(ngModel)]="selectedDemo1">
+      </ng-select>
+    </div>
+    <div class="form-group form-group-sm">
+      <input type="text" class="form-control" placeholder="Price From">
+    </div>
+    <div class="form-group form-group-sm">
+      <input type="text" class="form-control" placeholder="Price To">
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+    <app-table-column-filter-dropdown />
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table-theme table-hover table table-bordered tbl-collapse table-sticky">
+        <thead class="border-less">
+          <tr>
+            <th>Bill No</th>
+            <th>Sale Type</th>
+            <th>Payment Term</th>
+            <th>Customer Name</th>
+            <th>Return Date</th>
+            <th>Order Total</th>
+            <th>Returned Total</th>
+            <th>Order Note</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let item of [1,2,3,4,5]">
+            <tr>
+              <td class="tbl-bold">5455</td>
+              <td>Import</td>
+              <td>COD</td>
+              <td>
+                <p class="mb-0">Nilesh</p>
+                <p class="mb-0">+91 9858548541</p>
+              </td>
+              <td>06/12/2024</td>
+              <td>3500</td>
+              <td>2500</td>
+              <td>dfgh sdfhsdfj</td>
+              <td class="tbl-action">
+                <div class="tbl-action-group justify-content-start">
+                  <button class="btn btn-xs btn-light-white btn-icon-text" ngbTooltip="Tooltip" placement="bottom"
+                    container="body" triggers="hover">
+                    <i class="th th-outline-attach-circle"></i> 2
+                  </button>
+                  <button class="btn btn-xs btn-link btn-icon text-color collapse-arrow collapsed"
+                    data-bs-toggle="collapse" data-bs-target="#collapseHierarchyLevel1" aria-expanded="false"
+                    aria-controls="collapseHierarchyLevel1"><i class="th th-outline-arrow-right-3"></i></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="collapse tr-hierarchy-collapse" id="collapseHierarchyLevel1">
+              <td colspan="100">
+                <div class="table-responsive">
+                  <table class="table-theme table-hover table table-bordered">
+                    <thead class="border-less">
+                      <tr>
+                        <th>Item Details</th>
+                        <th>Order Carton</th>
+                        <th>PCS/Carton</th>
+                        <th>Total Carton Qty</th>
+                        <th>Loose Qty</th>
+                        <th>Total Qty<br />(Carton+Loose)</th>
+                        <th>Returned Carton</th>
+                        <th>Returned Loose <br />Qty</th>
+                        <th>Total Returned <br />Qty <br />(Carton+Loose)</th>
+                        <th>Location</th>
+                        <th>Price of Returned <br />Item</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of [1,2,3]">
+                        <td class="tbl-user">
+                          <div class="tbl-user-checkbox-srno">
+                            <div class="tbl-user-wrapper">
+                              <div class="tbl-user-image">
+                                <img src="assets/images/dummy-product.png" alt="valamji">
+                              </div>
+                              <div class="tbl-user-text">
+                                <p>Ink Pen</p>
+                                <span>SKU #58545854585</span>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="form-group">
+                            <input type="text" placeholder="Enter Returned Carton" value="15" class="form-control">
+                          </div>
+                        </td>
+                        <td>750</td>
+                        <td>750</td>
+                        <td>750</td>
+                        <td>750</td>
+                        <td>50</td>
+                        <td>50</td>
+                        <td>50</td>
+                        <td>A-11</td>
+                        <td>50</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+          <tr class="tbl-bg-secondary-two">
+            <td class="tbl-bold">5455</td>
+            <td>Import</td>
+            <td>COD</td>
+            <td>
+              <p class="mb-0">Nilesh</p>
+              <p class="mb-0">+91 9858548541</p>
+            </td>
+            <td>06/12/2024</td>
+            <td>3500</td>
+            <td>2500</td>
+            <td>dfgh sdfhsdfj</td>
+            <td class="tbl-action">
+              <div class="tbl-action-group justify-content-start">
+                <button class="btn btn-xs btn-light-white btn-icon-text" ngbTooltip="Tooltip" placement="bottom"
+                  container="body" triggers="hover">
+                  <i class="th th-outline-attach-circle"></i> 2
+                </button>
+                <button class="btn btn-xs btn-link btn-icon text-color collapse-arrow collapsed"
+                  data-bs-toggle="collapse" data-bs-target="#collapseHierarchyLevel2" aria-expanded="false"
+                  aria-controls="collapseHierarchyLevel2"><i class="th th-outline-arrow-right-3"></i></button>
+              </div>
+            </td>
+          </tr>
+          <tr class="collapse tr-hierarchy-collapse" id="collapseHierarchyLevel2">
+            <td colspan="100">
+              <div class="table-responsive">
+                <table class="table-theme table-hover table table-bordered">
+                  <thead class="border-less">
+                    <tr>
+                      <th>Item Details</th>
+                      <th>Order Carton</th>
+                      <th>PCS/Carton</th>
+                      <th>Total Carton Qty</th>
+                      <th>Loose Qty</th>
+                      <th>Total Qty<br />(Carton+Loose)</th>
+                      <th>Returned Carton</th>
+                      <th>Returned Loose <br />Qty</th>
+                      <th>Total Returned <br />Qty <br />(Carton+Loose)</th>
+                      <th>Location</th>
+                      <th>Price of Returned <br />Item</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of [1,2,3]">
+                      <td class="tbl-user">
+                        <div class="tbl-user-checkbox-srno">
+                          <div class="tbl-user-wrapper">
+                            <div class="tbl-user-image">
+                              <img src="assets/images/dummy-product.png" alt="valamji">
+                            </div>
+                            <div class="tbl-user-text">
+                              <p>Ink Pen</p>
+                              <span>SKU #58545854585</span>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="form-group">
+                          <input type="text" placeholder="Enter Returned Carton" value="15" class="form-control">
+                        </div>
+                      </td>
+                      <td>750</td>
+                      <td>750</td>
+                      <td>750</td>
+                      <td>750</td>
+                      <td>50</td>
+                      <td>50</td>
+                      <td>50</td>
+                      <td>A-11</td>
+                      <td>50</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>

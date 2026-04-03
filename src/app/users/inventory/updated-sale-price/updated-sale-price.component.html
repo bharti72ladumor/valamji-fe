@@ -1,0 +1,106 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Updated Sale Price</h4>
+    </div>
+    <div class="page-title-right">
+      <Button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="search" class="form-control" placeholder="Search by name / SKU">
+          </div>
+        </div>
+        <div class="form-group form-group-sm">
+          <div class="form-group-icon-end">
+            <i class="th th-outline-calendar"></i>
+            <input type="text" class="form-control" placeholder="Select Date">
+          </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm form-group-inline">
+          <label class="form-label">Branch</label>
+          <ng-select placeholder="Branch" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+            bindValue="id" [(ngModel)]="selectedDemo1">
+          </ng-select>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm form-group-inline">
+          <label class="form-label">Warehouse</label>
+          <ng-select placeholder="Warehouse" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+            bindValue="id" [(ngModel)]="selectedDemo1">
+          </ng-select>
+        </div>
+
+      </div>
+      <div class="page-filters-right">
+        <button class="btn btn-sm btn-icon-text btn-outline-white" ngbTooltip="Tooltip" placement="bottom"
+          container="body" triggers="hover">
+          <i class="th th-outline-trash"></i>Clear All
+        </button>
+      </div>
+    </div>
+    <div class="card card-theme card-table-sticky2">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered tbl-collapse table-sticky">
+            <thead class="border-less">
+              <tr>
+                <th>Item Details</th>
+                <th>SKU</th>
+                <th>Breach Alert Qty <br />(PO)</th>
+                <th>Average Price</th>
+                <th>Sale Price <br />(Surat)</th>
+                <th>Last Updated <br />Date</th>
+                <th>Stock Arrival Date</th>
+                <th>Stock Arrival Days</th>
+                <th>Inquiry Age Days</th>
+                <th>Inquiry Customer <br />Count</th>
+                <th>Inquiry Count</th>
+                <th>Last Sale Price <br />(Carton)</th>
+                <th>Iten Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of [1,2,3,4,5]">
+                <td class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <span>01.</span>
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image"><img src="assets/images/dummy-product.png" alt="valamji">
+                      </div>
+                      <div class="tbl-user-text">
+                        <p>Ink Pen</p>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>VO 5425212</td>
+                <td>50</td>
+                <td>₹50</td>
+                <td>₹55</td>
+                <td>08-01-2024</td>
+                <td>08-01-2024</td>
+                <td>2 Days</td>
+                <td>5</td>
+                <td>5</td>
+                <td>5</td>
+                <td>₹45</td>
+                <td>4.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="paginationbox pagination-fixed">
+      <app-pagination></app-pagination>
+    </div>
+  </div>
+</div>

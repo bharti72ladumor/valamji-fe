@@ -1,0 +1,167 @@
+<div class="card card-theme card-forms">
+    <div class="card-body p-0">
+        <div class="row">
+            <div class="col-xl-11">
+                <div class="inner-title-wrapper">
+                    <div class="inner-title-left">
+                        <div class="inner-title-text">
+                            <h6 class="">Inventory Breach Alert</h6>
+                        </div>
+                    </div>
+                    <div class="inner-title-rigth">
+                    </div>
+                </div>
+                <div class="branch-alert-container" [formGroup]="itemForm">
+                    <div class="branch-alert-wrapper">
+                        <div class="branch-alert-item">
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('branchTransferAlert').invalid && itemForm.get('branchTransferAlert').touched}">
+                                        <label class="form-label">Branch Transfer Breach Alert</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="branchTransferAlert"
+                                                [(ngModel)]="breachQty.branchTransferAlert" mask="separator.3"
+                                                thousandSeparator="" [maxlength]="utilsService.validationService.MAX_8"
+                                                type="text" class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('branchReorderQty').invalid && itemForm.get('branchReorderQty').touched}">
+                                        <label class="form-label">Branch Reorder Qty</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="branchReorderQty"
+                                                [(ngModel)]="breachQty.branchReorderQty" mask="separator.3"
+                                                thousandSeparator="" [maxlength]="utilsService.validationService.MAX_8"
+                                                type="text" class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('blockBranchTransferQty').invalid && itemForm.get('blockBranchTransferQty').touched}">
+                                        <label class=" form-label">Block Branch Transfer Qty</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="blockBranchTransferQty"
+                                                [(ngModel)]="breachQty.blockBranchTransferQty" mask="separator.3"
+                                                thousandSeparator="" [maxlength]="utilsService.validationService.MAX_8"
+                                                type="text" class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('blockSalesQty').invalid && itemForm.get('blockSalesQty').touched}">
+                                        <label class="form-label">Block Sales Qty</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="blockSalesQty" [(ngModel)]="breachQty.blockSalesQty"
+                                                mask="separator.3" thousandSeparator=""
+                                                [maxlength]="utilsService.validationService.MAX_8" type="text"
+                                                class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="branch-alert-wrapper">
+                        <div class="branch-alert-item">
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('mainWarehouseAlert').invalid && itemForm.get('mainWarehouseAlert').touched}">
+                                        <label class="form-label">Main Warehouse Breach Alert</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="mainWarehouseAlert"
+                                                [(ngModel)]="breachQty.mainWarehouseAlert" mask="separator.3"
+                                                thousandSeparator="" [maxlength]="utilsService.validationService.MAX_8"
+                                                type="text" class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('warehouseReorderQty').invalid && itemForm.get('warehouseReorderQty').touched}">
+                                        <label class="form-label">Warehouse Re-order Qty</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="warehouseReorderQty"
+                                                [(ngModel)]="breachQty.warehouseReorderQty" mask="separator.3"
+                                                thousandSeparator="" [maxlength]="utilsService.validationService.MAX_8"
+                                                type="text" class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('rackBreachQty').invalid && itemForm.get('rackBreachQty').touched}">
+                                        <label class=" form-label">Rack Breach Qty</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="rackBreachQty" [(ngModel)]="breachQty.rackBreachQty"
+                                                mask="separator.3" thousandSeparator=""
+                                                [maxlength]="utilsService.validationService.MAX_8" type="text"
+                                                class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="branch-alert-item-col">
+                                <div class="branch-alert-details ">
+                                    <div class="form-group form-group-sm branch-alert-inline-control required" [ngClass]="{'form-error': itemForm.get('rackRefillQty').invalid && itemForm.get('rackRefillQty').touched}">
+                                        <label class="form-label">Rack Refill Qty</label>
+                                        <div class="form-control-wrapper">
+                                            <input formControlName="rackRefillQty" [(ngModel)]="breachQty.rackRefillQty"
+                                                mask="separator.3" thousandSeparator=""
+                                                [maxlength]="utilsService.validationService.MAX_8" type="text"
+                                                class="form-control" placeholder="Enter Number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                            <tr>
+                                <th>Level Name</th>
+                                <th>Short code</th>
+                                <th>City</th>
+                                <th>Assignee person</th>
+                                <th>Breach Qty</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of levelList; index as i">
+                                <td>{{item.levelName}}</td>
+                                <td>{{item.shortCode}}</td>
+                                <td>{{item.cityName}}</td>
+                                <td>{{item.userName}}</td>
+                                <td>
+                                    <div class="form-group">
+                                        <input mask="separator.3" thousandSeparator="" [maxlength]="utilsService.validationService.MAX_15"
+                                            [(ngModel)]="item.breachQtys" type="text" class="form-control"
+                                            placeholder="Enter">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(levelList)">
+                                <td colspan="20" class="text-center">
+                                    <span
+                                        class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

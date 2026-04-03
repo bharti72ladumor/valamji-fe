@@ -1,0 +1,61 @@
+<div class="row" [formGroup]="regForm">
+  <div class="col-md-4">
+    <div class="form-group  form-group-inline-control">
+      <label class="form-label">Acc. Holder Name</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" formControlName="holderName"
+          [(ngModel)]="obj.holderName" type="text" placeholder="Enter Acc. Holder Name" class="form-control" formControlName="holderName">
+          <div class="message error-message"
+            *ngIf="!regForm.controls['holderName'].valid && regForm.controls['holderName'].touched">
+            {{utilsService.validationService.ACC_HOLDER_NAME_INVALID}}
+          </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control">
+      <label class="form-label">Bank Name</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" formControlName="bankName"
+          [(ngModel)]="obj.bankName" type="text" placeholder="Enter Bank Name" class="form-control" formControlName="bankName">
+          <div class="message error-message"
+            *ngIf="!regForm.controls['bankName'].valid && regForm.controls['bankName'].touched">
+            {{utilsService.validationService.BANK_NAME_INVALID}}
+          </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control">
+      <label class="form-label">Account Number</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" formControlName="accountNo"
+          [(ngModel)]="obj.accountNo" type="text" placeholder="Enter Account Number" class="form-control">
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control">
+      <label class="form-label">Re-enter Account Number</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" formControlName="reEnterAccountNo"
+          [(ngModel)]="obj.reEnterAccountNo" type="text" placeholder="Re-enter Account Number" class="form-control">
+        <div class="message error-message"
+          *ngIf="regForm.hasError('confirmed_check') && regForm.controls['accountNo'].touched && !regForm.controls['reEnterAccountNo'].hasError('required')">
+          {{utilsService.validationService.ACC_NO_NOT_MATCHED}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control">
+      <label class="form-label">IFSC</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" formControlName="IFSC" [(ngModel)]="obj.IFSC"
+          type="text" placeholder="Enter IFSC" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-group theme-ngselect  form-group-inline-control ">
+      <label class="form-label">Currency</label>
+      <div class="form-control-wrapper ">
+        <ng-select placeholder="Select Currency" [multiple]="false" [clearable]="false" [items]="dropdown?.Currency"
+          bindLabel="label" bindValue="value" [(ngModel)]="obj.currencyId" formControlName="currencyId">
+        </ng-select>
+      </div>
+    </div>
+
+  </div>
+</div>

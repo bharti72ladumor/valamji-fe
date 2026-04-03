@@ -1,0 +1,89 @@
+<div class="row" [formGroup]="regForm">
+  <div class="col-md-10">
+    <table class="table-theme table-hover table table-bordered" formArrayName="contactPerson">
+      <thead class="border-less">
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Designation </th>
+          <th>Email Address</th>
+          <th>Phone No</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tbl-add-row" *ngFor="let contact of contactPerson.controls; index as i" [formGroupName]="i">
+          <td>
+            <div class="form-group form-group-sm theme-ngselect theme-ngselect-multi"
+              [ngClass]="{'form-error': contact.get('firstNameOfPerson').invalid && contact.get('firstNameOfPerson').touched}">
+              <input [(ngModel)]="contactPersonList[i].firstName" formControlName="firstNameOfPerson"
+                [maxlength]="utilsService.validationService.MAX_50" type="text" class="form-control"
+                placeholder="First Name">
+            </div>
+          </td>
+          <td>
+            <div class="form-group form-group-sm theme-ngselect theme-ngselect-multi"
+              [ngClass]="{'form-error': contact.get('lastNameOfPerson').invalid && contact.get('lastNameOfPerson').touched}">
+              <input [(ngModel)]="contactPersonList[i].lastName" formControlName="lastNameOfPerson"
+                [maxlength]="utilsService.validationService.MAX_50" type="text" class="form-control"
+                placeholder="Last Name">
+            </div>
+          </td>
+          <td>
+            <div class="form-group form-group-sm theme-ngselect theme-ngselect-multi"
+              [ngClass]="{'form-error': contact.get('designation').invalid && contact.get('designation').touched}">
+              <input [(ngModel)]="contactPersonList[i].designation" formControlName="designation"
+                [maxlength]="utilsService.validationService.MAX_50" type="text" class="form-control"
+                placeholder="Designation">
+            </div>
+          </td>
+          <td>
+            <div class="form-group form-group-sm theme-ngselect theme-ngselect-multi"
+              [ngClass]="{'form-error': contact.get('emailOfPerson').invalid && contact.get('emailOfPerson').touched}">
+              <input [(ngModel)]="contactPersonList[i].email" formControlName="emailOfPerson"
+                [maxlength]="utilsService.validationService.MAX_50" type="text" class="form-control"
+                placeholder="Email Address">
+            </div>
+          </td>
+          <td>
+            <div class="form-group form-group-sm theme-ngselect "
+              [ngClass]="{'form-error': contact.get('phoneNo').invalid && contact.get('phoneNo').touched}">
+              <div class="input-group">
+                <ng-select
+                  [ngClass]="{'required': contact.get('countryIdOfPerson').invalid && contact.get('countryIdOfPerson').touched}"
+                  class="" placeholder="Ph." [multiple]="false" [clearable]="false"
+                  [items]="contactPersonList[i]?.Country" bindLabel="countryExtension" bindValue="id"
+                  formControlName="countryIdOfPerson" [(ngModel)]="contactPersonList[i].countryId"
+                  appendTo="body">
+                </ng-select>
+                <input type="text" class="form-control" formControlName="phoneNo"
+                  [maxlength]="utilsService.validationService.MAX_15" aria-label="" placeholder="Phone No."
+                  [(ngModel)]="contactPersonList[i].phoneNo">
+              </div>
+            </div>
+          </td>
+
+          <td class="tbl-action">
+            <div class="tbl-action-group">
+              <button (click)="openRemoveModal(i)" class="btn btn-xs btn-light-danger btn-icon"
+                ngbTooltip="Remove Contact Person" placement="bottom" container="body" triggers="hover"> <i
+                  class="th th-outline-close-circle"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+      <tfoot>
+        <tr class="tbl-add-new">
+          <td colspan="100">
+            <button (click)="addContactPerson.emit()" class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                class="th-bold-add-circle"></i>
+              Add Contact Person
+            </button>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

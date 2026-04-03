@@ -1,0 +1,84 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input type="search" class="form-control" placeholder="Search by customer name">
+            </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm filter-category">
+            <ng-select class="" placeholder="Company Name" [multiple]="false" [clearable]="false" [items]="Option"
+                bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+            </ng-select>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+            <ng-select class="" placeholder="Status" [multiple]="false" [clearable]="false" [items]="Active"
+                bindLabel="name" bindValue="id" [(ngModel)]="selectedActive">
+            </ng-select>
+        </div>
+    </div>
+    <div class="page-filters-right"> </div>
+</div>
+
+<div class="card card-theme card-table-sticky ">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                    <tr>
+                        <th class="d-flex align-items-center gap-2">
+                            <div class="checkbox checkbox-primary checkbox-small">
+                                <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                                <label for="tbl-checkbox"></label>
+                            </div>
+                            Customer Name
+                        </th>
+                        <th>Company Name</th>
+                        <th>Email</th>
+                        <th>Phone No</th>
+                        <th>Buy QTY</th>
+                        <th class="tbl-switch">Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of [1,2,3,4,5,6]">
+                        <td class="tbl-user ">
+                            <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in">
+                                    <label for="tbl-checkbox2"></label>
+                                </div>
+                                <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-image"><img src="assets/images/avatar.jpg" alt="valamji">
+                                    </div>
+                                    <div class="tbl-user-text">
+                                        <p>Jignesh Patel</p>
+                                        <span>ID #58545854585</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Jignesh Enterprise</td>
+                        <td>{{'chingchong58@gmail.com'}}</td>
+                        <td>+91 58545 58545</td>
+                        <td>15480</td>
+                        <td class="tbl-switch text-success">
+                            Active
+                        </td>
+                        <td class="tbl-action">
+                            <div class="tbl-action-group">
+                                <button class="btn btn-xs btn-light-info btn-icon" ngbTooltip="Send" placement="left"
+                                    container="body" triggers="hover">
+                                    <i class="th th-outline-send-2"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="paginationbox pagination-fixed">
+    <app-pagination></app-pagination>
+</div>

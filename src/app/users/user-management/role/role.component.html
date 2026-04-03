@@ -1,0 +1,209 @@
+<div class="page-content" [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.VIEW_ROLE, view: true}">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Roles Master</h4>
+        </div>
+        <div class="page-title-right">
+            <button [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.ADD_ROLE}"
+                (click)="redirectToDetails()" [routerLink]="'/users/user-management/roles/new-role'"
+                class="btn btn-sm btn-primary btn-icon-text">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button ngbTooltip="Refresh" placement="left" container="body" triggers="hover" (click)="getAllRoles()"
+                class="btn btn-sm btn-icon btn-outline-white">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="page-filters">
+            <div class="page-filters-left">
+                <div class="form-group form-group-sm filter-search">
+                    <div class="form-group-icon-start">
+                        <i class="th th-outline-search-normal-1 icon-broder "></i>
+                        <input (input)="onSearch($event)" [(ngModel)]="paginationRequest.searchText" type="search"
+                            class="form-control" placeholder="Search by role">
+                    </div>
+                </div>
+
+                <div class="form-group theme-ngselect form-group-sm">
+                    <ng-select (change)="onChangeActive()" class="" placeholder="Status" [multiple]="false"
+                        [clearable]="true" [items]="activeInactiveStatus" bindLabel="label" bindValue="value"
+                        [(ngModel)]="paginationRequest.isActive" [hideSelected]="false">
+                    </ng-select>
+                </div>
+            </div>
+            <div class="page-filters-right">
+                <div class="form-group theme-ngselect form-group-sm form-group-export">
+                    <div class="dropdown export-dropdown">
+                        <button [disabled]="rolesListEmpty()" type="button"
+                            class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Export
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" (click)="exportReport()">Excel</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                    <tr>
+                        <th *ngFor="let th of rolesTH; index as j" [class]="th.class"
+                            [ngClass]="{'sorting-asc': paginationRequest.sortColumn==th.keyName && paginationRequest.sortOrder === enumForSortOrder.A, 
+                                                            'sorting-desc': paginationRequest.sortColumn==th.keyName && paginationRequest.sortOrder === enumForSortOrder.D }"
+                            (click)="!utilsService.isNullUndefinedOrBlank(th.keyName) ? onSortTH(th.keyName) : $event.preventDefault()">
+                            <div (click)="$event.stopPropagation()" *ngIf="j === 0"
+                                class="checkbox checkbox-primary checkbox-small">
+                                <input [disabled]="rolesListEmpty()"
+                                    (ngModelChange)="selectAll($event)" [ngModel]="paginationRequest.flagForSelectAll"
+                                    type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                                <label for="tbl-checkbox"></label>
+                            </div>
+                            {{th.displayName}}
+                        </th>
+                        <th class="tbl-switch"
+                            [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.EDIT_ROLE}">Status</th>
+                        <th class="text-center"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_ROLE, this.utilsService.enumForPage.DELETE_ROLE, this.utilsService.enumForPage.ADD_ROLE])">
+                            Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of rolesList.get(); index as i; trackBy: trackBy">
+                        <td class="tbl-user">
+                            <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox2-{{i}}" [ngModel]="item.isSelected"
+                                        class="material-inputs filled-in"
+                                        (ngModelChange)="selectUnselect(i, $event)">
+                                    <label for="tbl-checkbox2-{{i}}"></label>
+                                </div>
+                                <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-text">
+                                        <p>{{item.name}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{item.departmentName}}</td>
+                        <td class="tbl-description">
+                            <div [title]="item.description ? item.description : ''">{{item.description ? item.description : '-'}}</div>
+                        </td>
+                        <td>{{item.lastUpdatedDateTime | date: 'dd/MM/YYYY h:mm a'}}</td>
+
+                        <td class="tbl-switch" [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.EDIT_ROLE}">
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch-{{i}}">
+                                    <input type="checkbox" id='switch-{{i}}' [(ngModel)]="item.isActive"
+                                        (change)="onChangeStatus(item, item.isActive, i)" />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </td>
+                        <td class="tbl-action"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_ROLE, this.utilsService.enumForPage.DELETE_ROLE, this.utilsService.enumForPage.ADD_ROLE])">
+                            <div class="tbl-action-group">
+                                <button [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.EDIT_ROLE}"
+                                    ngbTooltip="Edit" placement="bottom" container="body" triggers="hover" (click)="redirectToDetails()"
+                                    [routerLink]="'/users/user-management/roles/edit-role/' + item.id"
+                                    class="btn btn-xs btn-light-primary btn-icon"> <i class="th th-outline-edit"></i></button>
+                                <button [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.ADD_ROLE}"
+                                    ngbTooltip="Clone" placement="bottom" container="body" triggers="hover" (click)="openCloneRole(item)"
+                                    class="btn btn-xs btn-light-primary btn-icon"> <i class="th th-outline-copy"></i></button>
+                        
+                                <button [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.DELETE_ROLE}"
+                                    *ngIf="!item.isDefault" ngbTooltip="Delete" placement="left" container="body" triggers="hover"
+                                    class="btn btn-xs btn-light-danger btn-icon" (click)="openDeleteRoleModal(item)">
+                                    <i class="th th-outline-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="rolesListEmpty()">
+                        <td colspan="20" class="text-center">
+                            <span
+                                class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="paginationbox pagination-fixed">
+            <app-pagination (pagesizeData)="addPageSizeData($event)" (pageNumber)="pageNumber($event)"
+                [page]="paginationRequest.pageNo" [pageSize]="paginationRequest.pageSize"
+                [totalData]="paginationRequest.totalData"></app-pagination>
+        </div>
+    </div>
+</div>
+
+<!-- ---------------------------- Delete Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteRoleMasterModal" tabindex="-1"
+    aria-labelledby="deleteRoleMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{rolesObj.name}}</b> Role.</p>
+                    </div>
+                </div>
+
+
+
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="deleteRole()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ---------------------------- Delete Modal ----------------------------- -->
+
+<div class="modal modal-theme modal-confirmation modal-warning fade" id="roleDuplicateModal" tabindex="-1"
+    aria-labelledby="roleDuplicateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-outline-info-circle"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Clone <b>{{rolesObj.name}}</b> Role.</p>
+                    </div>
+                </div>
+
+
+
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="cloneRole()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Clone</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

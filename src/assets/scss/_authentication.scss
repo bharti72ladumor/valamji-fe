@@ -1,0 +1,244 @@
+@property --rotate {
+    syntax: "<angle>";
+    initial-value: 118.43deg;
+    inherits: false;
+}
+
+.authentication {
+    background-color: $white_color;
+    padding: 20px;
+    width: 100%;
+    height: 100vh;
+
+
+    .authentication-wrapper {
+        padding: 60px;
+        height: calc(100vh - 40px);
+        border-radius: 17px;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: auto;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #EEF6FF;
+
+
+        .authentication-inner-wrapper{
+            position: relative;
+            z-index:2
+        }
+
+
+        .auth-logo {
+            width: 100%;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+
+            img {
+                height: 80px;
+                width: auto;
+                margin: 0 auto;
+
+            }
+        }
+
+
+        &.authentication-wrapper2{
+           
+            .authentication-left,
+            .authentication-right{
+                width: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                z-index: 22;
+            }
+
+
+            .authentication-inner-wrapper{
+                display: flex;
+            align-items: center;
+            width: 100%;
+            flex-direction: row;
+            justify-content: unset;
+            }
+        }
+        
+
+
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(var(--rotate), 
+                #F8F2FF 3.68%, transparent 49.25%, #F1F4FF 94.5%);
+            
+            animation: spin 2.5s linear infinite;
+            }
+
+        @keyframes spin {
+            0% {
+              --rotate: 0deg;
+            }
+            100% {
+              --rotate: 360deg;
+            }
+          }
+
+      
+
+        
+    }
+
+
+    &.authentication-2{
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+
+
+
+}
+
+
+.auth-card {
+    background-color: $white_color;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid $stock_light;
+    box-shadow: 0px 55px 110px 0px #00000005;
+    box-shadow: 0px 55px 110px 0px #0000000A;
+    width: 100%;
+    margin: 0 auto;
+
+    @media screen and (min-width: 767px) {
+        width: 500px;
+    }
+}
+
+.auth-card-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    background-color: $primary_light_color;
+    color: $primary_color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+
+    i {
+        font-size: 36px;
+        line-height: 36px;
+
+    }
+}
+
+
+.auth-card-title {
+    margin-top: 27px;
+    margin-bottom: 40px;
+    width: 100%;
+    text-align: center;
+
+    h2 {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 36.4px;
+        color: $text_title_color;
+        margin-bottom: 0px;
+    }
+
+    p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 19.36px;
+        color: $text_color;
+        margin-top: 40px;
+    }
+}
+
+
+.auth-form {
+
+    .form-group {
+        &:last-child {
+            margin-bottom: 0px;
+        }
+    }
+}
+
+
+.auth-btn-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 44px;
+
+    .btn {
+        width: 100%;
+    }
+}
+
+
+.auth-form-link {
+    margin-top: 40px;
+    width: 100%;
+    text-align: center;
+    p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 19.36px;
+        color: $text_black_color;
+        margin-bottom: 0px;
+  
+    }
+    a {
+        color: $primary_color !important;
+        cursor: pointer;
+
+        &:hover{
+            text-decoration: underline !important;
+        }
+    }
+}
+
+
+.authentication-footer{
+    left: 50%;
+    transform: translateX(-50%);
+    position: relative;
+    margin-top: 30px;
+    bottom: 0;
+    width: 100%;
+    z-index: 2;
+   
+    p{
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 15.6px;
+        text-align: center;
+        margin-bottom: 0px;
+        color: $text_color;
+        opacity: 0.4;
+    }
+
+
+
+
+    
+}

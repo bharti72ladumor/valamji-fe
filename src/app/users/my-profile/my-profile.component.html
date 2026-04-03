@@ -1,0 +1,46 @@
+<div class="page-content page-content-with-tabs">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>My Profile</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class='nav-tabs-outer nav-tabs-style2'>
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+
+          <button class="nav-link active" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile"
+            type="button" role="tab" aria-controls="nav-profile" aria-selected="true">
+            <i class="th th-outline-user"></i>Profile Info</button>
+
+          <button class="nav-link " id="nav-password-tab" data-bs-toggle="tab" data-bs-target="#nav-password"
+            type="button" role="tab" aria-controls="nav-password" aria-selected="false"><i
+              class="th th-outline-lock"></i>Change Password </button>
+
+
+
+        </div>
+      </nav>
+      <div class="tab-content" id="nav-tabContent">
+
+        <div class="tab-pane fade show active pt-0" id="nav-profile" role="tabpanel"
+          aria-labelledby="nav-all-inquiries-tab">
+          <app-profile-info></app-profile-info>
+        </div>
+        <div class="tab-pane fade pt-0" id="nav-password" role="tabpanel" aria-labelledby="nav-password-tab">
+          <app-change-password></app-change-password>
+        </div>
+
+
+
+
+      </div>
+    </div>
+  </div>
+</div>

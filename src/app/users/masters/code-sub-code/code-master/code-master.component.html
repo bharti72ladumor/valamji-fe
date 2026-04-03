@@ -1,0 +1,189 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input type="search" class="form-control" placeholder="Search by code name">
+            </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+            <ng-select class="" placeholder="Active" [multiple]="false" [clearable]="false" [items]="demo"
+                bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1">
+            </ng-select>
+        </div>
+    </div>
+    <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+            <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Export
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="card card-theme card-table-sticky">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered table-sticky">
+                <thead class="border-less">
+                    <tr>
+                        <th class="d-flex align-items-center gap-2">
+                            <div class=" checkbox checkbox-primary checkbox-small">
+                                <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                                <label for="tbl-checkbox"></label>
+                            </div>
+                            Code Name
+                        </th>
+                        <th>Date Created</th>
+                        <th class="tbl-switch"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER])">Status
+                        </th>
+                        <th class="text-center"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER, this.utilsService.enumForPage.DELETE_MASTER])">
+                            Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of [1,2,3]">
+                        <td class="tbl-user tbl-bold">
+                            <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox4" class="material-inputs filled-in" />
+                                    <label for="tbl-checkbox4"></label>
+                                </div>
+                                <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-text-action">
+                                        <div class="tbl-user-text">
+                                            <p>Code name 1</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>09/08/2024 </td>
+                        <td class="tbl-switch"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER])">
+                            <div class="switch-box ">
+                                <label class="switch" htmlFor="switch">
+                                    <input type="checkbox" id='switch' checked />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </td>
+                        <td class="tbl-action"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER, this.utilsService.enumForPage.DELETE_MASTER])">
+                            <div class="tbl-action-group">
+                                <button class="btn btn-xs btn-light-white btn-icon"
+                                    [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.EDIT_MASTER}"
+                                    data-bs-toggle="modal" data-bs-target="#codeModal" ngbTooltip="Edit"
+                                    placement="bottom" container="body" triggers="hover">
+                                    <i class="th th-outline-edit"></i>
+                                </button>
+                                <button class="btn btn-xs btn-light-danger btn-icon"
+                                    [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.DELETE_MASTER}"
+                                    data-bs-toggle="modal" data-bs-target="#codedeleteModal" ngbTooltip="Delete"
+                                    placement="left" container="body" triggers="hover">
+                                    <i class="th th-outline-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="paginationbox pagination-fixed">
+    <app-pagination></app-pagination>
+</div>
+
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                     Add and Edit Forms Modal Start                      -->
+<!-- ----------------------------------------------------------------------- -->
+<!-- code Modal-->
+<div class="modal modal-theme fade" id="codeModal" tabindex="-1" aria-labelledby="codeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Add New Code Master</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group theme-ngselect  required">
+                            <div class="form-label">Code Name</div>
+                            <input type="text" class="form-control" placeholder="Enter code name">
+
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group d-flex justify-content-between required ">
+                            <label class="form-label">Status</label>
+
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch">
+                                    <input type="checkbox" id='switch' checked />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Save</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                      Add and Edit Forms Modal End                       -->
+<!-- ----------------------------------------------------------------------- -->
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="codedeleteModal" tabindex="-1"
+    aria-labelledby="codedeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{"SelectedRecords"}}</b> Code.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

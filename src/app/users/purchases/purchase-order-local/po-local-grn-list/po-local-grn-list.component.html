@@ -1,0 +1,143 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>GRN - (Transit ID: #458555)</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-primary">Start Scanning</button>
+      <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/po-local']">
+        <i class="th th-close"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="text" class="form-control" placeholder="Search by Name">
+          </div>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+          <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Export
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+      </div>
+    </div>
+    <div class="card card-theme card-table-sticky3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered ">
+            <thead class="border-less">
+              <tr>
+                <th>Item Details</th>
+                <th>Order Qty<br />(Carton)</th>
+                <th>Received Qty<br />(Carton)</th>
+                <th>Received Qty<br />(PCS/Carton)</th>
+                <th>Total Received Qty</th>
+                <th>Loose Qty</th>
+                <th>Total Pending Qty</th>
+                <th>Valamji</th>
+                <th>Carton <br />Mapping</th>
+                <th>YC</th>
+                <th>CO</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of [1,2,3,4,5]">
+                <td class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <span>01.</span>
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image">
+                        <img src="assets/images/avatar.jpg" alt="valamji">
+                      </div>
+                      <div class="tbl-user-text-action">
+                        <div class="tbl-user-text">
+                          <p>Ink Pen</p>
+                          <span>SKU #58545854585</span>
+                        </div>
+                        <div class="tbl-user-icon">
+                          <button class="btn btn-sm btn-icon btn-transparent text-black"><i
+                              class="th th-outline-camera"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <p>50</p>
+                  <p>Total Qty: 250</p>
+                </td>
+                <td>38</td>
+                <td>38</td>
+                <td>38</td>
+                <td>38</td>
+                <td>12</td>
+                <td>12</td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div>
+                      <p class="mb-0">Warehouse 1</p>
+                      <p class="mb-0">Ailes : A</p>
+                    </div>
+                    <div class="ms-auto">
+                      <button class="btn btn-xs btn-transparent btn-icon text-black">
+                        <i class="th th-outline-edit"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td>12</td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div>12</div>
+                    <div class="ms-auto">
+                      <button class="btn btn-xs btn-transparent btn-icon text-warning">
+                        <i class="th th-bold-star-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td class="tbl-action">
+                  <div class="tbl-action-group">
+                    <button class="btn btn-xs btn-transparent btn-icon-text text-primary"> <i
+                        class="th th-bold-tick-circle"></i>Ready to Move</button>
+                    <button class="btn btn-xs btn-transparent btn-icon text-warning">
+                      <i class="th th-outline-barcode"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+              class="th th-outline-tick-circle"></i>Save & Move to GRN</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

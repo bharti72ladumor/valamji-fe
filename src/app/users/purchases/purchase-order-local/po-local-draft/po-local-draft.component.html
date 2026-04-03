@@ -1,0 +1,346 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="text" class="form-control" placeholder="Search by ID">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <ng-select placeholder="Supplier" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+        bindValue="id" [(ngModel)]="selectedDemo1">
+      </ng-select>
+    </div>
+    <div class="form-group form-group-sm">
+      <input type="text" class="form-control" placeholder="Price From">
+    </div>
+    <div class="form-group form-group-sm">
+      <input type="text" class="form-control" placeholder="Price To">
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <ng-select placeholder="Status" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+        bindValue="id" [(ngModel)]="selectedDemo1">
+      </ng-select>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+    <app-table-column-filter-dropdown />
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="accordion accordion-group" id="accordionSingle">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="accordionSingleHeadingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionSingleCollapseOne" aria-expanded="true"
+            aria-controls="accordionSingleCollapseOne">
+            <div class="accordion-header-left">
+              <h6>Customer Order</h6>
+            </div>
+            <div class="accordion-header-right">
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+              <div class="dropdown">
+                <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown" data-bs-toggle="dropdown"
+                  aria-expanded="false" ngbTooltip="More Option" placement="bottom" container="body" triggers="hover">
+                  <i class="th th-outline-more"></i>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                        class="th th-outline-edit"></i>Edit</a></li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local-expenses']"><i
+                        class="th th-outline-add-circle"></i>Add Expense</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR Code</a>
+                  </li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                        class="th th-outline-box"></i>Carton Mapping</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make Payment</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As Received</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel Order</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item text-danger" href="#"><i class="th th-outline-trash"></i>Delete</a></li>
+                </ul>
+              </div>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionSingleCollapseOne" class="accordion-collapse collapse show"
+          aria-labelledby="accordionSingleHeadingOne" data-bs-parent="#accordionSingle">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="table-responsive">
+              <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                  <tr>
+                    <th>Item Details</th>
+                    <th>HSN Code</th>
+                    <th>Purchase <br />Breach Qty</th>
+                    <th>Available Qty</th>
+                    <th>Difference <br />(Formula[B])</th>
+                    <th>Sale Price/<br />PCS</th>
+                    <th>Sale Price/<br />Carton</th>
+                    <th>Last Sale Price <br />(Carton)</th>
+                    <th>Last All <br />Purchase <br />(SUP/CTN/<br />Price)</th>
+                    <th>Other Supplier Price</th>
+                    <th>Order Type</th>
+                    <th>Cartons <br />(PO)</th>
+                    <th>PCS/Carton<br />(PO)</th>
+                    <th>Total Quantity<br />(PO)</th>
+                    <th>Purchase <br />Price</th>
+                    <th>Total Item <br />Amount</th>
+                    <th>GST TAX %</th>
+                    <th>GST AMT</th>
+                    <th>Total Amount<br />(With TAX)</th>
+                    <th>Note</th>
+                    <th>Inquiry (Cus <br />Count) - (Total <br />inq. Count)</th>
+                    <th>Item Rating</th>
+                    <th>Market Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of [1,2,3,4,5]">
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <div class="checkbox checkbox-primary checkbox-small">
+                          <input type="checkbox" id="tbl-checkbox1" class="material-inputs filled-in" />
+                          <label for="tbl-checkbox1"></label>
+                        </div>
+                        <span>01.</span>
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image">
+                            <img src="assets/images/avatar.jpg" alt="valamji">
+                          </div>
+                          <div class="tbl-user-text-action">
+                            <div class="tbl-user-text">
+                              <p>Ink Pen</p>
+                              <span>SKU #58545854585</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>458555</td>
+                    <td>20</td>
+                    <td>25</td>
+                    <td>20</td>
+                    <td>10</td>
+                    <td>100</td>
+                    <td>105,106,104</td>
+                    <td>
+                      Kavya, 50C, 20<br />
+                      Nirmal,45C, 40<br />
+                      Ashopalav,45, 30
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">Amish, 45
+                        <i class="th th-outline-info-circle ms-auto text-danger" ngbTooltip="Other Supplier Price	"
+                          placement="bottom" container="body" triggers="hover"></i>
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group theme-ngselect">
+                        <ng-select placeholder="Order Type" [multiple]="false" [clearable]="false" [items]="demo"
+                          bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                        </ng-select>
+                      </div>
+                    </td>
+                    <td>5</td>
+                    <td>10</td>
+                    <td>50</td>
+                    <td>100</td>
+                    <td>5000</td>
+                    <td>18</td>
+                    <td>900</td>
+                    <td>5900</td>
+                    <td>kale mokalshe-gujrat transport ma</td>
+                    <td>3 [15]</td>
+                    <td>2.1</td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group theme-ngselect">
+                        <ng-select placeholder="Market Type" [multiple]="false" [clearable]="false" [items]="demo"
+                          bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                        </ng-select>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="accordionSingleHeadingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionSingleCollapseTwo" aria-expanded="false"
+            aria-controls="accordionSingleCollapseTwo">
+            <div class="accordion-header-left">
+              <ul class="accordion-header-item">
+                <li>Supplier Name: Nilishbhai</li>
+                <li>Mobile No +91 98985 985452</li>
+              </ul>
+            </div>
+            <div class="accordion-header-right">
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+              <div class="dropdown">
+                <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown" data-bs-toggle="dropdown"
+                  aria-expanded="false" ngbTooltip="More Option" placement="bottom" container="body" triggers="hover">
+                  <i class="th th-outline-more"></i>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                        class="th th-outline-edit"></i>Edit</a></li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local-expenses']"><i
+                        class="th th-outline-add-circle"></i>Add Expense</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR Code</a>
+                  </li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                        class="th th-outline-box"></i>Carton Mapping</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make Payment</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As Received</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel Order</a>
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item text-danger" href="#"><i class="th th-outline-trash"></i>Delete</a></li>
+                </ul>
+              </div>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionSingleCollapseTwo" class="accordion-collapse collapse"
+          aria-labelledby="accordionSingleHeadingTwo" data-bs-parent="#accordionSingle">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="table-responsive">
+              <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                  <tr>
+                    <th>Item Details</th>
+                    <th>HSN Code</th>
+                    <th>Purchase <br />Breach Qty</th>
+                    <th>Available Qty</th>
+                    <th>Difference <br />(Formula[B])</th>
+                    <th>Sale Price/<br />PCS</th>
+                    <th>Sale Price/<br />Carton</th>
+                    <th>Last Sale Price <br />(Carton)</th>
+                    <th>Last All <br />Purchase <br />(SUP/CTN/<br />Price)</th>
+                    <th>Other Supplier Price</th>
+                    <th>Order Type</th>
+                    <th>Cartons <br />(PO)</th>
+                    <th>PCS/Carton<br />(PO)</th>
+                    <th>Total Quantity<br />(PO)</th>
+                    <th>Purchase <br />Price</th>
+                    <th>Total Item <br />Amount</th>
+                    <th>GST TAX %</th>
+                    <th>GST AMT</th>
+                    <th>Total Amount<br />(With TAX)</th>
+                    <th>Note</th>
+                    <th>Inquiry (Cus <br />Count) - (Total <br />inq. Count)</th>
+                    <th>Item Rating</th>
+                    <th>Market Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of [1,2,3,4,5]">
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <div class="checkbox checkbox-primary checkbox-small">
+                          <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in" />
+                          <label for="tbl-checkbox2"></label>
+                        </div>
+                        <span>01.</span>
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image">
+                            <img src="assets/images/avatar.jpg" alt="valamji">
+                          </div>
+                          <div class="tbl-user-text-action">
+                            <div class="tbl-user-text">
+                              <p>Ink Pen</p>
+                              <span>SKU #58545854585</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>458555</td>
+                    <td>20</td>
+                    <td>25</td>
+                    <td>20</td>
+                    <td>10</td>
+                    <td>100</td>
+                    <td>105,106,104</td>
+                    <td>
+                      Kavya, 50C, 20<br />
+                      Nirmal,45C, 40<br />
+                      Ashopalav,45, 30
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">Amish, 45
+                        <i class="th th-outline-info-circle ms-auto text-danger" ngbTooltip="Other Supplier Price	"
+                          placement="bottom" container="body" triggers="hover"></i>
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group theme-ngselect">
+                        <ng-select placeholder="Order Type" [multiple]="false" [clearable]="false" [items]="demo"
+                          bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                        </ng-select>
+                      </div>
+                    </td>
+                    <td>5</td>
+                    <td>10</td>
+                    <td>50</td>
+                    <td>100</td>
+                    <td>5000</td>
+                    <td>18</td>
+                    <td>900</td>
+                    <td>5900</td>
+                    <td>kale mokalshe-gujrat transport ma</td>
+                    <td>3 [15]</td>
+                    <td>2.1</td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group theme-ngselect">
+                        <ng-select placeholder="Market Type" [multiple]="false" [clearable]="false" [items]="demo"
+                          bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                        </ng-select>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>

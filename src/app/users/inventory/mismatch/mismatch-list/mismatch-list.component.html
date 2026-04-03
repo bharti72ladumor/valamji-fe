@@ -1,0 +1,195 @@
+@let s = mismatchService;
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input (change)="s.onChangeFilter($event, 'search')" [ngModel]="s.paginationRequest().searchText"
+                    type="text" class="form-control"
+                    [placeholder]="s.selectedTab() === s.enumForTabs.SALE_PRICE_MISMATCH ? 'Search by SO Number' : 'Search by update token ID'">
+            </div>
+        </div>
+        <div class="form-group form-group-sm date-range-filter">
+            <div class="form-group-icon-end">
+                @if(s.paginationRequest().dateRange) {
+                <i class="th-bold-close-circle cursor-pointer" (click)="s.onClearDateOnly()"></i>
+                } @else {
+                <i (click)="open()" class="th th-outline-calendar ngx-daterangepicker-action"></i>
+                }
+                <input #pickerDirective class="form-control" type="text" ngxDaterangepickerMd readonly
+                    [ngModel]="s.paginationRequest().dateRange" (ngModelChange)="s.onChangeFilter($event, 'date')"
+                    [showCustomRangeLabel]="true" [alwaysShowCalendars]="true" [ranges]="utilsService.ranges"
+                    [linkedCalendars]="false" [showClearButton]="false" [placeholder]="'Expected Date'"
+                    [autoApply]="true" [showRangeLabelOnInput]="true" startKey="start" endKey="end">
+            </div>
+        </div>
+        <button (click)="s.onClear()" class="btn btn-link btn-sm">Clear</button>
+    </div>
+</div>
+<div class="card card-theme card-table-sticky2">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered table-sticky">
+                <thead class="border-less">
+                    <tr>
+                        @switch (s.selectedTab()) {
+                        @case (s.enumForTabs.SALE_PRICE_MISMATCH) {
+                        <th>Date</th>
+                        <th>SO Number</th>
+                        <th>Item</th>
+                        <th>Customer</th>
+                        <th>Average Price</th>
+                        <th>Current Price</th>
+                        <th>Updated Price</th>
+                        <th>Miss Match</th>
+                        <th>Note</th>
+                        <th class="text-center">Action</th>
+                        }
+                        @case (s.enumForTabs.CREDIT_LIMIT) {
+                        <th>Update Token ID</th>
+                        <th>Update Date</th>
+                        <th>Last Updated By</th>
+                        <th>Customer Name</th>
+                        <th>Old Credit Limit</th>
+                        <th>New Credit Limit</th>
+                        <th>Prev. Updated By</th>
+                        <th>Note</th>
+                        <th class="text-center">Action</th>
+                        }
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @let tabArray = (s.isTabCreditLimit() ? $any(s.creditLimitList()) :
+                    $any(s.salePriceMismatchList()));
+                    @for (item of tabArray; track $index) {
+                    <tr>
+                        @switch (s.selectedTab()) {
+                        @case (s.enumForTabs.SALE_PRICE_MISMATCH) {
+                        <td>{{item.salesOrderDate | date:'dd/MM/yyyy'}}</td>
+                        <td class="tbl-bold">{{item.salesOrderNumber}}</td>
+                        <td class="tbl-user">
+                            <div class="tbl-user-wrapper">
+                                <div class="tbl-user-image"><img
+                                        [src]="item.itemImage ? (utilsService.imgPath + item.itemImage) : ''"
+                                        alt="valamji">
+                                </div>
+                                <div class="tbl-user-text">
+                                    <p>{{item.itemName}}</p>
+                                    <span>{{item.skuId}}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{item.customerName}}</td>
+                        <td>{{item.averagePrice}}</td>
+                        <td>{{item.currentPrice}}</td>
+                        <td>{{item.updatedPrice}}</td>
+                        <td>{{item.mismatchPrice}}</td>
+                        <td class="tbl-description">
+                            <div>{{item.note ? item.note : '-'}}</div>
+                        </td>
+                        }
+                        @case (s.enumForTabs.CREDIT_LIMIT) {
+                        <td class="tbl-bold">#{{item.updatedId}}</td>
+                        <td>{{item.updatedDate | date:'dd/MM/yyyy'}}</td>
+                        <td>
+                            <p class="mb-0">{{item.updatedBy}}</p>
+                            <p class="mb-0">{{item.lastUpdatedDate | date:'dd/MM/yyyy h:mm a'}}</p>
+                        </td>
+                        <td>{{item.customerName}}</td>
+                        <td>{{item.oldCreditLimit}}</td>
+                        <td>{{item.newCreditLimit}}</td>
+                        <td>
+                            @for (child of item.preUpdatedBy; track $index) {
+                            <p class="mb-0">{{child.name}}, {{child.creditLimit | indianCurrency}}, {{child.updatedDate
+                                | date:'dd/MM/yyyy'}}</p>
+                            }
+                        </td>
+                        <td class="tbl-description">
+                            <div>{{item.creditReason ? item.creditReason : '-'}}</div>
+                        </td>
+                        }
+                        }
+                        <td class="tbl-action">
+                            <div class="tbl-action-group">
+                                @if(this.mismatchService.isTabCreditLimit()) {
+                                @if(item.isApproved === null) {
+                                <button (click)="s.openActionModal(item, 'approve', commonActionModal)"
+                                    class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Approve"
+                                    placement="bottom" container="body" triggers="hover"><i
+                                        class="th th-outline-tick-circle"></i></button>
+                                <button (click)="s.openActionModal(item, 'decline', commonActionModal)"
+                                    class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Decline" placement="bottom"
+                                    container="body" triggers="hover"> <i class="th th-outline-slash"></i></button>
+                                }
+                                }
+                                @if(this.mismatchService.isSalesPriceMismatch()) {
+                                <button (click)="s.openActionModal(item, 'delete', commonActionModal)"
+                                    class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Delete" placement="left"
+                                    container="body" triggers="hover">
+                                    <i class="th th-outline-trash"></i>
+                                </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(tabArray)">
+                        <td colspan="20" class="text-center">
+                            <span
+                                class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="paginationbox pagination-fixed">
+    <app-pagination (pagesizeData)="s.addPageSizeData($event)" (pageNumber)="s.pageNumber($event)"
+        [page]="s.paginationRequest().pageNo" [pageSize]="s.paginationRequest().pageSize"
+        [totalData]="s.paginationRequest().totalData">
+    </app-pagination>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                    Common Action Modal (Approve / Decline / Delete)      -->
+<!-- ----------------------------------------------------------------------- -->
+@let action = s.currentAction();
+
+<ng-template #commonActionModal let-modal>
+    <div class="modal-theme modal-confirmation" [ngClass]="s.actionConfig[action].modalClass">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i [class]="s.actionConfig[action].icon"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>{{ s.actionConfig[action].title }}</h5>
+                        <p>{{ s.actionConfig[action].message }}
+                            {{ s.selectedTab() === s.enumForTabs.SALE_PRICE_MISMATCH ? 'Sale Price' : 'Credit Limit' }}
+                            record?
+                        </p>
+                        @if (s.selectedTab() === s.enumForTabs.SALE_PRICE_MISMATCH) {
+                        <p>for <b>{{ s.salesPriceMismatchObj()?.salesOrderNumber }}</b></p>
+                        } @else {
+                            <p>for <b>{{ s.creditLimitObj()?.updatedId }}</b></p>
+                        }
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text" (click)="s.onConfirmAction(modal)"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{ s.actionConfig[action].confirmLabel }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

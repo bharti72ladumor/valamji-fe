@@ -1,0 +1,7 @@
+.no-caret::after {
+    display: none !important;
+}
+
+.center-btn {
+    margin-left: 10px;
+}

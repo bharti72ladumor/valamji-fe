@@ -1,0 +1,249 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Payment Received</h4>
+    </div>
+    <div class="page-title-right">
+      <Button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </Button>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search2">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="search" class="form-control" placeholder="Search by Payment Id">
+          </div>
+        </div>
+        <div class="form-group form-group-sm form-group-inline-control ">
+          <div class="form-control-wrapper">
+            <div class="form-group-icon-end">
+              <i class="th th-outline-calendar-1"></i>
+              <input type="text" class="form-control" placeholder="Last 30 days">
+            </div>
+          </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm filter-category">
+          <ng-select class="" placeholder="Company Name" [multiple]="false" [clearable]="false" [items]="Customer"
+            bindLabel="name" bindValue="id" [(ngModel)]="selectedCustomer">
+          </ng-select>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm filter-category">
+          <ng-select class="" placeholder="Registration Type" [multiple]="false" [clearable]="false" [items]="Payment"
+            bindLabel="name" bindValue="id" [(ngModel)]="selectedPayment">
+          </ng-select>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+          <ng-select class="" placeholder="Active" [multiple]="false" [clearable]="false" [items]="Status"
+            bindLabel="name" bindValue="id" [(ngModel)]="selectedStatus">
+          </ng-select>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="form-group theme-ngselect form-group-sm form-group-export">
+          <ng-select class="" placeholder="Export" [multiple]="false" [clearable]="false" [items]="Export"
+            bindLabel="name" bindValue="id" [(ngModel)]="selectedExport">
+          </ng-select>
+        </div>
+        <app-table-column-filter-dropdown />
+      </div>
+    </div>
+
+    <div class="card card-theme card-table-sticky ">
+      <div class="card-body p-0">
+
+
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered tbl-collapse">
+            <thead class="border-less">
+              <tr class="">
+                <th>Bill No</th>
+                <th>Customer <br> Name</th>
+                <th>Bill Date</th>
+                <th>Payment Mode</th>
+                <th>Payment Type</th>
+                <th>Bill Type</th>
+                <th>Total Amount</th>
+                <th>Received <br> Amount</th>
+                <th>Due Amount</th>
+                <th>Warehouse <br> Executive</th>
+                <th>Bill Status</th>
+                <th>Order Note</th>
+
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+
+
+            <tbody>
+
+              <tr [ngClass]="{'tbl-bg-secondary-two': isExpanded}">
+                <td class=" tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <span>01.</span>
+                    <b class="text-black">
+                      54555
+                    </b>
+                  </div>
+                </td>
+                <td class="tbl-level">
+                  <span>Nilesh</span>
+                  <span>+91 5995585454</span>
+                </td>
+                <td>18/10/2024</td>
+                <td>Cash</td>
+                <td class="text-success"><b>Partial Pay</b></td>
+                <td>Non-GST</td>
+                <td>3000</td>
+                <td>1500</td>
+                <td>1500</td>
+                <td>Nilesh</td>
+                <td>Close</td>
+                <td>dfgh sdfhsdfj</td>
+                <td class="tbl-action">
+                  <div class="tbl-action-group">
+                    <button class="btn btn-xs btn-light-primary btn-icon"
+                      [routerLink]="['/users/sales/new-sales-bills']" ngbTooltip="Tooltip" placement="bottom"
+                      container="body" triggers="hover">
+                      <i class="th-outline-money-send"></i>
+                    </button>
+                    <button class="btn btn-xs text-color btn-icon btn-link collapse-arrow " data-bs-toggle="collapse"
+                      (click)="toggleExpand()" [attr.aria-expanded]="isExpanded" href="#table-collapse" role="button"
+                      aria-expanded="false" aria-controls="table-collapse">
+                      <i class="th th-outline-arrow-right-3"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="collapse show" id="table-collapse">
+                <td colspan="30" class="tbl-collapse-body">
+                  <div class="tbl-collapse-child">
+                    <div class="tbl-collapse-child-header">
+                      <div class="tbl-collapse-child-header-left">
+                        <ul class="accordion-header-item">
+                          <li>Payment ID: 54254254 </li>
+                          <li>Date: 03/12/2024 11:30 AM</li>
+                          <li>Paid Amount: ₹500.00</li>
+                        </ul>
+                      </div>
+                      <div class="tbl-collapse-child-header-right">
+                        <button class="btn btn-xs btn-light-white btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                          container="body" triggers="hover">
+                          <i class="th-outline-printer"></i>
+                        </button>
+                        <button class="btn btn-xs text-color btn-icon btn-link  collapse-arrow collapsed"
+                          data-bs-toggle="collapse" href="#table-collapse-child" role="button" aria-expanded="false"
+                          aria-controls="table-collapse-child">
+                          <i class="th th-outline-arrow-right-3"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="tbl-collapse-child-body tbl-collapse-body collapse " id="table-collapse-child">
+                      <div class="tbl-collapse-child">
+                        <table class="table-theme table-hover table table-bordered ">
+                          <thead class="border-less">
+                            <tr>
+                              <th class="">
+                                Item Details
+                              </th>
+                              <th class="">Marka</th>
+                              <th>Carton</th>
+                              <th>PCS/Carton</th>
+                              <th>Total Qty <br>(Ordered)</th>
+                              <th>Carton Rate</th>
+                              <th>Total Amount</th>
+                              <th>GST (%)</th>
+                              <th>GST <br> Amount</th>
+                              <th>Total Amount <br>
+                                (With GST)</th>
+                              <th>Discount <br> (%)</th>
+                              <th>Discount
+                                Amount</th>
+                              <th>Final Amount</th>
+                              <th>Note</th>
+
+                            </tr>
+                          </thead>
+
+
+                          <tbody>
+
+                            <ng-container *ngFor="let item of [1,2]">
+                              <tr>
+                                <td class="tbl-user">
+                                  <div class="tbl-user-checkbox-srno">
+                                    <span>01.</span>
+                                    <div class="tbl-user-wrapper">
+                                      <div class="tbl-user-image">
+                                        <img src="assets/images/dummy-product.png" alt="valamji">
+                                      </div>
+                                      <div class="tbl-user-text">
+                                        <p>V0 5858</p>
+                                        <span>Water Bottle</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td>Z0-585-58-A</td>
+                                <td>5</td>
+                                <td>20</td>
+                                <td>100</td>
+                                <td>50</td>
+                                <td>1000</td>
+                                <td>10%</td>
+                                <td>100</td>
+                                <td>1100</td>
+                                <td>10</td>
+                                <td>100</td>
+                                <td>1000</td>
+                                <td>jhjkfdgk jkdf</td>
+
+                              </tr>
+                            </ng-container>
+                          </tbody>
+
+                          <tfoot>
+                            <tr>
+                              <td></td>
+                              <td>-</td>
+                              <td>15</td>
+                              <td>-</td>
+                              <td>300</td>
+                              <td>-</td>
+                              <td>300</td>
+                              <td>-</td>
+                              <td>300</td>
+                              <td>3300</td>
+                              <td>-</td>
+                              <td>100</td>
+                              <td>3000</td>
+                              <td>jhjkfdgk jkdf</td>
+                            </tr>
+                          </tfoot>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+
+
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+
+
+  </div>
+
+</div>

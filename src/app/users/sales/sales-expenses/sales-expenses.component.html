@@ -1,0 +1,157 @@
+<div class="page-content">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Sales Order Expenses</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-primary btn-icon-text" [routerLink]="['/users/sales/new-sales-expenses']">
+                <i class="th th-outline-add-circle"></i>Add SO Expense
+            </button>
+            <button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+                triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class="page-filters">
+            <div class="page-filters-left">
+                <div class="form-group form-group-sm filter-search">
+                    <div class="form-group-icon-start">
+                        <i class="th th-outline-search-normal-1 icon-broder "></i>
+                        <input type="search" class="form-control" placeholder="Search by SO">
+                    </div>
+                </div>
+                <div class="form-group form-group-sm">
+                    <div class="form-group-icon-end">
+                        <i class="th th-outline-calendar"></i>
+                        <input type="text" class="form-control" placeholder="Select Date">
+                    </div>
+                </div>
+                <div class="form-group theme-ngselect form-group-sm">
+                    <ng-select placeholder="Type" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                        bindValue="id" [(ngModel)]="selectedDemo1">
+                    </ng-select>
+                </div>
+
+                <div class="form-group form-group-sm">
+                    <input type="search" class="form-control" placeholder="Price From">
+                </div>
+                <div class="form-group form-group-sm">
+                    <input type="search" class="form-control" placeholder="Price To">
+                </div>
+            </div>
+            <div class="page-filters-right">
+                <div class="dropdown export-dropdown">
+                    <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Export
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </div>
+                <app-table-column-filter-dropdown />
+            </div>
+        </div>
+        <div class="card card-theme card-table-sticky">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table-theme table-hover table table-bordered table-hierarchy table-sticky">
+                        <thead class="border-less">
+                            <tr>
+                                <th class="d-flex align-items-center gap-2">
+                                    <div class="checkbox checkbox-primary checkbox-small">
+                                        <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                                        <label for="tbl-checkbox"></label>
+                                    </div>
+                                    Expense Date
+                                </th>
+                                <th>Expense ID</th>
+                                <th>Expense Type</th>
+                                <th>Bill/SO No</th>
+                                <th>Note</th>
+                                <th>In Bill Cost</th>
+                                <th>Amount</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of [1,2,3,4,5,6,7,8,9,10]">
+                                <td class="tbl-user tbl-bold">
+                                    <div class="tbl-user-checkbox-srno">
+                                        <div class="checkbox checkbox-primary checkbox-small">
+                                            <input type="checkbox" id="tbl-checkbox2"
+                                                class="material-inputs filled-in" />
+                                            <label for="tbl-checkbox2"></label>
+                                        </div>
+                                        <span>12/08/2024</span>
+                                    </div>
+                                </td>
+                                <td>#545025452</td>
+                                <td>Labor Cost</td>
+                                <td>#5485458</td>
+                                <td>sfdf sdfsdf sdfsdf asdfsdf</td>
+                                <td>Consider</td>
+                                <td class="tbl-amount">₹ 380.00</td>
+                                <td class="tbl-action">
+                                    <div class="tbl-action-group">
+                                        <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Edit"
+                                            placement="bottom" container="body" triggers="hover"
+                                            [routerLink]="['/users/sales/new-sales-expenses']"> <i
+                                                class="th th-outline-edit"></i></button>
+                                        <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                                            data-bs-target="#deleteModal" ngbTooltip="Delete" placement="left"
+                                            container="body" triggers="hover">
+                                            <i class="th th-outline-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="paginationbox pagination-fixed">
+            <app-pagination></app-pagination>
+        </div>
+    </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteModal" tabindex="-1"
+    aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{"SelectedRecords"}}</b> Sales Order Expenses.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

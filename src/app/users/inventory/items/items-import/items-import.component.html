@@ -1,0 +1,223 @@
+<div class="page-content page-content-items-import">
+    <div class="content-area">
+
+
+        <div class="import-items-container ">
+            <div class="import-items-wrapper">
+                <div class="import-items-nav">
+                    <div class=""></div>
+                    <div class="import-items-list">
+                        <div class="import-items-title">
+                            <h3>Import items by uploading file</h3>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class=""
+                                [ngClass]="{'active': selectedStep === enumForStep.CONFIGURE, 'done': selectedStep === enumForStep.PREVIEW}">
+                                <div class="step-boxs">
+                                    <div class="step-number">1</div>
+                                    <div class="step-done">
+                                        <img src="assets/images/step-done.svg" alt="valamji">
+                                    </div>
+                                    <div>
+                                        <h6>Configure</h6>
+                                    </div>
+                                </div>
+                            </li>
+                            <li [ngClass]="{'active': selectedStep === enumForStep.PREVIEW}">
+                                <div class="step-boxs">
+                                    <div class="step-number">2</div>
+                                    <div class="step-done">
+                                        <img src="assets/images/step-done.svg" alt="valamji">
+                                    </div>
+                                    <div>
+                                        <h6>Upload Result</h6>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="import-close-button">
+                        <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="'/users/inventory/items'"
+                            ngbTooltip="Close" placement="left" container="body" triggers="hover">
+                            <i class="th th-close"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="import-items-details-wrapper import-items-responsive">
+                <div class="import-items-card card mb-0 " *ngIf="selectedStep === enumForStep.CONFIGURE">
+                    <div class="card-body">
+                        <div class="import-items-details">
+                            <div class="import-items-file">
+                                <div class="group-container ">
+                                    <div class="file-upload-details">
+
+                                        <p>Download a sample file and compare it to your import file to ensure
+                                            you
+                                            have the
+                                            file
+                                            perfect for the import.</p>
+                                        <button (click)="downloadSampleFile()" type="button"
+                                            class="btn btn-sm btn-outline-primary btn-icon-text">
+                                            <i class="bi bi-download"></i>Download Sample file
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="group-container">
+                                    <div class="form-group">
+                                        <div class='attachments-container'
+                                            (dragover)="onSelectItemSheet($event);file.value = ''"
+                                            (drop)="onSelectItemSheet($event);file.value = ''">
+                                            <div class='attachments-content'>
+                                                <button class='btn btn-attachments'><i
+                                                        class="bi bi-upload"></i></button>
+                                                <p>Drag and Drop file here or <span class='text-primary'>Choose
+                                                        file</span>
+                                                </p>
+                                            </div>
+                                            <input #file type="file" ref={imageRef} [multiple]="false"
+                                                accept=".xlsx, .xls"
+                                                (change)="onSelectItemSheet($event); file.value=''" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class='attachments-upload-grid-container attachments-upload-grid-container2'
+                                            *ngIf="fileObj">
+                                            <div class='attachments-upload-row'>
+                                                <div class='attachments-upload-col'>
+                                                    <div class='card-attachments-upload'>
+                                                        <div class='attachments-image'>
+                                                            <img src="assets/images/files/file-excel.svg"
+                                                                alt="valamji" />
+                                                        </div>
+                                                        <div class="attachments-text" placement="bottom"
+                                                            container="body" triggers="hover"
+                                                            [ngbTooltip]="fileObj?.originalName ? fileObj?.originalName : fileObj?.name">
+                                                            <h6 class="file-name">{{fileObj?.originalName ?
+                                                                fileObj?.originalName :fileObj?.name}}
+                                                            </h6>
+                                                        </div>
+                                                        <button (click)="removeFile()" class="btn-close"
+                                                            variant="close"><i class='th th-close'></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="group-container" *ngIf="false">
+                                    <div class="file-upload-type">
+                                        <div class="file-type-box active">
+                                            <div class="radio radio-primary form-check-inline">
+                                                <input type="radio" id="Add/Update" name='Add/Update' value="Add/Update"
+                                                    checked />
+                                                <label for="Add/Update">Add & Update</label>
+                                            </div>
+                                            <p>Add new Items & update old Item</p>
+                                        </div>
+                                        <div class="file-type-box ">
+                                            <div class="radio radio-primary form-check-inline">
+                                                <input type="radio" id="Add/New" name='Add/New' value="Add/New" />
+                                                <label for="Add/New">Add New</label>
+                                            </div>
+                                            <p>Add & Update</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="import-items-footer-group ">
+                            <button type="button" class="btn  btn-outline-white btn-icon-text"
+                                [routerLink]="'/users/inventory/items'">
+                                <i class="th th-outline-close-circle"></i>Cancel
+                            </button>
+                            <button (click)="onNextStep()" type="button" class="btn  btn-primary btn-icon-text">
+                                Upload<i class="th th-outline-arrow-right-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="import-items-card card mb-0 card-theme card-table-sticky"
+                    *ngIf="selectedStep === enumForStep.PREVIEW">
+                    <div class="">
+                        <table class="table-theme table-hover table table-bordered table-sticky">
+                            <thead class="border-less">
+                                <tr>
+                                    <th>Row No</th>
+                                    <th>Column name</th>
+                                    <th>Error description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of errorsList; index as i">
+                                    <td class="tbl-bold">{{item.lineNo}}</td>
+                                    <td class="text-wrap">{{item.columnName}}</td>
+                                    <td class="text-wrap">
+                                        {{item.errorMsg}}
+                                    </td>
+                                </tr>
+                                <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(errorsList)">
+                                    <td colspan="20" class="text-center">
+                                        <span
+                                            class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- <div class="card-footer">
+                        <div class="import-items-footer-group ">
+                            <button *ngIf="!isSuccess" (click)="onPrevStep()" type="button"
+                                class="btn  btn-primary btn-icon-text">
+                                <i class="th th-outline-arrow-left"></i>Back
+                            </button>
+                            <button *ngIf="isSuccess" class="btn  btn-primary btn-icon-text"
+                                [routerLink]="'/users/inventory/items'">
+                                <i class="th th-close"></i>Close
+                            </button>
+                        </div>
+                    </div> -->
+
+                    <div class='bottombar-wrapper bottom-fixed'>
+                        <div class='bottombar-container'>
+                            <div class='bottombar-left'>
+
+                            </div>
+                            <div class='bottombar-right'>
+                                <button *ngIf="!isSuccess" (click)="onPrevStep()" type="button"
+                                    class="btn  btn-primary btn-icon-text">
+                                    <i class="th th-outline-arrow-left"></i>Back
+                                </button>
+                                <button *ngIf="isSuccess" class="btn  btn-primary btn-icon-text"
+                                    [routerLink]="'/users/inventory/items'">
+                                    <i class="th th-close"></i>Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class='bottombar-wrapper bottom-fixed'>
+                <div class='bottombar-container'>
+                    <div class='bottombar-left'>
+                        <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+                                class="th th-outline-tick-circle"></i>
+                            Done</button>
+                        <button [routerLink]="'/users/inventory/items'" type="button"
+                            class="btn btn-outline-white btn-icon-text btn-sm"><i
+                                class="th th-outline-close-circle"></i>Cancel</button>
+                    </div>
+                    <div class='bottombar-right'>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+
+
+    </div>
+</div>

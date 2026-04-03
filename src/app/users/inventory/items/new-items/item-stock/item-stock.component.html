@@ -1,0 +1,72 @@
+<div class="card card-theme card-forms">
+    <div class="card-body p-0">
+        <div class="row">
+            <div class="col-xl-10">
+                <div class="inner-title-wrapper">
+                    <div class="inner-title-left">
+                        <div class="inner-title-text">
+                            <h6 class="">Inventory Details</h6>
+                        </div>
+                    </div>
+                    <div class="inner-title-rigth">
+                    </div>
+                </div>
+                <div class="stock-details-accordion accordion accordion-group mb-0" id="accordionSingle">
+                    <div class="accordion-item" *ngFor="let item of itemObj.itemStock; index as i;">
+                        <h2 class="accordion-header" id="accordionSingleHeadingOne_stock">
+                            <button [ngClass]="{'collapsed': !item.isExpand}" (click)="onCollapse(i)" class="accordion-button" type="button"
+                                data-bs-toggle="collapse" [attr.data.target]="'#accordionSingleCollapseOne'+ i" aria-expanded="true"
+                                [attr.aria-controls]="'accordionSingleCollapseOne'+ i">
+                                <div class="accordion-header-left">
+                                    <h6>{{item.warehouseName}}</h6>
+                                </div>
+                                <div class="accordion-header-right">
+                                </div>
+                            </button>
+                        </h2>
+                        <div [ngClass]="{'show': item.isExpand}" [id]="'accordionSingleCollapseOne' + i" class="accordion-collapse collapse"
+                            aria-labelledby="accordionSingleHeadingOne_stock" data-bs-parent="#accordionSingle">
+                            <div class="accordion-body pt-0">
+                                <div class="table-responsive marka-inquiry-scroll">
+                                    <table class="table-theme table table-bordered table-sticky">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th>Marka</th>
+                                                <th>Location</th>
+                                                <th>Carton</th>
+                                                <th>Loose</th>
+                                                <th>Total Qty</th>
+                                                <th>Total Marka Qty</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <ng-container *ngFor="let child of item.stockItems; index as i;">
+                                                <tr *ngFor="let subChild of child.stockDetailsResponses; index as j;">
+                                                    <!-- Marka (only in first row) -->
+                                                    <td *ngIf="j === 0" [rowSpan]="child.stockDetailsResponses.length"><strong>{{child.marka}}</strong></td>
+                                            
+                                                    <td>{{subChild.location}}</td>
+                                                    <td>{{subChild.cartonQty}}</td>
+                                                    <td>-</td>
+                                                    <td>
+                                                        <span class="w-100 d-block">{{subChild.cartonQty}}</span>
+                                                        <span class="w-100 d-block">{{subChild.totalCartonQty}} PCS/Carton</span>
+                                                        <span class="w-100 d-block">{{subChild.totalQty}}</span>
+                                                    </td>
+                                            
+                                                    <!-- Total Marka Qty (only in first row) -->
+                                                    <td *ngIf="j === 0" [rowSpan]="child.stockDetailsResponses.length">{{child.totalMarkaQty}}</td>
+                                                </tr>
+                                            </ng-container>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

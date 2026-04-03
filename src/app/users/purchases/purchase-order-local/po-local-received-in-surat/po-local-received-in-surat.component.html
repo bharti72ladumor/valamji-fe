@@ -1,0 +1,903 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="text" class="form-control" placeholder="Search by ID">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <ng-select placeholder="Supplier" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+        bindValue="id" [(ngModel)]="selectedDemo1">
+      </ng-select>
+    </div>
+    <div class="form-group form-group-sm">
+      <input type="text" class="form-control" placeholder="Price From">
+    </div>
+    <div class="form-group form-group-sm">
+      <input type="text" class="form-control" placeholder="Price To">
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <ng-select placeholder="Status" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+        bindValue="id" [(ngModel)]="selectedDemo1">
+      </ng-select>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+    <app-table-column-filter-dropdown />
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="accordion accordion-group accordion-parent" id="accordionDoubleParent">
+      <div class="accordion-item accordion-parent-item">
+        <h2 class="accordion-header accordion-parent-header" id="accordionDoubleParent_headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionDoubleParent_CollapseOne" aria-expanded="true"
+            aria-controls="accordionDoubleParent_CollapseOne">
+            <div class="accordion-header-left">
+              <ul class="accordion-header-item">
+                <li>Supplier Name: Nilishbhai</li>
+                <li>Mobile No +91 98985 985452</li>
+              </ul>
+            </div>
+            <div class="accordion-header-right">
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+              <div class="dropdown">
+                <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown" data-bs-toggle="dropdown"
+                  aria-expanded="false" ngbTooltip="More Option" placement="bottom" container="body" triggers="hover">
+                  <i class="th th-outline-more"></i>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                        class="th th-outline-edit"></i>Edit</a></li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local-expenses']"><i
+                        class="th th-outline-add-circle"></i>Add Expense</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR Code</a>
+                  </li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                        class="th th-outline-box"></i>Carton Mapping</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make Payment</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As Received</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel Order</a>
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item text-danger" href="#"><i class="th th-outline-trash"></i>Delete</a></li>
+                </ul>
+              </div>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionDoubleParent_CollapseOne" class="accordion-collapse collapse show"
+          aria-labelledby="accordionDoubleParent_headingOne" data-bs-parent="#accordionDoubleParent">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="accordion accordion-group " id="accordionDoubleNormal">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_HeadingOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_CollapseOne" aria-expanded="true"
+                    aria-controls="accordionDoubleNormal_CollapseOne">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item accordion-header-item-normal">
+                        <li>Transit ID: #458555</li>
+                        <li>Date: 5/10/2024</li>
+                        <li>LR Copy: <span class="text-primary">LR.jpg</span></li>
+                        <li>Bus Name: 8562</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                        container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+                      <div class="dropdown">
+                        <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                          data-bs-toggle="dropdown" aria-expanded="false" ngbTooltip="More Option" placement="bottom"
+                          container="body" triggers="hover">
+                          <i class="th th-outline-more"></i>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                class="th th-outline-edit"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add Expense</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR
+                              Code</a>
+                          </li>
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                                class="th th-outline-box"></i>Carton Mapping</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make
+                              Payment</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As
+                              Received</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel
+                              Order</a>
+                          </li>
+                          <li>
+                            <hr class="dropdown-divider">
+                          </li>
+                          <li><a class="dropdown-item text-danger" href="#"><i
+                                class="th th-outline-trash"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_CollapseOne" class="accordion-collapse collapse show"
+                  aria-labelledby="accordionDoubleNormal_HeadingOne" data-bs-parent="#accordionDoubleNormal">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th>Item Details</th>
+                            <th>PO Cartons</th>
+                            <th>PCS/Carton</th>
+                            <th>Total Qty</th>
+                            <th>Received <br />Carton</th>
+                            <th>Received <br />Carton Qty</th>
+                            <th>Total Rec. Qty</th>
+                            <th>Due Carton</th>
+                            <th>Purchase Price</th>
+                            <th>Total Amount</th>
+                            <th>Bill No</th>
+                            <th>GST TAX %</th>
+                            <th>GST AMT</th>
+                            <th>Total AMT</th>
+                            <th>Remarks</th>
+                            <th>Stock Type</th>
+                            <th>Photo</th>
+                            <th>QC Check List</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of [1,2,3,4,5]">
+                            <td class="tbl-user">
+                              <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                  <input type="checkbox" id="tbl-checkbox1" class="material-inputs filled-in" />
+                                  <label for="tbl-checkbox1"></label>
+                                </div>
+                                <span>01.</span>
+                                <div class="tbl-user-wrapper">
+                                  <div class="tbl-user-image">
+                                    <img src="assets/images/avatar.jpg" alt="valamji">
+                                  </div>
+                                  <div class="tbl-user-text-action">
+                                    <div class="tbl-user-text">
+                                      <p>Ink Pen</p>
+                                      <span>SKU #58545854585</span>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown">
+                                    <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                      data-bs-toggle="dropdown" aria-expanded="false"
+                                      data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                      placement="bottom" container="body" triggers="hover">
+                                      <i class="th th-outline-more"></i>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                      <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                            class="th th-outline-edit"></i>Edit</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add
+                                          Expense</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download
+                                          PDF</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send
+                                          WA/Tel.</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print
+                                          Carton QR
+                                          Code</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box"></i>Carton
+                                          Mapping</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit
+                                          Ticket</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-dollar-circle"></i>Make
+                                          Payment</a></li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-tick-circle"></i>Mark As
+                                          Received</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-close-circle"></i>Cancel
+                                          Order</a></li>
+                                      <li>
+                                        <hr class="dropdown-divider">
+                                      </li>
+                                      <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="th th-outline-trash"></i>Delete</a></li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td>5</td>
+                            <td>50</td>
+                            <td>250</td>
+                            <td>3</td>
+                            <td>48</td>
+                            <td>144</td>
+                            <td>2</td>
+                            <td>100</td>
+                            <td>14400</td>
+                            <td>#565565</td>
+                            <td>18</td>
+                            <td>900</td>
+                            <td>5900</td>
+                            <td>kale mokalshe-gujrat transport ma</td>
+                            <td class="tbl-form-group-borderless">
+                              <div class="form-group theme-ngselect">
+                                <ng-select placeholder="Stock Type" [multiple]="false" [clearable]="false"
+                                  [items]="demo" bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1"
+                                  appendTo="body">
+                                </ng-select>
+                              </div>
+                            </td>
+                            <td>
+                              <div class="d-flex align-items-center">5
+                                <i class="th th-bold-add-circle ms-auto text-primary" ngbTooltip="Add Photo"
+                                  placement="bottom" container="body" triggers="hover"></i>
+                              </div>
+                            </td>
+                            <td>
+                              <button class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12"><i
+                                  class="th-outline-add-circle"></i>Add </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_HeadingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_CollapseTwo" aria-expanded="false"
+                    aria-controls="accordionDoubleNormal_CollapseTwo">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item accordion-header-item-normal">
+                        <li>Transit ID: #458555</li>
+                        <li>Date: 5/10/2024</li>
+                        <li>LR Copy: <span class="text-primary">LR.jpg</span></li>
+                        <li>Bus Name: 8562</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                        container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+                      <div class="dropdown">
+                        <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                          data-bs-toggle="dropdown" aria-expanded="false" ngbTooltip="More Option" placement="bottom"
+                          container="body" triggers="hover">
+                          <i class="th th-outline-more"></i>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                class="th th-outline-edit"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add Expense</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR
+                              Code</a>
+                          </li>
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                                class="th th-outline-box"></i>Carton Mapping</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make
+                              Payment</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As
+                              Received</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel
+                              Order</a>
+                          </li>
+                          <li>
+                            <hr class="dropdown-divider">
+                          </li>
+                          <li><a class="dropdown-item text-danger" href="#"><i
+                                class="th th-outline-trash"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_CollapseTwo" class="accordion-collapse collapse"
+                  aria-labelledby="accordionDoubleNormal_HeadingTwo" data-bs-parent="#accordionDoubleNormal">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th>Item Details</th>
+                            <th>PO Cartons</th>
+                            <th>PCS/Carton</th>
+                            <th>Total Qty</th>
+                            <th>Received <br />Carton</th>
+                            <th>Received <br />Carton Qty</th>
+                            <th>Total Rec. Qty</th>
+                            <th>Due Carton</th>
+                            <th>Purchase Price</th>
+                            <th>Total Amount</th>
+                            <th>Bill No</th>
+                            <th>GST TAX %</th>
+                            <th>GST AMT</th>
+                            <th>Total AMT</th>
+                            <th>Remarks</th>
+                            <th>Stock Type</th>
+                            <th>Photo</th>
+                            <th>QC Check List</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of [1,2,3,4,5]">
+                            <td class="tbl-user">
+                              <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                  <input type="checkbox" id="tbl-checkbox1" class="material-inputs filled-in" />
+                                  <label for="tbl-checkbox1"></label>
+                                </div>
+                                <span>01.</span>
+                                <div class="tbl-user-wrapper">
+                                  <div class="tbl-user-image">
+                                    <img src="assets/images/avatar.jpg" alt="valamji">
+                                  </div>
+                                  <div class="tbl-user-text-action">
+                                    <div class="tbl-user-text">
+                                      <p>Ink Pen</p>
+                                      <span>SKU #58545854585</span>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown">
+                                    <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                      data-bs-toggle="dropdown" aria-expanded="false"
+                                      data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                      placement="bottom" container="body" triggers="hover">
+                                      <i class="th th-outline-more"></i>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                      <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                            class="th th-outline-edit"></i>Edit</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add
+                                          Expense</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download
+                                          PDF</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send
+                                          WA/Tel.</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print
+                                          Carton QR
+                                          Code</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box"></i>Carton
+                                          Mapping</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit
+                                          Ticket</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-dollar-circle"></i>Make
+                                          Payment</a></li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-tick-circle"></i>Mark As
+                                          Received</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-close-circle"></i>Cancel
+                                          Order</a></li>
+                                      <li>
+                                        <hr class="dropdown-divider">
+                                      </li>
+                                      <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="th th-outline-trash"></i>Delete</a></li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td>5</td>
+                            <td>50</td>
+                            <td>250</td>
+                            <td>3</td>
+                            <td>48</td>
+                            <td>144</td>
+                            <td>2</td>
+                            <td>100</td>
+                            <td>14400</td>
+                            <td>#565565</td>
+                            <td>18</td>
+                            <td>900</td>
+                            <td>5900</td>
+                            <td>kale mokalshe-gujrat transport ma</td>
+                            <td class="tbl-form-group-borderless">
+                              <div class="form-group theme-ngselect">
+                                <ng-select placeholder="Stock Type" [multiple]="false" [clearable]="false"
+                                  [items]="demo" bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1"
+                                  appendTo="body">
+                                </ng-select>
+                              </div>
+                            </td>
+                            <td>
+                              <div class="d-flex align-items-center">5
+                                <i class="th th-bold-add-circle ms-auto text-primary" ngbTooltip="Add Photo"
+                                  placement="bottom" container="body" triggers="hover"></i>
+                              </div>
+                            </td>
+                            <td>
+                              <button class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12"><i
+                                  class="th-outline-add-circle"></i>Add </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item accordion-parent-item">
+        <h2 class="accordion-header accordion-parent-header" id="accordionDoubleParent_headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionDoubleParent_CollapseTwo" aria-expanded="false"
+            aria-controls="accordionDoubleParent_CollapseTwo">
+            <div class="accordion-header-left ">
+              <ul class="accordion-header-item">
+                <li>Supplier Name: Nilishbhai</li>
+                <li>Mobile No +91 98985 985452</li>
+              </ul>
+            </div>
+            <div class="accordion-header-right">
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+              <div class="dropdown">
+                <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown" data-bs-toggle="dropdown"
+                  aria-expanded="false" ngbTooltip="More Option" placement="bottom" container="body" triggers="hover">
+                  <i class="th th-outline-more"></i>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                        class="th th-outline-edit"></i>Edit</a></li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local-expenses']"><i
+                        class="th th-outline-add-circle"></i>Add Expense</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR Code</a>
+                  </li>
+                  <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                        class="th th-outline-box"></i>Carton Mapping</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make Payment</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As Received</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel Order</a>
+                  </li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item text-danger" href="#"><i class="th th-outline-trash"></i>Delete</a></li>
+                </ul>
+              </div>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionDoubleParent_CollapseTwo" class="accordion-collapse collapse"
+          aria-labelledby="accordionDoubleParent_headingTwo" data-bs-parent="#accordionDoubleParent">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="accordion accordion-group " id="accordionDoubleNormal_2">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_2_HeadingOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_2_CollapseOne" aria-expanded="true"
+                    aria-controls="accordionDoubleNormal_2_CollapseOne">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item accordion-header-item-normal">
+                        <li>Transit ID: #458555</li>
+                        <li>Date: 5/10/2024</li>
+                        <li>LR Copy: <span class="text-primary">LR.jpg</span></li>
+                        <li>Bus Name: 8562</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                        container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+                      <div class="dropdown">
+                        <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                          data-bs-toggle="dropdown" aria-expanded="false" ngbTooltip="More Option" placement="bottom"
+                          container="body" triggers="hover">
+                          <i class="th th-outline-more"></i>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                class="th th-outline-edit"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add Expense</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR
+                              Code</a>
+                          </li>
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                                class="th th-outline-box"></i>Carton Mapping</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make
+                              Payment</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As
+                              Received</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel
+                              Order</a>
+                          </li>
+                          <li>
+                            <hr class="dropdown-divider">
+                          </li>
+                          <li><a class="dropdown-item text-danger" href="#"><i
+                                class="th th-outline-trash"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_2_CollapseOne" class="accordion-collapse collapse show"
+                  aria-labelledby="accordionDoubleNormal_2_HeadingOne" data-bs-parent="#accordionDoubleNormal_2">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th>Item Details</th>
+                            <th>PO Cartons</th>
+                            <th>PCS/Carton</th>
+                            <th>Total Qty</th>
+                            <th>Received <br />Carton</th>
+                            <th>Received <br />Carton Qty</th>
+                            <th>Total Rec. Qty</th>
+                            <th>Due Carton</th>
+                            <th>Purchase Price</th>
+                            <th>Total Amount</th>
+                            <th>Bill No</th>
+                            <th>GST TAX %</th>
+                            <th>GST AMT</th>
+                            <th>Total AMT</th>
+                            <th>Remarks</th>
+                            <th>Stock Type</th>
+                            <th>Photo</th>
+                            <th>QC Check List</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of [1,2,3,4,5]">
+                            <td class="tbl-user">
+                              <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                  <input type="checkbox" id="tbl-checkbox1" class="material-inputs filled-in" />
+                                  <label for="tbl-checkbox1"></label>
+                                </div>
+                                <span>01.</span>
+                                <div class="tbl-user-wrapper">
+                                  <div class="tbl-user-image">
+                                    <img src="assets/images/avatar.jpg" alt="valamji">
+                                  </div>
+                                  <div class="tbl-user-text-action">
+                                    <div class="tbl-user-text">
+                                      <p>Ink Pen</p>
+                                      <span>SKU #58545854585</span>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown">
+                                    <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                      data-bs-toggle="dropdown" aria-expanded="false"
+                                      data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                      placement="bottom" container="body" triggers="hover">
+                                      <i class="th th-outline-more"></i>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                      <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                            class="th th-outline-edit"></i>Edit</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add
+                                          Expense</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download
+                                          PDF</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send
+                                          WA/Tel.</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print
+                                          Carton QR
+                                          Code</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box"></i>Carton
+                                          Mapping</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit
+                                          Ticket</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-dollar-circle"></i>Make
+                                          Payment</a></li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-tick-circle"></i>Mark As
+                                          Received</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-close-circle"></i>Cancel
+                                          Order</a></li>
+                                      <li>
+                                        <hr class="dropdown-divider">
+                                      </li>
+                                      <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="th th-outline-trash"></i>Delete</a></li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td>5</td>
+                            <td>50</td>
+                            <td>250</td>
+                            <td>3</td>
+                            <td>48</td>
+                            <td>144</td>
+                            <td>2</td>
+                            <td>100</td>
+                            <td>14400</td>
+                            <td>#565565</td>
+                            <td>18</td>
+                            <td>900</td>
+                            <td>5900</td>
+                            <td>kale mokalshe-gujrat transport ma</td>
+                            <td class="tbl-form-group-borderless">
+                              <div class="form-group theme-ngselect">
+                                <ng-select placeholder="Stock Type" [multiple]="false" [clearable]="false"
+                                  [items]="demo" bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1"
+                                  appendTo="body">
+                                </ng-select>
+                              </div>
+                            </td>
+                            <td>
+                              <div class="d-flex align-items-center">5
+                                <i class="th th-bold-add-circle ms-auto text-primary" ngbTooltip="Add Photo"
+                                  placement="bottom" container="body" triggers="hover"></i>
+                              </div>
+                            </td>
+                            <td>
+                              <button class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12"><i
+                                  class="th-outline-add-circle"></i>Add </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_2_HeadingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_2_CollapseTwo" aria-expanded="false"
+                    aria-controls="accordionDoubleNormal_2_CollapseTwo">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item accordion-header-item-normal">
+                        <li>Transit ID: #458555</li>
+                        <li>Date: 5/10/2024</li>
+                        <li>LR Copy: <span class="text-primary">LR.jpg</span></li>
+                        <li>Bus Name: 8562</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                        container="body" triggers="hover"><i class="th th-outline-arrow-right-1"></i></button>
+                      <div class="dropdown">
+                        <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                          data-bs-toggle="dropdown" aria-expanded="false" ngbTooltip="More Option" placement="bottom"
+                          container="body" triggers="hover">
+                          <i class="th th-outline-more"></i>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                class="th th-outline-edit"></i>Edit</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add Expense</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download PDF</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send WA/Tel.</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print Carton QR
+                              Code</a>
+                          </li>
+                          <li><a class="dropdown-item" [routerLink]="['/users/purchases/po-local-carton-mapping']"><i
+                                class="th th-outline-box"></i>Carton Mapping</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit Ticket</a></li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-dollar-circle"></i>Make
+                              Payment</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-tick-circle"></i>Mark As
+                              Received</a>
+                          </li>
+                          <li><a class="dropdown-item" href="#"><i class="th th-outline-close-circle"></i>Cancel
+                              Order</a>
+                          </li>
+                          <li>
+                            <hr class="dropdown-divider">
+                          </li>
+                          <li><a class="dropdown-item text-danger" href="#"><i
+                                class="th th-outline-trash"></i>Delete</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_2_CollapseTwo" class="accordion-collapse collapse"
+                  aria-labelledby="accordionDoubleNormal_2_HeadingTwo" data-bs-parent="#accordionDoubleNormal_2">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th>Item Details</th>
+                            <th>PO Cartons</th>
+                            <th>PCS/Carton</th>
+                            <th>Total Qty</th>
+                            <th>Received <br />Carton</th>
+                            <th>Received <br />Carton Qty</th>
+                            <th>Total Rec. Qty</th>
+                            <th>Due Carton</th>
+                            <th>Purchase Price</th>
+                            <th>Total Amount</th>
+                            <th>Bill No</th>
+                            <th>GST TAX %</th>
+                            <th>GST AMT</th>
+                            <th>Total AMT</th>
+                            <th>Remarks</th>
+                            <th>Stock Type</th>
+                            <th>Photo</th>
+                            <th>QC Check List</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of [1,2,3,4,5]">
+                            <td class="tbl-user">
+                              <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                  <input type="checkbox" id="tbl-checkbox1" class="material-inputs filled-in" />
+                                  <label for="tbl-checkbox1"></label>
+                                </div>
+                                <span>01.</span>
+                                <div class="tbl-user-wrapper">
+                                  <div class="tbl-user-image">
+                                    <img src="assets/images/avatar.jpg" alt="valamji">
+                                  </div>
+                                  <div class="tbl-user-text-action">
+                                    <div class="tbl-user-text">
+                                      <p>Ink Pen</p>
+                                      <span>SKU #58545854585</span>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown">
+                                    <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                      data-bs-toggle="dropdown" aria-expanded="false"
+                                      data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                      placement="bottom" container="body" triggers="hover">
+                                      <i class="th th-outline-more"></i>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                      <li><a class="dropdown-item" [routerLink]="['/users/purchases/new-po-local']"><i
+                                            class="th th-outline-edit"></i>Edit</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-add-circle"></i>Add
+                                          Expense</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="bi bi-download"></i>Download
+                                          PDF</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-whatsapp"></i>Send
+                                          WA/Tel.</a></li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-barcode"></i>Print
+                                          Carton QR
+                                          Code</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box"></i>Carton
+                                          Mapping</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i class="th th-outline-box-1"></i>Audit
+                                          Ticket</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-dollar-circle"></i>Make
+                                          Payment</a></li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-tick-circle"></i>Mark As
+                                          Received</a>
+                                      </li>
+                                      <li><a class="dropdown-item" href="#"><i
+                                            class="th th-outline-close-circle"></i>Cancel
+                                          Order</a></li>
+                                      <li>
+                                        <hr class="dropdown-divider">
+                                      </li>
+                                      <li><a class="dropdown-item text-danger" href="#"><i
+                                            class="th th-outline-trash"></i>Delete</a></li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td>5</td>
+                            <td>50</td>
+                            <td>250</td>
+                            <td>3</td>
+                            <td>48</td>
+                            <td>144</td>
+                            <td>2</td>
+                            <td>100</td>
+                            <td>14400</td>
+                            <td>#565565</td>
+                            <td>18</td>
+                            <td>900</td>
+                            <td>5900</td>
+                            <td>kale mokalshe-gujrat transport ma</td>
+                            <td class="tbl-form-group-borderless">
+                              <div class="form-group theme-ngselect">
+                                <ng-select placeholder="Stock Type" [multiple]="false" [clearable]="false"
+                                  [items]="demo" bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1"
+                                  appendTo="body">
+                                </ng-select>
+                              </div>
+                            </td>
+                            <td>
+                              <div class="d-flex align-items-center">5
+                                <i class="th th-bold-add-circle ms-auto text-primary" ngbTooltip="Add Photo"
+                                  placement="bottom" container="body" triggers="hover"></i>
+                              </div>
+                            </td>
+                            <td>
+                              <button class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12"><i
+                                  class="th-outline-add-circle"></i>Add </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>

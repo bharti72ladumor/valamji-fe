@@ -1,0 +1,214 @@
+@let s = inquiryService;
+<div class="page-content page-content-with-tabs" [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.VIEW_INQUIRY, view: true}">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>Inquiry</h4>
+    </div>
+    <div class="page-title-right">
+      @if(s.selectedTab() === s.enumForTab.IMAGE_INQUIRES) {
+        <!-- <button class="btn btn-sm btn-primary btn-icon-text" [routerLink]="['/users/inquiry/new-inquiries']">
+          <i class="th th-outline-add-circle"></i>Add New
+        </button> -->
+        <button [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.LINK_INQUIRY}"
+          [disabled]="s.checkIfAnySelected()" (click)="s.openMergeImagesModal(mergeImagesModal)"
+          class="btn btn-sm btn-primary btn-icon-text">
+          <i class="th th-outline-add-circle"></i>Merge
+        </button>
+        <button [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.DELETE_IMAGE_INQUIRY}"
+          [disabled]="s.emptyInquiryImageData()" (click)="s.openClearInquiryImagesModal(clearInqImageModal)"
+          class="btn btn-sm btn-outline-white btn-icon-text text-danger">
+          <i class="th th-outline-trash"></i>Delete
+        </button>
+      }
+      <button (click)="s.onRefresh()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class='nav-tabs-outer nav-new nav-tabs-style2'>
+      <div class="tab-content" id="nav-tabContent">
+        <ul ngbNav #nav="ngbNav" class="nav-tabs" [destroyOnHide]="false" [activeId]="s.selectedTab()" (activeIdChange)="s.onChangeTab($event)">
+          <li [ngbNavItem]="s.enumForTab.IMAGE_INQUIRES">
+            <button ngbNavLink class="nav-link" type="button">
+              <i class="th th-outline-image"></i>Image Inquiries
+            </button>
+            <ng-template ngbNavContent>
+              <app-image-inquires />
+            </ng-template>
+          </li>
+          <li [ngbNavItem]="s.enumForTab.MAPPED_IMAGES">
+            <button ngbNavLink class="nav-link" type="button">
+              <i class="th th-outline-document-text"></i>Mapped Images
+            </button>
+            <ng-template ngbNavContent>
+              <app-mapped-images />
+            </ng-template>
+          </li>
+        </ul>
+        <div [ngbNavOutlet]="nav" class="tab-content pt-0"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLEAR IMAGES MODAL -->
+<ng-template #clearInqImageModal let-modal>
+  <div class="modal-theme modal-confirmation modal-reject">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        @let a = s.checkIfAnySelected();
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-danger"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are you sure?</h5>
+            <p *ngIf="!a">Do you want to delete selected image inquiries? <br>
+              This action cannot be undone.</p>
+            <p *ngIf="a">Do you want to delete all image inquiries? <br>
+              This action cannot be undone.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+          <button (click)="s.onClearInquiryImages(modal)" type="button" class="btn btn-primary btn-icon-text"> <i
+              class="th th-outline-tick-circle"></i>
+            Yes, Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- MERGE IMAGES MODAL -->
+<ng-template #mergeImagesModal let-modal>
+  <div class="modal-theme">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Map Images</h5>
+        <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body" [formGroup]="s.formGroupMerge">
+
+        <div class="">
+          <div class="form-group ">
+            <div class="form-control-wrapper">
+              <div class="radio radio-primary form-check-inline">
+                <input (change)="s.onChangeType()" type="radio" id="newItem" formControlName="type"
+                  [value]="s.enumForType.NEW_ITEM">
+                <label for="newItem">New Item</label>
+              </div>
+              <div class="radio radio-primary form-check-inline">
+                <input (change)="s.onChangeType()" type="radio" id="existingItem" formControlName="type"
+                  [value]="s.enumForType.EXISTING_ITEM">
+                <label for="existingItem">Existing Item</label>
+              </div>
+            </div>
+          </div>
+          @let typeI = s.type === s.enumForType.EXISTING_ITEM;
+          <div class="form-group theme-ngselect " [ngClass]="{ 'required': !typeI }">
+            <div class="form-label">Add Tags</div>
+            <ng-select *ngIf="!typeI" formControlName="tag" class="" placeholder="Select or type to add new"
+              [hideSelected]="false" [clearable]="false" addTagText="Add New Tag" [addTag]="true"
+              [items]="s.dropdownData.tag" bindLabel="label" [clearSearchOnAdd]="true"
+              [inputAttrs]="{maxlength: '100'}">
+            </ng-select>
+            <ng-select *ngIf="typeI" (change)="s.onChangeTag($event)" formControlName="tag" class=""
+              placeholder="Select Tag" [hideSelected]="false" [clearable]="true" [addTag]="false"
+              [items]="s.dropdownData.tag" bindLabel="label" bindValue="value" [clearSearchOnAdd]="true">
+            </ng-select>
+            <div class="message error-message"
+              *ngIf="s.formGroupMerge.controls['tag'].hasError('required') && s.formGroupMerge.controls['tag'].touched">
+              {{s.utilsService.validationService.TAG_REQ}}
+            </div>
+          </div>
+          @if(!typeI) {
+          <div class="form-group required">
+            <div class="form-label">Item Name</div>
+            <input [maxlength]="s.utilsService.validationService.MAX_200" formControlName="itemName" type="text"
+              class="form-control" placeholder="Enter Item Name">
+            <div class="message error-message"
+              *ngIf="s.formGroupMerge.controls['itemName'].hasError('required') &&  s.formGroupMerge.controls['itemName'].touched">
+              {{s.utilsService.validationService.ITEM_NAME_REQ}}
+            </div>
+            <div class="message error-message"
+              *ngIf="!s.formGroupMerge.controls['itemName'].hasError('required') && !s.formGroupMerge.controls['itemName'].valid && s.formGroupMerge.controls['itemName'].touched">
+              {{s.utilsService.validationService.ITEM_NAME_INVALID}}
+            </div>
+          </div>
+          }
+          @if(typeI){
+          <div class="form-group theme-ngselect theme-ngselect-item-modal required w-100">
+            <div class="form-label">Item</div>
+            <ng-select [items]="s.dropdownData.items" bindLabel="displayName" placeholder="Select Item" bindValue="id"
+              formControlName="itemId" [virtualScroll]="true" [searchFn]="s.customSearchFn">
+              <ng-template ng-label-tmp let-item="item">
+                <div class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image" *ngIf="item.formattedName">
+                        <img [src]="item.formattedName ? (s.utilsService.imgPath + item.formattedName) : ''"
+                          alt="valamji">
+                      </div>
+                      <div class="tbl-user-image" *ngIf="!item.formattedName">
+                        {{item.displayName?.charAt(0).toUpperCase()}}
+                      </div>
+                      <div class="tbl-user-text-action">
+                        <div class="tbl-user-text po-description">
+                          <p>{{ item.displayName }} </p>
+                          <span>{{item.skuId ? item.skuId : item.dummySKUId}}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+              <ng-template ng-option-tmp let-item="item">
+                <div class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image" *ngIf="item.formattedName">
+                        <img [src]="item.formattedName ? (s.utilsService.imgPath + item.formattedName) : ''"
+                          alt="valamji">
+                      </div>
+                      <div class="tbl-user-image" *ngIf="!item.formattedName">
+                        {{item.displayName?.charAt(0).toUpperCase()}}
+                      </div>
+                      <div class="tbl-user-text-action">
+                        <div class="tbl-user-text">
+                          <p>{{ item.displayName }} </p>
+                          <span>{{item.skuId ? item.skuId : item.dummySKUId}}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </ng-select>
+            <div class="message error-message"
+              *ngIf="s.formGroupMerge.controls['itemId'].hasError('required') &&  s.formGroupMerge.controls['itemId'].touched">
+              {{s.utilsService.validationService.ITEM_REQ}}
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-group full-width-btn ">
+          <button (click)="s.onSaveImageMergeMapping(modal)" type="button" class="btn btn-primary btn-icon-text"> <i
+              class="th th-outline-tick-circle"></i>
+            Map</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text" (click)="modal.close()">
+            Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

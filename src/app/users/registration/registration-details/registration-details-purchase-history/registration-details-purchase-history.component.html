@@ -1,0 +1,129 @@
+<div class="card card-theme ">
+  <div class="card-body pt-0 p">
+    <div class="page-filters p-0">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="search" class="form-control" placeholder="Search by PO No">
+          </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+          <div class="form-group-icon-end">
+            <i class="th th-outline-calendar"></i>
+            <input type="text" placeholder="Last 30 days" class="form-control">
+          </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+          <ng-select class="" placeholder="Active" [multiple]="false" [clearable]="false" [items]="Status"
+            bindLabel="name" bindValue="id" [(ngModel)]="selectedStatus">
+          </ng-select>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="form-group theme-ngselect form-group-sm form-group-export">
+          <ng-select class="" placeholder="Export All" [multiple]="false" [clearable]="false" [items]="Option"
+            bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+          </ng-select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body p-0">
+
+
+
+
+    <div class="table-responsive mb-5">
+      <table class="table-theme table-hover table table-bordered ">
+        <thead class="border-less">
+          <tr>
+            <th class="">PO Date</th>
+            <th>Purchase Order #</th>
+            <th>Purchase Qty (Carton)</th>
+            <th>Delivery Date</th>
+            <th>Total</th>
+            <th>PO Status</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of [1,2,3,]">
+            <td class="text-black">
+              <b>07/08/2024</b>
+            </td>
+            <td>#45655585</td>
+            <td>120</td>
+            <td>03/09/2024</td>
+            <td>₹ 150000.00</td>
+            <td>Draft</td>
+          </tr>
+          <tr>
+            <td class="text-black">
+              <b>07/08/2024</b>
+            </td>
+            <td>#45655585</td>
+            <td>120</td>
+            <td>03/09/2024</td>
+            <td>₹ 150000.00</td>
+            <td class="text-success">Completed</td>
+          </tr>
+          <tr>
+            <td class="text-black">
+              <b>07/08/2024</b>
+            </td>
+            <td>#45655585</td>
+            <td>120</td>
+            <td>03/09/2024</td>
+            <td>₹ 150000.00</td>
+            <td class="text-danger">Received-China</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+      <app-pagination></app-pagination>
+    </div>
+
+
+
+
+  </div>
+</div>
+
+
+
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteModal" tabindex="-1"
+  aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>Selected</b> Aisle & Racks.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

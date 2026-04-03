@@ -1,0 +1,136 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Print QR Code</h4>
+    </div>
+    <div class="page-title-right">
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="card card-theme card-table-sticky" [formGroup]="formGroup">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="print-qr-container">
+              <div class="card print-qr-card">
+                <h6 class="m-3 mt-4">Print QR Code</h6>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group form-group-lg"
+                        [ngClass]="{'form-error': formGroup.get('noOfQrCode').invalid && formGroup.get('noOfQrCode').touched}">
+                        <label class="form-label">No of QR Code you want to Print</label>
+                        <div class="form-group-icon-start">
+                          <i class="th th-outline-box"></i>
+                          <input type="text" class="form-control" placeholder="Enter Number" mask="separator.0"
+                            thousandSeparator="" formControlName="noOfQrCode"
+                            [maxLength]="utilsService.validationService.MAX_3">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group form-group-lg">
+                        <div class="form-label">Purpose</div>
+                        <div class="form-group-icon-start">
+                          <i class="th th-outline-box-tick"></i>
+                          <select class="form-select">
+                            <option selected="">Select</option>
+                            <option value="1" ng-reflect-value="1">One</option>
+                            <option value="2" ng-reflect-value="2">Two</option>
+                            <option value="3" ng-reflect-value="3">Three</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <button [disabled]="formGroup.invalid" (click)="openQRModal()" class="btn btn-primary btn-icon-text"> <i
+                          class="th th-outline-add-circle"></i>Print QR Code</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="print-qr-container">
+              <div class="card print-qr-card">
+                <h6 class="m-3 mt-4">Re-Print QR Code</h6>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group form-group-lg">
+                        <label class="form-label">Marka</label>
+                        <div class="form-group-icon-start">
+                          <i class="th th-outline-box"></i>
+                          <input type="text" class="form-control" placeholder="Enter">
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group form-group-lg">
+                        <div class="form-label">Box Number</div>
+                        <div class="form-group-icon-start">
+                          <i class="th th-outline-box-tick"></i>
+                          <select aria-label="Default select example" class="form-select">
+                            <option selected="">Select</option>
+                            <option value="1" ng-reflect-value="1">One</option>
+                            <option value="2" ng-reflect-value="2">Two</option>
+                            <option value="3" ng-reflect-value="3">Three</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <div class="location-card">
+                        <p> <i class="th th-outline-box"></i> Marka Current Locations</p>
+                        <h5>Z-11, A-12</h5>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <button class="btn btn-primary btn-icon-text" data-bs-toggle="modal" data-bs-target="#qrModal"> <i
+                          class="th th-outline-add-circle"></i> Re-Print QR Code</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ---------------------------- success Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-approve fade" id="prinQRPageModal" tabindex="-1"
+  aria-labelledby="prinQRPageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-check"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to print QR Code</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button (click)="downloadQR()" type="button" class="btn btn-primary btn-icon-text"> <i
+              class="th th-outline-tick-circle"></i> Yes, Print</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ---------------------------- success Modal ----------------------------- -->

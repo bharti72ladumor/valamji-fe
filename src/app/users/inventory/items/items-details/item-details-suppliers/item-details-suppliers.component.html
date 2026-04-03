@@ -1,0 +1,116 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search2">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input (input)="onSearch($event)" type="search" class="form-control" placeholder="Search by Name"
+                    [(ngModel)]="searchDetailSupplier">
+            </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+            <ng-select (change)="onChangeActive($event)" class="" placeholder="Status" [multiple]="false" [clearable]="true"
+                [items]="activeInactiveStatus" bindLabel="label" bindValue="value" [(ngModel)]="supplierFilterFlag">
+            </ng-select>
+        </div>
+    </div>
+    <div class="page-filters-right">
+    </div>
+</div>
+<div class="card card-theme card-table-sticky">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered table-sticky">
+                <thead class="border-less">
+                    <tr>
+                        <th class="d-flex align-items-center gap-2">
+                            Supplier Name
+                        </th>
+                        <th>Company Name</th>
+                        <th>Email</th>
+                        <th>Work Phone</th>
+                        <th>Attachments</th>
+                        <th>No of Items</th>
+                        <th>Supplier Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of itemObjDetail?.supplier; index as i; trackBy: trackBy">
+                        <td class="tbl-user">
+                            <a>
+                                <div class="tbl-user-checkbox-srno">
+                                    <div class="tbl-user-wrapper">
+                                        <div class="tbl-user-image cursor-pointer" [routerLink]="'/users/registration/registration-details/' + item.id + '/' + item.isActive">
+                                            <img loading="lazy"
+                                                [src]="item?.formattedName ? (utilsService.imgPath + item?.formattedName) : 'assets/images/avatar-default.svg'"
+                                                alt="valamji">
+                                        </div>
+                                        <div class="tbl-user-text-action">
+                                            <div class="tbl-user-text">
+                                                <p>{{item?.displayName}}</p>
+                                                <span *ngIf="item?.supplierDetailShortCode">ID: {{item?.supplierDetailShortCode}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </td>
+                        <td>{{item.companyName ? item.companyName : '-'}}</td>
+                        <td>{{item.email ? item.email : '-'}}</td>
+                        <td>{{item.countryExtension}} {{item.phone ? (item.phone | asterick: 4) : '-'}}</td>
+                        <td>
+                            <ng-container *ngIf="item.registrationDocsList">
+                                <app-attachment-download-dropdown [isDelete]="false" [local]="false"
+                                    [fileList]="item.registrationDocsList"></app-attachment-download-dropdown>
+                            </ng-container>
+                            <ng-container *ngIf="!item.registrationDocsList">
+                                -
+                            </ng-container>
+                        </td>
+                        <td>{{item.associateItems}}</td>
+                        <td class="fw-600" [ngClass]="{'text-success ': item.isActive, 'text-danger': !item.isActive}">{{item.isActive ?
+                            'Active' : 'Inactive'}}</td>
+                    </tr>
+                    <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(itemObjDetail?.supplier)">
+                        <td colspan="20" class="text-center">
+                          <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                        </td>
+                      </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- <div class="paginationbox">
+    <app-pagination></app-pagination>
+</div> -->
+
+<!-- ---------------------------- Delete Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteFileModal" tabindex="-1"
+    aria-labelledby="deleteFileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{"SelectedRecords"}}</b> Attachments File.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ---------------------------- Delete Modal ----------------------------- -->

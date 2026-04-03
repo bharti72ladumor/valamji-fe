@@ -1,0 +1,540 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input type="text" class="form-control" placeholder="Search by Bill No">
+            </div>
+        </div>
+        <div class="form-group form-group-sm  ">
+            <div class="form-control-wrapper">
+                <div class="form-group-icon-end">
+                    <i class="th th-outline-calendar-1"></i>
+                    <input type="text" class="form-control" placeholder="Last 30 days">
+                </div>
+            </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+            <ng-select placeholder="Customer" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                bindValue="id" [(ngModel)]="selectedDemo1">
+            </ng-select>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+            <ng-select placeholder="Delivery Type" [multiple]="false" [clearable]="false" [items]="demo"
+                bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1">
+            </ng-select>
+        </div>
+    </div>
+    <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+            <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Export
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+
+    </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+    <div class="card-body p-0">
+        <div class="table-responsive ">
+            <table class="table-theme table-hover table table-bordered tbl-collapse  table-sticky">
+                <thead class="border-less">
+                    <tr class="">
+                        <th>
+                            <span>01.</span> Bill No
+                        </th>
+                        <th>Inq. Country</th>
+                        <th>Payment Term</th>
+                        <th>Delivery Type</th>
+                        <th>Customer Name</th>
+                        <th>Mobile No</th>
+                        <th>Item Tally By</th>
+                        <th>Refiller Name (Warehouse )</th>
+                        <th>Refiller Name (Rack)</th>
+                        <th>Order Note</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of [1,2]">
+                        <tr [ngClass]="{'tbl-bg-secondary-two': isExpanded}">
+                            <td class=" tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                    <span>01.</span>
+                                    <b class="text-black">
+                                        5455
+                                    </b>
+                                </div>
+                            </td>
+                            <td>China</td>
+                            <td>COD</td>
+                            <td>Pickup By Customer</td>
+                            <td>Nilesh</td>
+                            <td>+91 9858548541</td>
+                            <td>Gayatri</td>
+                            <td>Asha</td>
+                            <td>Mital</td>
+                            <td>dfgh sdfhsdfj</td>
+                            <td class="tbl-action">
+                                <div class="tbl-action-group">
+                                    <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip"
+                                        placement="bottom" container="body" triggers="hover">
+                                        <i class="th-outline-arrow-right-1"></i>
+                                    </button>
+                                    <div class="dropdown">
+                                        <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                            data-bs-toggle="dropdown" aria-expanded="false"
+                                            data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                            placement="bottom" container="body" triggers="hover">
+                                            <i class="th th-outline-more"></i>
+                                        </button>
+                                        <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                            <li><a class="dropdown-item" [routerLink]="'/users/sales/new-sales-bills'">
+                                                    <i class="th th-outline-dollar-circle"></i>Add Payment</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="th th-outline-printer"></i>Print Invoice With GST</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="th th-outline-printer"></i>Print Invoice</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="bi bi-download"></i>E-Way Bill</a>
+                                            </li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger" href=""><i
+                                                        class="th th-outline-trash"></i>Delete</a>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                    <button class="btn btn-xs text-color btn-icon btn-link collapse-arrow "
+                                        data-bs-toggle="collapse" (click)="toggleExpand()"
+                                        [attr.aria-expanded]="isExpanded" href="#table-collapse-2" role="button"
+                                        aria-expanded="false" aria-controls="table-collapse-2">
+                                        <i class="th th-outline-arrow-right-3"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="collapse show" id="table-collapse-2">
+                            <td colspan="30" class="p-0 tbl-collapse-child">
+
+                                <div class="table-responsive">
+                                    <table class="table-theme table-hover table table-bordered  table-sticky">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th>Item Details</th>
+                                                <th>Marka</th>
+                                                <th>Carton</th>
+                                                <th>PCS/Carton</th>
+                                                <th>Total Qty</th>
+                                                <th>Loose Qty</th>
+                                                <th>Total Qty <br />(Ordered)</th>
+                                                <th>Carton Rate</th>
+                                                <th>Total Amount</th>
+                                                <th>Requested <br />Qty</th>
+                                                <th>Offered Price</th>
+                                                <th>Requested <br />Price</th>
+                                                <th>Average Price</th>
+                                                <th>GST (%)</th>
+                                                <th>GST Amount</th>
+                                                <th>Total Amount <br />(With GST)</th>
+                                                <th>Discount (%)</th>
+                                                <th>Discount <br />Amount</th>
+                                                <th>Final Amount</th>
+                                                <th>PO Import Status </th>
+                                                <th>Carton <br />Location <br />(Hold)</th>
+                                                <th>Warehouse <br />Location All <br />(Hold)</th>
+                                                <th>Rack Location <br />(Hold)</th>
+                                                <th>Received Qty <br />(Hold)</th>
+                                                <th>Note</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of [1,2]">
+                                                <td class="tbl-user">
+                                                    <div class="tbl-user-checkbox-srno">
+                                                        <span>01.</span>
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image">
+                                                                <img src="assets/images/dummy-product.png"
+                                                                    alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text-action">
+                                                                <div class="tbl-user-text">
+                                                                    <p>VO-58554</p>
+                                                                    <span>Water Bottle</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-xs btn-light-white btn-icon"
+                                                                    id="ViewDropDown" data-bs-toggle="dropdown"
+                                                                    aria-expanded="false"
+                                                                    data-bs-popper-config='{"strategy":"fixed"}'
+                                                                    ngbTooltip="More Option" placement="bottom"
+                                                                    container="body" triggers="hover">
+                                                                    <i class="th th-outline-more"></i>
+                                                                </button>
+                                                                <ul class="dropdown-menu"
+                                                                    aria-labelledby="ViewDropDown">
+                                                                    <li><a class="dropdown-item">
+                                                                            <i class="th th-outline-eye"></i>View Item
+                                                                            Details</a>
+                                                                    </li>
+                                                                    <hr class="dropdown-divider">
+                                                                    <li><a class="dropdown-item text-danger" href=""><i
+                                                                                class="th th-outline-close-circle"></i>Remove
+                                                                            Item</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Z0-585-58-A</td>
+                                                <td>5</td>
+                                                <td>20</td>
+                                                <td>100</td>
+                                                <td>500</td>
+                                                <td>600</td>
+                                                <td>50</td>
+                                                <td>1000</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <div class="form-group ">
+                                                        <input type="text" class="form-control" placeholder="500">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div
+                                                        class="d-flex align-items-center justify-content-between gap-1">
+                                                        <span>45</span>
+                                                        <!-- <button class="btn btn-xs btn-icon btn-transparent"><i
+                                                                class="th th-outline-copy"></i></button> -->
+                                                    </div>
+                                                </td>
+                                                <td>55</td>
+                                                <td>10%</td>
+                                                <td>100</td>
+                                                <td>1100</td>
+                                                <td>10</td>
+                                                <td>100</td>
+                                                <td>1000</td>
+                                                <td class="text-primary">Import</td>
+                                                <td>Z11, Z12z Z18</td>
+                                                <td>W1, W2, W3</td>
+                                                <td>Z11</td>
+                                                <td>
+                                                    <div
+                                                        class="d-flex align-items-center justify-content-between gap-1">
+                                                        <button class="btn btn-xs btn-link  text-primary">Same</button>
+                                                        <button
+                                                            class="btn btn-xs btn-link  text-primary">Different</button>
+                                                    </div>
+                                                </td>
+                                                <td>jhjkfdgk jkdf</td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="tbl-total tbl-bg-gray">
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </ng-container>
+                    <ng-container *ngFor="let item of [1,2]">
+                        <tr [ngClass]="{'tbl-bg-secondary-two': isExpanded}">
+                            <td class=" tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                    <span>01.</span>
+                                    <b class="text-black">
+                                        5455
+                                    </b>
+                                </div>
+                            </td>
+                            <td>China</td>
+                            <td>COD</td>
+                            <td>Door Delivery</td>
+                            <td>Nilesh</td>
+                            <td>+91 9858548541</td>
+                            <td>Kaka</td>
+                            <td>26-11-2024, 3:30</td>
+                            <td>12,000</td>
+                            <td>dfgh sdfhsdfj</td>
+                            <td class="tbl-action">
+                                <div class="tbl-action-group">
+                                    <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip"
+                                        placement="bottom" container="body" triggers="hover">
+                                        <i class="th-outline-arrow-right-1"></i>
+                                    </button>
+                                    <div class="dropdown">
+                                        <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                            data-bs-toggle="dropdown" aria-expanded="false"
+                                            data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                            placement="bottom" container="body" triggers="hover">
+                                            <i class="th th-outline-more"></i>
+                                        </button>
+                                        <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                            <!-- <li><a class="dropdown-item">
+                                                                            <i class="th th-outline-edit"></i>Edit</a>
+                                                                    </li>
+                                                                    -->
+                                            <!-- <li><a class="dropdown-item">
+                                                    <i class="th th-outline-scan-barcode"></i>Print Token</a>
+                                            </li>
+                                            -->
+                                            <!-- <li><a class="dropdown-item" data-bs-toggle="modal"
+                                                    data-bs-target="#Shipped_1Modal">
+                                                    <i class="th th-outline-user-add"></i>Assign Delivery Person</a>
+                                            </li> -->
+                                            <li><a class="dropdown-item" [routerLink]="'/users/sales/new-sales-bills'">
+                                                    <i class="th th-outline-dollar-circle"></i>Add Payment</a>
+                                            </li>
+                                            <li><a class="dropdown-item"
+                                                    [routerLink]="'/users/sales/new-sales-expenses'">
+                                                    <i class="th th-outline-add-circle"></i>Add Expense</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="th th-outline-printer"></i>Print Invoice With GST</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="th th-outline-printer"></i>Print Invoice</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="th th-outline-printer"></i>Print Label/Slip</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="bi bi-download"></i>E-Way Bill</a>
+                                            </li>
+                                            <!-- <li><a class="dropdown-item">
+                                                    <i class="bi bi-download"></i>LR Copy</a>
+                                            </li> -->
+                                            <li><a class="dropdown-item">
+                                                    <i class="th th-outline-arrow-left"></i>Back to SO</a>
+                                            </li>
+                                            <li><a class="dropdown-item">
+                                                    <i class="th th-outline-tick-circle"></i>Mark As Completed</a>
+                                            </li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger" href=""><i
+                                                        class="th th-outline-trash"></i>Delete</a>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                    <button class="btn btn-xs text-color btn-icon btn-link collapse-arrow "
+                                        data-bs-toggle="collapse" (click)="toggleExpand()"
+                                        [attr.aria-expanded]="isExpanded" href="#table-collapse-2" role="button"
+                                        aria-expanded="false" aria-controls="table-collapse-2">
+                                        <i class="th th-outline-arrow-right-3"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="collapse show" id="table-collapse-2">
+                            <td colspan="30" class="p-0 tbl-collapse-child">
+
+                                <div class="table-responsive">
+                                    <table class="table-theme table-hover table table-bordered  table-sticky">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th>Item Details</th>
+                                                <th>Marka</th>
+                                                <th>Carton</th>
+                                                <th>PCS/Carton</th>
+                                                <th>Total Qty</th>
+                                                <th>Loose Qty</th>
+                                                <th>Total Qty <br />(Ordered)</th>
+                                                <th>Carton Rate</th>
+                                                <th>Total Amount</th>
+                                                <th>Requested <br />Qty</th>
+                                                <th>Offered Price</th>
+                                                <th>Requested <br />Price</th>
+                                                <th>Average Price</th>
+                                                <th>GST (%)</th>
+                                                <th>GST Amount</th>
+                                                <th>Total Amount <br />(With GST)</th>
+                                                <th>Discount (%)</th>
+                                                <th>Discount <br />Amount</th>
+                                                <th>Final Amount</th>
+                                                <th>PO Import Status </th>
+                                                <th>Carton <br />Location <br />(Hold)</th>
+                                                <th>Warehouse <br />Location All <br />(Hold)</th>
+                                                <th>Rack Location <br />(Hold)</th>
+                                                <th>Received Qty <br />(Hold)</th>
+                                                <th>Note</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of [1,2]">
+                                                <td class="tbl-user">
+                                                    <div class="tbl-user-checkbox-srno">
+                                                        <span>01.</span>
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image">
+                                                                <img src="assets/images/dummy-product.png"
+                                                                    alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text-action">
+                                                                <div class="tbl-user-text">
+                                                                    <p>VO-58554</p>
+                                                                    <span>Water Bottle</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-xs btn-light-white btn-icon"
+                                                                    id="ViewDropDown" data-bs-toggle="dropdown"
+                                                                    aria-expanded="false"
+                                                                    data-bs-popper-config='{"strategy":"fixed"}'
+                                                                    ngbTooltip="More Option" placement="bottom"
+                                                                    container="body" triggers="hover">
+                                                                    <i class="th th-outline-more"></i>
+                                                                </button>
+                                                                <ul class="dropdown-menu"
+                                                                    aria-labelledby="ViewDropDown">
+                                                                    <li><a class="dropdown-item">
+                                                                            <i class="th th-outline-eye"></i>View Item
+                                                                            Details</a>
+                                                                    </li>
+                                                                    <hr class="dropdown-divider">
+                                                                    <li><a class="dropdown-item text-danger" href=""><i
+                                                                                class="th th-outline-close-circle"></i>Remove
+                                                                            Item</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Z0-585-58-A</td>
+                                                <td>5</td>
+                                                <td>20</td>
+                                                <td>100</td>
+                                                <td>500</td>
+                                                <td>600</td>
+                                                <td>50</td>
+                                                <td>1000</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <div class="form-group ">
+                                                        <input type="text" class="form-control" placeholder="500">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div
+                                                        class="d-flex align-items-center justify-content-between gap-1">
+                                                        <span>45</span>
+                                                        <!-- <button class="btn btn-xs btn-icon btn-transparent"><i
+                                                                class="th th-outline-copy"></i></button> -->
+                                                    </div>
+                                                </td>
+                                                <td>55</td>
+                                                <td>10%</td>
+                                                <td>100</td>
+                                                <td>1100</td>
+                                                <td>10</td>
+                                                <td>100</td>
+                                                <td>1000</td>
+                                                <td class="text-primary">Import</td>
+                                                <td>Z11, Z12z Z18</td>
+                                                <td>W1, W2, W3</td>
+                                                <td>Z11</td>
+                                                <td>
+                                                    <div
+                                                        class="d-flex align-items-center justify-content-between gap-1">
+                                                        <button class="btn btn-xs btn-link  text-primary">100</button>
+                                                    </div>
+                                                </td>
+                                                <td>jhjkfdgk jkdf</td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="tbl-total tbl-bg-gray">
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </ng-container>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+<div class="paginationbox pagination-fixed">
+    <app-pagination></app-pagination>
+</div>

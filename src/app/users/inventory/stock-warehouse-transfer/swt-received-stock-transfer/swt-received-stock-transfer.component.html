@@ -1,0 +1,287 @@
+<div class="page-content">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Received Stock Transfer </h4>
+        </div>
+        <div class="page-title-right">
+            <Button class="btn btn-sm btn-icon btn-outline-white"
+                [routerLink]="['/users/inventory/stock-warehouse-transfer']">
+
+                <i class="th th-close"></i>
+            </Button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class="card card-theme card-forms">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-12">
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label">Request Date</label>
+                            <div class="form-control-wrapper ">
+                                <div class="form-group-icon-end">
+                                    <i class="th th-outline-calendar-1"></i>
+                                    <input type="text" class="form-control" value="06-09-2024" placeholder="dd/mm/yyyy"
+                                        disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label">Expected Date</label>
+                            <div class="form-control-wrapper ">
+                                <div class="form-group-icon-end">
+                                    <i class="th th-outline-calendar-1"></i>
+                                    <input type="text" class="form-control" value="06-09-2024" placeholder="dd/mm/yyyy"
+                                        disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Pickup Person</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select class="" placeholder="Select" [multiple]="false" [clearable]="false"
+                                    [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Request Status</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select class="" placeholder="Draft" [multiple]="false" [clearable]="false"
+                                    [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Reason</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select class="" placeholder="Need Stock" value="Need Stock" [multiple]="false"
+                                    [clearable]="false" [items]="Option" bindLabel="name" bindValue="id"
+                                    [(ngModel)]="selectedOption" disabled>
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control mb-0">
+                            <label class="form-label">Note</label>
+                            <div class="form-control-wrapper ">
+                                <textarea placeholder="Enter Note" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row mb-2">
+                    <div class="col-md-4">
+                        <div class="form-group theme-ngselect form-group-inline-control mb-0">
+                            <label class="form-label">Send By</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select class="" placeholder="Fauji Bhajiya " [multiple]="false" [clearable]="false"
+                                    [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 mt-3">
+                        <div class="inner-title-wrapper">
+                            <div class="inner-title-left">
+                                <div class="inner-title-text">
+                                    <h6 class="">Associate Items*</h6>
+                                </div>
+                            </div>
+                            <div class="inner-title-rigth">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+
+
+                        <div class="table-responsive">
+                            <table class="table-theme table-hover table table-bordered ">
+                                <thead class="border-less">
+                                    <tr>
+                                        <th>Item Details</th>
+                                        <th>Packing Box No</th>
+                                        <th>Requested Qty</th>
+                                        <th>Arrive Qty</th>
+                                        <th>Received Qty</th>
+                                        <th>Rack Location</th>
+                                        <th>Warehouse</th>
+                                        <th>Location & Qty</th>
+                                        <th>Staff Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of [1,2,]">
+                                        <td class="tbl-user">
+                                            <div class="tbl-user-checkbox-srno">
+                                                <span>01</span>
+                                                <div class="tbl-user-wrapper">
+                                                    <div class="tbl-user-image"><img
+                                                            src="assets/images/dummy-product.png" alt="valamji"></div>
+                                                    <div class="tbl-user-text-action">
+                                                        <div class="tbl-user-text">
+                                                            <p>Ink Pen</p>
+                                                            <span>SKU #58545854585</span>
+                                                        </div>
+                                                        <div class="user-action">
+
+                                                            <button class="btn-user-action"><i
+                                                                    class="th th-outline-close-circle"></i></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>10</td>
+                                        <td>200</td>
+                                        <td>150</td>
+                                        <td>
+                                            <div class="form-group">
+                                                <input type="text" class="form-control">
+                                            </div>
+                                        </td>
+                                        <td>Z-11, Z-12</td>
+                                        <td>
+                                            <div class="form-group theme-ngselect">
+                                                <ng-select class="" placeholder="Warehouse 1" [multiple]="false"
+                                                    [clearable]="false" [items]="Option" bindLabel="name" bindValue="id"
+                                                    [(ngModel)]="selectedOption" appendTo="body">
+                                                </ng-select>
+                                            </div>
+                                        </td>
+                                        <td class="tbl-level">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="form-group theme-ngselect">
+                                                    <ng-select class="" placeholder="Warehouse 1" [multiple]="false"
+                                                        [clearable]="false" [items]="Option" bindLabel="name"
+                                                        bindValue="id" [(ngModel)]="selectedOption" appendTo="body">
+                                                    </ng-select>
+                                                </div>
+                                                <div class="form-group ">
+                                                    <input type=" text" class="form-control">
+                                                </div>
+                                                <a class="text-link text-decoration-none fs-16"> <i
+                                                        class="th th-outline-add-circle"></i> </a>
+                                            </div>
+                                        </td>
+                                        <td>Nilam</td>
+                                    </tr>
+                                    <tr class="tbl-add-row">
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group theme-ngselect">
+                                                <ng-select class="" placeholder="Tables" [multiple]="false"
+                                                    [clearable]="false" [items]="demo2" bindLabel="name" bindValue="id"
+                                                    [(ngModel)]="selectedDemo2" appendTo="body">
+                                                </ng-select>
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Enter">
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Enter">
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Enter">
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Enter">
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Enter">
+                                            </div>
+                                        </td>
+
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group theme-ngselect">
+                                                <ng-select class="" placeholder="Tables" [multiple]="false"
+                                                    [clearable]="false" [items]="demo2" bindLabel="name" bindValue="id"
+                                                    [(ngModel)]="selectedDemo2" appendTo="body">
+                                                </ng-select>
+                                            </div>
+                                        </td>
+
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="form-group theme-ngselect">
+                                                    <ng-select class="" placeholder="Tables" [multiple]="false"
+                                                        [clearable]="false" [items]="demo2" bindLabel="name"
+                                                        bindValue="id" [(ngModel)]="selectedDemo2" appendTo="body">
+                                                    </ng-select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <input type="text" class="form-control" placeholder="Enter">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group-borderless">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Enter">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="tbl-add-new">
+                                        <td colspan="100">
+                                            <button class="btn btn-sm btn-link btn-icon-text text-primary">
+                                                <i class="th-bold-add-circle"></i> Add New Row </button>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+
+                            </table>
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="inner-title-wrapper">
+                            <div class="inner-title-left">
+                                <div class="inner-title-text">
+                                    <h6>Attach File(s) to inventory adjustment</h6>
+                                </div>
+                            </div>
+                            <div class="inner-title-rigth"></div>
+                        </div>
+                        <div class="form-group w-auto">
+                            <button class="btn btn-fileupload btn-fileupload-white mb-3"><i class="bi bi-upload"></i>
+                                Upload File <input type="file" ref="{imageRef}"
+                                    accept="image/x-png,image/jpeg,image/jpg"></button>
+                            <div class="message"> You can upload a maximum of 5 files, 10MB each</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Save</button>
+                    <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"
+                        [routerLink]="['/users/inventory/stock-warehouse-transfer']"><i
+                            class="th th-outline-close-circle"></i>Cancel</button>
+                </div>
+                <div class='bottombar-right'>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

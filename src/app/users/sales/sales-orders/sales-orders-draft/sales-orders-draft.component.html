@@ -1,0 +1,1509 @@
+@let service = salesOrderService;
+@let isDraftTab = service.selectedTab() === service.enumForTabs.DRAFT;
+@let inputPlaceHolder = isDraftTab ? 'Search by ID' : 'Search by ID';
+@let isExtendReleaseRole = salesOrderService.utilsService.checkPageAccess([salesOrderService.utilsService.enumForPage.EXTEND_RELEASE_HOLD]);
+@let cancelRole = salesOrderService.utilsService.checkPageAccess([salesOrderService.utilsService.enumForPage.CANCEL_SO]);
+@let editSO = salesOrderService.utilsService.checkPageAccess([salesOrderService.utilsService.enumForPage.EDIT_SO]);
+@let deleteSO = salesOrderService.utilsService.checkPageAccess([salesOrderService.utilsService.enumForPage.DELETE_SO]);
+@let isDispatchTab = service.selectedTab() === service.enumForTabs.DISPATCHED;
+@let isCompletedTab = service.selectedTab() === service.enumForTabs.COMPLETED;
+@let isSOTab = service.selectedTab() === service.enumForTabs.SO_CREATED;
+@let isDraftOrSoTab = isDraftTab || isSOTab;
+@let isDispatchOrCompletedTab = isDispatchTab || isCompletedTab;
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input (change)="service.onChangeFilter($event, 'search')"
+                    [ngModel]="service.paginationRequest.get().searchText" type="text" class="form-control"
+                    [placeholder]="inputPlaceHolder">
+            </div>
+        </div>
+        <div class="form-group form-group-sm date-range-filter">
+            <div class="form-group-icon-end">
+                @if(service.paginationRequest.get().dateRange) {
+                    <i class="th-bold-close-circle cursor-pointer" (click)="service.onClearDateOnly()"></i>
+                }   @else {
+                    <i (click)="open()" class="th th-outline-calendar ngx-daterangepicker-action"></i>
+                }
+                <input #pickerDirective class="form-control" type="text" ngxDaterangepickerMd readonly
+                    [ngModel]="service.paginationRequest.get().dateRange"
+                    (ngModelChange)="service.onChangeFilter($event, 'date')" [showCustomRangeLabel]="true"
+                    [alwaysShowCalendars]="true" [ranges]="utilsService.ranges" [linkedCalendars]="false"
+                    [showClearButton]="false" [placeholder]="isDraftTab ? 'Draft Date' : 'SO Created Date'" [autoApply]="true" [showRangeLabelOnInput]="true"
+                    startKey="start" endKey="end">
+            </div>
+        </div>
+        <div class="form-group theme-ngselect filter-item-all">
+            <ng-select (ngModelChange)="service.onChangeFilter($event, 'customerId')"
+                [ngModel]="service.paginationRequest.get().customerId" placeholder="Customer" [multiple]="false"
+                [clearable]="true" [items]="service.dropdown.customerLead" bindLabel="displayName" bindValue="id">
+            </ng-select>
+        </div>
+        @if(isDraftTab){
+            <div class="checkbox checkbox-primary checkbox-small">
+                <input (ngModelChange)="service.onChangeFilter($event, 'showOnlyHold')"
+                    [ngModel]="service.paginationRequest.get().showOnlyHold" type="checkbox" id="Hold_checkbox"
+                    class="material-inputs filled-in" />
+                <label for="Hold_checkbox"> Show Only Hold Items</label>
+            </div>
+        }
+        @if(isDispatchOrCompletedTab) {
+            <div class="form-group form-group-sm theme-ngselect filter-select">
+                <ng-select (ngModelChange)="service.onFilterDeliveryTypeChange($event)"
+                    [ngModel]="service.paginationRequest.get().deliveryType" placeholder="Delivery Type"
+                    [multiple]="false" [clearable]="true"
+                    [items]="service.dispatchCompletedDropdown?.deliveryTypes" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+            @if(service.selectedFilterDeliveryType() === service.enumForDeliveryTypes.TRANSPORT) {
+                <div class="form-group form-group-sm theme-ngselect filter-select">
+                    <ng-select (ngModelChange)="service.onFilterTransportChange($event)"
+                        [ngModel]="service.paginationRequest.get().transportId" placeholder="Transport"
+                        [multiple]="false" [clearable]="true"
+                        [items]="service.dispatchCompletedDropdown?.transporter" bindLabel="transporterName"
+                        bindValue="id">
+                    </ng-select>
+                </div>
+            }
+        }
+        <button (click)="service.onClear()" class="btn btn-link btn-sm">Clear</button>
+    </div>
+    <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+            <button [disabled]="service.isDraftListEmpty()" type="button"
+                class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                Export
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" (click)="service.exportReport()">Excel</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+    <div class="card-body p-0">
+        <div class="table-responsive ">
+            <table class="table-theme table table-bordered tbl-collapse">
+                <thead class="border-less">
+                    <tr class="">
+                        <th>ID</th>
+                        @switch (service.selectedTab()) {
+                            @case (service.enumForTabs.DRAFT) {
+                                <th>Customer Name</th>
+                            }
+                            @case (service.enumForTabs.SO_CREATED) {
+                                <th>Customer Name</th>
+                            }
+                            @case (service.enumForTabs.DISPATCHED) {
+                                <th>Dispatch ID</th>
+                            }
+                        }
+                        @switch (service.selectedTab()) {
+                            @case (service.enumForTabs.DRAFT) {
+                                <th>Mobile No</th>
+                                <th>Total Amount</th>
+                                <th>Available Balance</th>
+                                <th>Customer Credit Limit</th>
+                                <th>Due Amount</th>
+                            }
+                            @case (service.enumForTabs.SO_CREATED) {
+                                <th>Mobile No</th>
+                                <th>Total Amount</th>
+                                <th>Available Balance</th>
+                                <th>Customer Credit Limit</th>
+                                <th>Due Amount</th>
+                            }
+                            @case (service.enumForTabs.DISPATCHED) {
+                                <th>Customer Details</th>
+                                <th>Total Amount</th>
+                                <th>Paid</th>
+                                <th>Due Amount</th>
+                                <th>Delivered To</th>
+                                <th>Delivery By</th>
+                                <th>Delivery Date <br/> & Time</th>
+                                <th>Hold Money by<br/> Delivery Person</th>
+                                <th>Status</th>
+                            }
+                            @case (service.enumForTabs.COMPLETED) {
+                                <th>Delivery ID</th>
+                                <th>Dispatch ID</th>
+                                <th>Customer Details</th>
+                                <th>Total Amount</th>
+                                <th>Customer Credit</th>
+                                <th>Delivery By</th>
+                                <th>Delivery Date <br/> & Time</th>
+                                <th>Delivered To</th>
+                            }
+                        }
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(item of service.draftList.get(); track $index; let i = $index) {
+                        @let isItemEmpty = (item.salesOrderItems || []).length === 0;
+                        <tr [ngClass]="{'tbl-bg-secondary-two': item.isExpand}" (click)="!isItemEmpty ? service.draftExpand(i) : null">
+                            <td class=" tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                    <span>{{(i + 1) | padNum}}.</span>
+                                    <b class="text-black">
+                                        {{item.salesOrderNo}}
+                                    </b>
+                                </div>
+                            </td>
+                            @switch (service.selectedTab()) {
+                                @case (service.enumForTabs.DRAFT) {
+                                    <td class=" tbl-user">
+                                        <div class="tbl-user-checkbox-srno">
+                                            <b class="text-black">
+                                                {{item.customerName}}
+                                            </b>
+                                        </div>
+                                    </td>
+                                }
+                                @case (service.enumForTabs.SO_CREATED) {
+                                    <td class=" tbl-user">
+                                        <div class="tbl-user-checkbox-srno">
+                                            <b class="text-black">
+                                                {{item.customerName}}
+                                            </b>
+                                        </div>
+                                    </td>
+                                }
+                                @case (service.enumForTabs.DISPATCHED) {
+                                    <td>{{item.dispatchId}}</td>
+                                }
+                            }
+                            @switch (service.selectedTab()) {
+                                @case (service.enumForTabs.DRAFT) {
+                                    <td>{{item.mobileNo ? item.mobileNo : '-'}}</td>
+                                    <td>{{item.allTotalAmt}}</td>
+                                    <td>{{item.availableBalance}}</td>
+                                    <td>{{item.customerCreditLimit}}</td>
+                                    <td>{{item.dueAmount}}</td>
+                                }
+                                @case (service.enumForTabs.SO_CREATED) {
+                                    <td>{{item.mobileNo ? item.mobileNo : '-'}}</td>
+                                    <td>{{item.allTotalAmt}}</td>
+                                    <td>{{item.availableBalance}}</td>
+                                    <td>{{item.customerCreditLimit}}</td>
+                                    <td>{{item.dueAmount}}</td>
+                                }
+                                @case (service.enumForTabs.DISPATCHED) {
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span>{{item.customerName}}</span>
+                                            <span>{{item.customerMobile}}</span>
+                                        </div>
+                                    </td>
+                                    <td>{{item.totalAmount}}</td>
+                                    <td>{{item.paid}}</td>
+                                    <td>{{item.dueAmount}}</td>
+                                    <td>{{item.deliveryType}}</td>
+                                    <td>{{item.deliveryBy}}</td>
+                                    <td>{{item.deliveryDateTime | date: 'dd/MM/yyyy h:mm a'}}</td>
+                                    <td>{{item.amountCollectOnDelivery}}</td>
+                                    <td>
+                                        <div class="badge" [ngClass]="{'badge-primary-light': item.status === service.enumForDispatchStatus.DRAFT,
+                                                                        'badge-success-light': item.status === service.enumForDispatchStatus.DELIVERED,
+                                                                        'badge-warning-light': item.status === service.enumForDispatchStatus.WAITING_FOR_LR_APPROVAL,
+                                                                        }">
+                                            {{item.status}}
+                                        </div>
+                                    </td>
+                                }
+                                @case (service.enumForTabs.COMPLETED) {
+                                    <td>{{item.deliveryId}}</td>
+                                    <td>{{item.dispatchId}}</td>
+                                    <td>{{item.customerName || '-'}}</td>
+                                    <td>{{item.totalAmount}}</td>
+                                    <td>{{item.creditAmount}}</td>
+                                    <td>{{item.deliveryBy}}</td>
+                                    <td>{{item.deliveryDateTime | date: 'dd/MM/yyyy h:mm a'}}</td>
+                                    <td>{{item.deliveryType}}</td>
+                                }
+                            }
+                            @let hasDropdownDispatchCompletedItems = isDispatchOrCompletedTab && (
+                                (isDispatchTab && !!item.customerPickupWarehouseId) ||
+                                !!item.ewayBill?.formattedName ||
+                                (isDispatchTab && item.status === service.enumForDispatchStatus.WAITING_FOR_LR_APPROVAL) ||
+                                !!item.lrCopy?.formattedName ||
+                                isDispatchTab
+                            );
+                            @let hasDropdown = hasDropdownDispatchCompletedItems;
+                            <td class="tbl-action" (click)="$event.stopPropagation()">
+                                <div class="tbl-action-group justify-content-end">
+                                    @if(isDispatchTab && item.status === service.enumForDispatchStatus.DELIVERED) {
+                                        <button (click)="service.openConvertToCompletedModal(item, convertToCompletedModal)" ngbTooltip="Move to Completed" placement="left"
+                                            container="body" triggers="hover" class="btn btn-xs btn-light-primary btn-icon">
+                                            <i class="th-outline-arrow-right-1"></i>
+                                        </button>
+                                    }
+                                    @if(isSOTab) {
+                                        <button (click)="service.openMoveToDispatchedModal(item, moveToDispatched)" ngbTooltip="Move to Dispatched" placement="left"
+                                            container="body" triggers="hover" class="btn btn-xs btn-light-primary btn-icon">
+                                            <i class="th-outline-arrow-right-1"></i>
+                                        </button>
+                                    }
+                                    @if(isDraftTab && editSO) {
+                                        <button (click)="service.onMoveToSo(item.customerId)" ngbTooltip="Move to SO" placement="left" container="body" triggers="hover"
+                                            class="btn btn-xs btn-light-primary btn-icon">
+                                            <i class="th-outline-arrow-right-1"></i>
+                                        </button>
+                                    }
+                                    @let status = item.status;
+                                    <div class="dropdown dropdown-no-arrow" *ngIf="hasDropdown">
+                                        <div ngbDropdown #dropdownAtt="ngbDropdown" autoClose="outside" container="body">
+                                            <button class="btn btn-xs btn-light-white btn-icon" ngbDropdownToggle  ngbTooltip="More Option"
+                                                            placement="bottom" container="body" triggers="hover">
+                                                <i class="th th-outline-more"></i>
+                                            </button>
+                                            <ul ngbDropdownMenu class="dropdown-menu" aria-labelledby="actionDropDown" (click)="dropdownAtt.close()">
+                                                @if(isDispatchOrCompletedTab) {
+                                                    @if(isDispatchTab && item?.deliveryType === service.enumForDeliveryTypes.CUSTOMER_PICKUP) {
+                                                        <li>
+                                                            <a class="dropdown-item" (click)="service.downloadToken(item)">
+                                                                <i class="th th-outline-box-add"></i>Print Token
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    @if(item.ewayBill?.formattedName) {
+                                                        <li>
+                                                            <a class="dropdown-item" (click)="service.downloadEwayBillOrLr('ewaybill', item)">
+                                                                <i class="th th-outline-box-add"></i>E-way Bill
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    @if(isDispatchTab && status === service.enumForDispatchStatus.WAITING_FOR_LR_APPROVAL) {
+                                                        <li>
+                                                            <a class="dropdown-item" (click)="service.openApproveLRCopyModal(item, approveLRCopy)">
+                                                                <i class="th th-outline-box-add"></i>Approve/Reject LR Copy
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    @if(isDispatchTab && item?.deliveryType !== service.enumForDeliveryTypes.CUSTOMER_PICKUP && (status === service.enumForDispatchStatus.LR_APPROVED || service.enumForDispatchStatus.DELIVERED)) {
+                                                        <li>
+                                                            <a class="dropdown-item" (click)="service.downloadEwayBillOrLr('lr', item)">
+                                                                <i class="th th-outline-box-add"></i>LR-Copy
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    @if(isDispatchTab) {
+                                                        <li>
+                                                            <a class="dropdown-item" (click)="salesOrderService.openPrintLabelSlipModal(item, printLabelSlipModal)">
+                                                                <i class="th th-outline-box-add"></i>Print Label/Slip
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    <hr class="dropdown-divider">
+                                                    @if(item.status === service.enumForDispatchStatus.DRAFT) {
+                                                        <li>
+                                                            <a class="dropdown-item text-danger" (click)="salesOrderService.openDeleteDispatchModal(item, deleteDispatchModal)">
+                                                                <i class="th th-outline-trash"></i>Delete
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    @if(!isItemEmpty) {
+                                        <button class="btn btn-xs btn-light-white btn-icon" [ngClass]="{'collapse-arrow': item.isExpand}"
+                                            (click)="service.draftExpand(i)">
+                                            <i class="th th-outline-arrow-right-3"></i>
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    
+                    @if(item.isExpand) {
+                        <tr class="collapse" #collapse="ngbCollapse" [ngbCollapse]="!item.isExpand">
+                            <td colspan="30" class="p-0 tbl-collapse-child tbl-collapse-child-responsive">
+                                <div class="table-responsive">
+                                    <table class="table-theme table table-bordered  table-sticky">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th>Item Details</th>
+                                                <th>Order Unit</th>
+                                                <th>Carton</th>
+                                                <th>Total Qty</th>
+                                                <th>Loose Qty</th>
+                                                <th>Total Qty <br />(Ordered)</th>
+                                                <th>Pcs Rate</th>
+                                                <th>Total Amount</th>
+                                                @if(isDraftOrSoTab) {
+                                                    <th>Requested <br />Qty</th>
+                                                    <th>Offered Price</th>
+                                                    <th>Requested <br />Price</th>
+                                                    <th>Average Price</th>
+                                                    <th>Last Carton <br/> Selling Price</th>
+                                                }
+                                                <th>Discount (%)</th>
+                                                <th>Discount <br />Amount</th>
+                                                @if(isDraftOrSoTab) {
+                                                    <th>Re Packing <br/> Amount</th>
+                                                    <th>Shrink Packing <br/> Amount</th>
+                                                }
+                                                <th>Final Amount</th>
+                                                <th>GST (%)</th>
+                                                <th>GST Amount</th>
+                                                <th>Total Amount <br />(With GST)</th>
+                                                <th>{{isDraftTab ? 'Draft ID' : 'SO ID | Bill No'}}</th>
+                                                @if(isDispatchOrCompletedTab) {
+                                                    <th>Drop Location</th>
+                                                }
+                                                <th>Note</th>
+                                                @if(isDispatchOrCompletedTab) {
+                                                    <th>Ticket Status</th>
+                                                }
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if(!isItemEmpty) {
+                                                @for(child of item.salesOrderItems; track $index; let j = $index) {
+                                                    <tr>
+                                                        <td class="tbl-user">
+                                                            @let childIsHold = child.orderStatus === service.enumForSalesOrderSaveStatus.HOLD;
+                                                            @if(childIsHold) {
+                                                                <div class="tbl-user-checkbox-srno">
+                                                                    <div class="badge badge-sm badge-warning">Hold</div>
+                                                                    @if(child.holdDuration) {
+                                                                        <span><i class="th th-outline-clock"></i></span>
+                                                                        <countdown #cd [config]="child.config" (event)="service.handleEvent($event, child)" />
+                                                                    }
+                                                                </div>
+                                                            }
+                                                            <div class="tbl-user-checkbox-srno">
+                                                                @if(isSOTab) {
+                                                                <div class="product-checkbox checkbox checkbox-primary checkbox-small" (click)="$event.stopPropagation()">
+                                                                    <input type="checkbox"
+                                                                        id="checkbox2-grid-{{i}}-{{j}}" class="material-inputs filled-in"
+                                                                        [checked]="child.isSelected"
+                                                                        (change)="service.toggleItemForDispatch(i, j)">
+                                                                    <label for="checkbox2-grid-{{i}}-{{j}}"></label>
+                                                                </div>
+                                                                }
+                                                                <div class="tbl-user-wrapper">
+                                                                    <div class="tbl-user-image">
+                                                                        @let imagePath = isDraftOrSoTab ? child?.itemInfo?.image : child?.itemInfo?.itemImage;
+                                                                        @let itemSkuId = isDraftOrSoTab ? child?.itemInfo?.skuId : child?.itemInfo?.itemSkuId;
+                                                                        @let itemName = isDraftOrSoTab ? child?.itemInfo?.displayName : child?.itemInfo?.itemName;
+                                                                        @let itemId = isDraftOrSoTab ? child?.itemInfo?.id : child?.itemInfo?.itemId;
+                                                                        <img [src]="utilsService.imgPath + imagePath" loading="lazy"
+                                                                            alt="valamji">
+                                                                    </div>
+                                                                    <div class="tbl-user-text-action">
+                                                                        <div class="tbl-user-text">
+                                                                            <p>{{itemName}}</p>
+                                                                            <span>#{{itemSkuId}}</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="dropdown">
+                                                                        <button class="btn btn-xs btn-light-white btn-icon" id="ViewDropDown"
+                                                                            data-bs-toggle="dropdown" aria-expanded="false"
+                                                                            data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                                                            placement="bottom" container="body" triggers="hover">
+                                                                            <i class="th th-outline-more"></i>
+                                                                        </button>
+                                                                        <ul class="dropdown-menu" aria-labelledby="ViewDropDown">
+                                                                            <li [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.VIEW_ITEM}">
+                                                                                <a class="dropdown-item" (click)="utilsService.openItemDetailsInNewTab(itemId)">
+                                                                                    <i class="th th-outline-eye"></i>View Item Details
+                                                                                </a>
+                                                                            </li>
+                                                                            @if(isDraftOrSoTab) {
+                                                                                <li>
+                                                                                    <a (click)="service.redirectTo(child.salesOrderId)" class="dropdown-item"><i
+                                                                                            class="th th-outline-edit"></i>Edit</a>
+                                                                                </li>
+                                                                            }
+                                                                            @if(isSOTab) {
+                                                                                @if(editSO) {
+                                                                                <li>
+                                                                                    <a (click)="service.openBackToDraftModal(item, child, backToDraftModal)" class="dropdown-item"><i
+                                                                                            class="th th-outline-arrow-left"></i>Back
+                                                                                        to Draft</a>
+                                                                                </li>
+                                                                                }
+                                                                            }
+                                                                            @if(cancelRole && isSOTab) {
+                                                                                <li>
+                                                                                    <a (click)="service.openCancelSOModal(item, child, cancelSOModal)" class="dropdown-item"><i class="th th-outline-close-circle"></i>Cancel
+                                                                                        Order</a>
+                                                                                </li>
+                                                                            }
+                                                                            @if(isDraftOrSoTab && deleteSO && salesOrderService.utilsService.checkPageAccess([salesOrderService.utilsService.enumForPage.VIEW_ITEM])) {
+                                                                                <hr class="dropdown-divider">
+                                                                            }
+                                                                            @if(deleteSO && isDraftOrSoTab) {
+                                                                                <li>
+                                                                                    <a (click)="service.openDeleteSOModal(child, deleteSOModal)" class="dropdown-item text-danger"><i
+                                                                                            class="th th-outline-trash"></i>Delete Sales Order</a>
+                                                                                </li>
+                                                                                @if(!isDraftTab) {
+                                                                                    <li>
+                                                                                        <a (click)="service.openItemDeleteModal(item, child, deleteItemSO)" class="dropdown-item text-danger">
+                                                                                            <i class="th th-outline-close-circle"></i>Remove SO Item
+                                                                                        </a>
+                                                                                    </li>
+                                                                                }
+                                                                            }
+                                                                            @if(isDraftTab && childIsHold && isExtendReleaseRole) {
+                                                                                <li>
+                                                                                    <a class="dropdown-item" (click)="service.openExtendHoldModal(child, extendHoldDraftModal)">
+                                                                                        <i class="th th-outline-clock"></i>Extend Hold
+                                                                                    </a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a class="dropdown-item" (click)="service.openReleaseHoldModal(child, releaseHoldDraftModal)">
+                                                                                        <i class="th th-outline-tick-circle"></i>Release Hold
+                                                                                    </a>
+                                                                                </li>
+                                                                            }
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="tbl-bold">{{isDraftOrSoTab ? child.orderUnit?.label || '-' : child.orderUnit || '-'}}</td>
+                                                        @let isLoose = isDraftOrSoTab ? child.orderUnit?.value === service.enumForOrderUnit.LOOSE : child.orderUnit === service.enumForOrderUnit.LOOSE;
+                                                        @let isMarkaPresent = child.isMarkaSelected;
+                                                        @let carton = isDraftOrSoTab ? child.totalCarton : child.cartonQty;
+                                                        @let loose = isDraftOrSoTab ? child.totalLoose : child.looseQty;
+                                                        @let isTotalCartonZero = carton > 0;
+                                                        <td>
+                                                            <div class="dropdown-branch-marka-sm dropdown-with-tabs-tables dropdown-no-arrow" ngbDropdown placement="auto"
+                                                                #dropdown="ngbDropdown" container="body">
+                                                                @if(isTotalCartonZero) {
+                                                                    @if(isDraftOrSoTab) {      
+                                                                        <button (click)="service.onOpenQty(child)" class="btn btn-link" type="button" ngbDropdownToggle>
+                                                                            {{carton}}
+                                                                        </button>
+                                                                    } @else {
+                                                                        <span>{{carton}}</span>
+                                                                    }
+                                                                } @else {
+                                                                    <span>{{carton}}</span>
+                                                                }
+                                                                <div ngbDropdownMenu class="dropdown-menu-qty" dropdownClass="dropdown-menu-qty" *ngIf="dropdown.isOpen">
+                                                                    <app-qty-sales-modal [inputBooleansObj]="{ isMarkaPresent: isMarkaPresent, isLoose: isLoose }"
+                                                                        [dropdown]="dropdown" [activeTabQtyTab]="service.activeTabQtyTab" [saveResMarkaWise]="child.markaQtyOutput"
+                                                                        [isUpcomingTab]="service.isUpcomingTab" [isListingPage]="true"/>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>{{isDraftOrSoTab ? child.totalCartonQty : child.totalCtnQty}}</td>
+                                                        <td>
+                                                            @let isTotalLooseZero = loose > 0;
+                                                            <div class="dropdown-branch-marka-sm dropdown-with-tabs-tables dropdown-no-arrow" ngbDropdown placement="auto"
+                                                                #dropdownL="ngbDropdown" container="body">
+                                                                @if(isTotalLooseZero) {
+                                                                    @if(isDraftOrSoTab) {
+                                                                        <button (click)="service.onOpenQty(child)" class="btn btn-link" type="button" ngbDropdownToggle>
+                                                                            {{loose}}
+                                                                        </button>
+                                                                    } @else {
+                                                                        <span>{{loose}}</span>
+                                                                    }
+                                                                } @else {
+                                                                    <span>{{loose}}</span>
+                                                                }
+                                                                <div ngbDropdownMenu class="dropdown-menu-qty" dropdownClass="dropdown-menu-qty" *ngIf="dropdownL.isOpen">
+                                                                    <app-qty-sales-modal [inputBooleansObj]="{ isMarkaPresent: isMarkaPresent, isLoose: isLoose }"
+                                                                        [dropdown]="dropdownL" [activeTabQtyTab]="service.activeTabQtyTab"
+                                                                        [saveResMarkaWise]="child.markaQtyOutput" [isUpcomingTab]="service.isUpcomingTab" 
+                                                                        [isListingPage]="true"/>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>{{isDraftOrSoTab ? child.totalOrderQty : child.totalQty}}</td>
+                                                        <td>{{child.rate}}</td>
+                                                        <td>{{child.totalAmount}}</td>
+                                                        @if(isDraftOrSoTab) {
+                                                            <td>{{child.inquiryQuantity}}</td>
+                                                            <td>{{child.salesExecutivePrice}}</td>
+                                                            <td>{{child.customerRequestedPrice}}</td>
+                                                            <td>{{child.averagePriceWithoutGST || 0}}</td>
+                                                            <td>{{child.lastCartonSellingPrice}}</td>
+                                                        }
+                                                        <td>{{child.discountPercent || '-'}}</td>
+                                                        <td>{{child.discountAmount || '-'}}</td>
+                                                        @if(isDraftOrSoTab) {
+                                                            <td>{{child.repackingAmount || '-'}}</td>
+                                                            <td>{{child.shrinkPackingAmount || '-'}}</td>
+                                                        }
+                                                        <td>{{child.finalAmount || '-'}}</td>
+                                                        <td>{{isDraftOrSoTab? child.gstTaxName || '-' : child.taxRate}}</td>
+                                                        <td>{{isDraftOrSoTab? child.gstamount || '-' : child.gstAmount}}</td>
+                                                        <td>{{isDraftOrSoTab ? child.totalWithGSTAmount || '-' : child.totalWithGstAmount}}</td>
+                                                        <td>{{isDraftOrSoTab ? child.salesOrderNo : child.soBillNo}}</td>
+                                                        @if(isDispatchOrCompletedTab) {
+                                                            <td>-</td>
+                                                        }
+                                                        <td>
+                                                            <div class="tbl-po-notes">
+                                                                {{child.note || '-'}}
+                                                            </div>
+                                                        </td>
+                                                        @if(isDispatchOrCompletedTab) {
+                                                            <td>
+                                                                <div class="tbl-action-group">
+                                                                    <div class="dropdown dropdown-with-tabs-tables dropdown-no-arrow" ngbDropdown placement="auto"
+                                                                        #dropdownT="ngbDropdown" container="body">
+                                                                        <button ngbDropdownToggle
+                                                                            (click)="service.getTicketsStatusByTicketTypeAndAssociatedItem(item.id, child.soitemId, i, j)"
+                                                                            class="btn btn-light-primary btn-icon btn-sm" type="button">
+                                                                            <i class="th th-outline-ticket-star ms-2 fs-13"></i>
+                                                                        </button>
+                                                                        <div class="dropdown-menu-marka" dropdownClass="dropdown-menu-marka" *ngIf="dropdownT.isOpen"
+                                                                            ngbDropdownMenu>
+                                                                            <div class="card-dropdown-menu">
+                                                                                <div class="card-body">
+                                                                                    <div class="table-responsive ">
+                                                                                        <table class="table-theme table table-bordered">
+                                                                                            <thead class="border-less">
+                                                                                                <tr>
+                                                                                                    <th>Ticket ID</th>
+                                                                                                    <th>Status</th>
+                                                                                                    <th>Warehouse</th>
+                                                                                                    <th>Assign to</th>
+                                                                                                    <th>Assign On</th>
+                                                                                                </tr>
+                                                                                            </thead>
+                                                                                            <tbody>
+                                                                                                @for(ticket of child.ticketData; track $index; let k = $index) {
+                                                                                                    <tr>
+                                                                                                        <td class="tbl-bold">
+                                                                                                            #{{ticket.ticketId}}</td>
+                                                                                                        <td
+                                                                                                            [ngClass]="{'text-primary': ticket.status === service.enumForTicketStatus.IN_PROGRESS, 
+                                                                                                                        'text-success': ticket.status === service.enumForTicketStatus.COMPLETED,
+                                                                                                                        'text-secondary': ticket.status === service.enumForTicketStatus.PENDING }">
+                                                                                                            {{ticket.status}}
+                                                                                                        </td>
+                                                                                                        <td>{{ticket?.warehouseName}}</td>
+                                                                                                        <td>{{ticket?.assignTo}}</td>
+                                                                                                        <td>{{ticket?.assignDateTime | date:
+                                                                                                            'dd/MM/yyyy h:mm a'}}</td>
+                                                                                                    </tr>
+                                                                                                } @empty {
+                                                                                                    <tr>
+                                                                                                        <td colspan="20" class="text-center">
+                                                                                                            <span
+                                                                                                                class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                }
+                                                                                            </tbody>
+                                                                                        </table>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        }
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="tbl-total tbl-bg-warning">
+                                                <td></td>
+                                                <td></td>
+                                                <td>{{item.allCartonCnt}}</td>
+                                                <td>{{item.allCartonQty}}</td>
+                                                <td>{{item.allLooseCnt}}</td>
+                                                <td>{{item.allOrderedQty}}</td>
+                                                <td></td>
+                                                <td>{{item.allTotalAmt}}</td>
+                                                @if(isDraftOrSoTab) {
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                }
+                                                <td></td>
+                                                <td>{{item.allDiscountAmt}}</td>
+                                                @if(isDraftOrSoTab) {
+                                                    <td></td>
+                                                    <td></td>
+                                                }
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td>{{item.allTotalFinalAmt}}</td>
+                                                <td></td>
+                                                @if(isDispatchOrCompletedTab) {
+                                                    <td></td>
+                                                }
+                                                <td></td>
+                                                @if(isDispatchOrCompletedTab) {
+                                                    <td></td>
+                                                }
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                        
+                            </td>
+                        </tr>
+                    }
+                    } @empty {
+                        <tr>
+                            <td colspan="20" class="text-center">
+                                <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+<!-- <div class="paginationbox pagination-fixed">
+    <app-pagination (pagesizeData)="service.addPageSizeData($event)" (pageNumber)="service.pageNumber($event)"
+        [page]="service.paginationRequest.get().pageNo" [pageSize]="service.paginationRequest.get().pageSize"
+        [totalData]="service.paginationRequest.get().totalData">
+    </app-pagination>
+</div> -->
+
+<!-- Delete Item NGB Modal -->
+<ng-template #deleteItemSO let-modal>
+    <div class="modal-theme modal-confirmation modal-reject">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        @switch(salesOrderService.selectedTab()) {
+                        @case(salesOrderService.enumForTabs.DRAFT) {
+                        <p>You want to Delete item <strong>{{salesOrderService.itemDisplayName()}}</strong> <br /> from
+                            draft
+                            <strong>({{salesOrderService.salesOrderId()}})</strong>
+                        </p>
+                        }
+                        @case(salesOrderService.enumForTabs.SO_CREATED) {
+                        <p>You want to Delete item <strong>{{salesOrderService.itemDisplayName()}}</strong> <br /> from
+                            sales order
+                            <strong>({{salesOrderService.salesOrderId()}})</strong>
+                        </p>
+                        }
+                        }
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                    <button (click)="salesOrderService.onDeleteItem(modal)" type="button"
+                        class="btn btn-primary btn-icon-text">
+                        <i class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Delete SO/Draft Modal -->
+<ng-template #deleteSOModal let-modal>
+    <div class="modal-theme modal-confirmation modal-reject">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        @switch(salesOrderService.selectedTab()) {
+                        @case(salesOrderService.enumForTabs.DRAFT) {
+                        <p>You want to Delete Draft for <b>{{salesOrderService.salesOrderId()}}</b></p>
+                        }
+                        @case(salesOrderService.enumForTabs.SO_CREATED) {
+                        <p>You want to Delete SO Created for <b>{{salesOrderService.salesOrderId()}}</b></p>
+                        }
+                        }
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                    <button (click)="salesOrderService.onDeleteSO(modal)" type="button"
+                        class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Cancel SO Modal -->
+<ng-template #cancelSOModal let-modal>
+    <div class="modal-theme modal-confirmation modal-reject">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-outline-close-circle"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>Do you want to cancel this Sales Order <b>({{salesOrderService.salesOrderId()}})</b>?</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button (click)="modal.close()" type="button" class="btn btn-outline-white">Close</button>
+                    <button (click)="salesOrderService.onCancelSO(modal)" type="button"
+                        class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+                        Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Back to Draft Modal -->
+<ng-template #backToDraftModal let-modal>
+    <div class="modal-theme modal-confirmation modal-warning">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-outline-info-circle"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>Do you want to move this Sales Order <b>({{salesOrderService.salesOrderId()}})</b> <br /> back to
+                            draft?</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                    <button (click)="salesOrderService.onBackToDraft(modal)" type="button"
+                        class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+                        Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Extend Hold Draft Modal -->
+<ng-template #extendHoldDraftModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Extend Hold</h5>
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="salesOrderService.extendForm">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <div class="form-label">Extended By</div>
+                            <div class="input-group ">
+                                <input [maxlength]="4" mask="separator.0" thousandSeparator="" type="text"
+                                    placeholder="Enter Mins" class="form-control" formControlName="time">
+                                <button type="button" id="button-addon1"
+                                    class="btn btn-sm btn-outline-secondary">Mins</button>
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="salesOrderService.extendForm.controls['time'].hasError('required') && salesOrderService.extendForm.controls['time'].touched">
+                                {{salesOrderService.utilsService.validationService.EXTEND_HOLD_TIME_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!salesOrderService.extendForm.controls['time'].hasError('required') && !salesOrderService.extendForm.controls['time'].valid && salesOrderService.extendForm.controls['time'].touched">
+                                {{salesOrderService.utilsService.validationService.EXTEND_HOLD_TIME_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Note</label>
+                            <textarea class="form-control" rows="2" placeholder="Add Note" formControlName="note"
+                                [maxLength]="salesOrderService.utilsService.validationService.MAX_500">
+                            </textarea>
+                            <div class="message error-message"
+                                *ngIf="salesOrderService.extendForm.controls['note'].hasError('required') && salesOrderService.extendForm.controls['note'].touched">
+                                {{salesOrderService.utilsService.validationService.NOTE_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!salesOrderService.extendForm.controls['note'].hasError('required') && !salesOrderService.extendForm.controls['note'].valid && salesOrderService.extendForm.controls['note'].touched">
+                                {{salesOrderService.utilsService.validationService.NOTE_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn ">
+                    <button (click)="salesOrderService.onExtendHold(modal)" [disabled]="salesOrderService.extendForm.invalid"
+                        type="button" class="btn btn-primary btn-icon-text"> Extend Hold</button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Release Hold Modal -->
+<ng-template #releaseHoldDraftModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Release Hold</h5>
+                <button type="button" class="btn-close" (click)="modal.close()"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Note</label>
+                            <textarea class="form-control" rows="2" placeholder="Add Note"
+                                [formControl]="salesOrderService.noteControl"
+                                [maxLength]="salesOrderService.utilsService.validationService.MAX_500">
+                                        </textarea>
+                            <div class="message error-message"
+                                *ngIf="salesOrderService.noteControl.hasError('required') &&  salesOrderService.noteControl.touched">
+                                {{salesOrderService.utilsService.validationService.NOTE_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!salesOrderService.noteControl.hasError('required') && !salesOrderService.noteControl.valid && salesOrderService.noteControl.touched">
+                                {{salesOrderService.utilsService.validationService.NOTE_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn ">
+                    <button [disabled]="salesOrderService.noteControl.invalid"
+                        (click)="salesOrderService.onReleaseHold(modal)" type="button" class="btn btn-primary btn-icon-text">
+                        Release Hold</button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Move to Dispatched -->
+<ng-template #moveToDispatched let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Move to Dispatched</h5>
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="salesOrderService.moveToDispatchedForm">
+                <!-- Warning Alert -->
+                <div class="alert alert-danger d-flex align-items-start mb-3">
+                    <i class="th th-outline-info-circle me-2 mt-1"></i>
+                    <div>
+                        <span>You cannot mark this as dispatched because the payment is still pending from the
+                            customer.</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <!-- Dispatch Date -->
+                        <div class="form-group theme-ngselect required">
+                            <label class="form-label">Dispatch Date</label>
+                            <div class="form-control-wrapper">
+                                <app-date-time-picker [showClearButton]="true" [timer]="false" outputFormat="moment"
+                                    displayFormat="DD/MM/YYYY" placeholder="DD/MM/YYYY" formControlName="dispatchDate">
+                                </app-date-time-picker>
+                                <div class="message error-message"
+                                    *ngIf="salesOrderService.moveToDispatchedForm.controls['dispatchDate'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['dispatchDate'].touched">
+                                    {{utilsService.validationService.DISPATCH_DATE_REQ}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Type -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Delivery Type</label>
+                                    <ng-select placeholder="Select Delivery Type" [multiple]="false" [clearable]="false"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.deliveryTypes"
+                                        bindLabel="label" bindValue="value" formControlName="deliveryTypeId"
+                                        (change)="salesOrderService.onDeliveryTypeChange($event)">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="salesOrderService.moveToDispatchedForm.controls['deliveryTypeId'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['deliveryTypeId'].touched">
+                                        {{utilsService.validationService.DELIVERY_TYPE_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Transport specific: Transport, Branch From, Branch To -->
+                        @if(salesOrderService.selectedDeliveryType() ===
+                        salesOrderService.enumForDeliveryTypes.TRANSPORT) {
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Transport</label>
+                                    <ng-select placeholder="Select Transport" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.transports"
+                                        bindLabel="transporterName" bindValue="id" formControlName="transportId"
+                                        (change)="salesOrderService.onTransportChange($event)">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="salesOrderService.moveToDispatchedForm.controls['transportId'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['transportId'].touched">
+                                        {{utilsService.validationService.TRANSPORT_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @if(salesOrderService.filteredTransportBranches().length > 0) {
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Branch From</label>
+                                    <ng-select placeholder="Select Branch From" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.filteredTransportBranches()"
+                                        bindLabel="displayName" bindValue="id" formControlName="branchFromId">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="salesOrderService.moveToDispatchedForm.controls['branchFromId'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['branchFromId'].touched">
+                                        {{utilsService.validationService.BRANCH_FROM_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Branch To</label>
+                                    <ng-select placeholder="Select Branch To" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.filteredTransportBranches()"
+                                        bindLabel="displayName" bindValue="id" formControlName="branchToId">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="salesOrderService.moveToDispatchedForm.controls['branchToId'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['branchToId'].touched">
+                                        {{utilsService.validationService.BRANCH_TO_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        }
+                        }
+
+                        <!-- Courier specific -->
+                        @if(salesOrderService.selectedDeliveryType() === salesOrderService.enumForDeliveryTypes.COURIER)
+                        {
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Courier</label>
+                                    <ng-select placeholder="Select Courier" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.couriers"
+                                        bindLabel="courierName" bindValue="id" formControlName="courierId">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="salesOrderService.moveToDispatchedForm.controls['courierId'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['courierId'].touched">
+                                        {{utilsService.validationService.COURIER_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        }
+
+                        <!-- Traveller specific -->
+                        @if(salesOrderService.selectedDeliveryType() ===
+                        salesOrderService.enumForDeliveryTypes.TRAVELLER) {
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Traveller</label>
+                                    <ng-select placeholder="Select Traveller" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.travellers"
+                                        bindLabel="travellerName" bindValue="id" formControlName="travellerId">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="salesOrderService.moveToDispatchedForm.controls['travellerId'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['travellerId'].touched">
+                                        {{utilsService.validationService.TRAVELLER_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        }
+
+                        <!-- Door Delivery specific: Shipping Address, Amount Collect On Delivery -->
+                        @if(salesOrderService.selectedDeliveryType() ===
+                        salesOrderService.enumForDeliveryTypes.DOOR_DELIVERY) {
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Shipping Address</label>
+                                    <ng-select placeholder="Select Shipping Address" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.shippingAddresses"
+                                        bindLabel="displayText" bindValue="id" formControlName="shippingAddressId">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="salesOrderService.moveToDispatchedForm.controls['shippingAddressId'].hasError('required') &&  salesOrderService.moveToDispatchedForm.controls['shippingAddressId'].touched">
+                                        {{utilsService.validationService.SHIPPING_ADDRESS_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control">
+                            <label class="form-label">Amount Collect On Delivery</label>
+                            <div class="form-control-wrapper">
+                                <div class="input-group">
+                                    <span class="input-group-text">Rs</span>
+                                    <input mask="separator.3" thousandSeparator=""
+                                        formControlName="amountCollectOnDelivery" type="text" placeholder="Enter Amount"
+                                        class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        }
+
+                        <!-- Upload E-way Bill -->
+                        <div class="form-group form-group-inline-control" *ngIf="!salesOrderService.eWayBillFile()">
+                            <label class="form-label">Upload E-way Bill</label>
+                            <div class="form-control-wrapper">
+                                <input type="file" #fileInput (change)="salesOrderService.onFileSelectEwayBill($event)" style="display: none;" accept="image/x-png,image/jpeg,image/jpg,application/pdf">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" (click)="fileInput.click()">
+                                    <i class="th th-outline-document-upload me-1"></i> Upload E-way bill
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group" *ngIf="salesOrderService.eWayBillFile()">
+                            <label class="form-label">Upload E-way Bill</label>
+                            <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                                <div class='attachments-upload-row'>
+                                    <div class='attachments-upload-col'>
+                                        <div class='card-attachments-upload'>
+                                            <div class='attachments-image'>
+                                                <img [src]="salesOrderService.eWayBillFileLocal()" alt="E-way bill" *ngIf="salesOrderService.eWayBillFile()?.type?.startsWith('image/')" />
+                                                <i class="th th-outline-document-text" *ngIf="!salesOrderService.eWayBillFile()?.type?.startsWith('image/')" style="font-size: 2.5rem; color: var(--bs-primary); display: flex; align-items: center; justify-content: center; height: 100%;"></i>
+                                            </div>
+                                            <div class="attachments-text" [ngbTooltip]="salesOrderService.eWayBillFile()?.name"
+                                                placement="bottom" container="body" triggers="hover">
+                                                <h6 class="file-name">{{salesOrderService.eWayBillFile()?.name}}</h6>
+                                            </div>
+                                            <button (click)="salesOrderService.onRemoveEwayBill()" class="btn-close" variant="close"><i
+                                                    class='th th-close'></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Process Type -->
+                        <div class="form-group form-group-inline-control">
+                            <label class="form-label">Order Process Type</label>
+                            <div class="form-control-wrapper d-flex gap-3">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="pickup_checkbox" class="material-inputs filled-in"
+                                        formControlName="isPickup" />
+                                    <label for="pickup_checkbox">Pick-up</label>
+                                </div>
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="packready_checkbox" class="material-inputs filled-in"
+                                        formControlName="isPackAndReady" />
+                                    <label for="packready_checkbox">Pack & Ready</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6" *ngIf="false">
+                        <!-- GST -->
+                        <div class="form-group d-flex justify-content-between align-items-center">
+                            <label class="form-label mb-0">GST</label>
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch">
+                                    <input type="checkbox" id='switch' checked />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Bank Group -->
+                        <div class="form-group theme-ngselect">
+                            <label class="form-label">Bank Group</label>
+                            <ng-select placeholder="Select" [multiple]="false" [clearable]="true"
+                                [items]="salesOrderService.moveToDispatchedDropdowns.bankGroups" bindLabel="name"
+                                bindValue="id" formControlName="bankGroupId">
+                            </ng-select>
+                        </div>
+
+                        <!-- Payment Terms & Payment Type -->
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group theme-ngselect">
+                                    <label class="form-label">Payment Terms</label>
+                                    <ng-select placeholder="Select" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.paymentTerms"
+                                        bindLabel="name" bindValue="id" formControlName="paymentTermsId">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group theme-ngselect">
+                                    <label class="form-label">Payment Type</label>
+                                    <ng-select placeholder="Select" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.paymentTypes"
+                                        bindLabel="name" bindValue="id" formControlName="paymentTypeId">
+                                    </ng-select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customer GST Acc. & Due Date -->
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group theme-ngselect">
+                                    <label class="form-label">Customer GST Acc.</label>
+                                    <ng-select placeholder="Select" [multiple]="false" [clearable]="true"
+                                        [items]="salesOrderService.moveToDispatchedDropdowns.customerGstAccounts"
+                                        bindLabel="name" bindValue="id" formControlName="customerGstAccountId">
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group theme-ngselect">
+                                    <label class="form-label">Due Date</label>
+                                    <app-date-time-picker [showClearButton]="true" [timer]="false" outputFormat="moment"
+                                        displayFormat="DD/MM/YYYY" placeholder="Select" formControlName="dueDate">
+                                    </app-date-time-picker>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advance, Final, Ratio -->
+                        <div class="row align-items-end">
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label class="form-label">Advance</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">Rs</span>
+                                        <input mask="separator.3" thousandSeparator="" formControlName="advanceAmount"
+                                            type="text" placeholder="Amt" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label class="form-label">Final</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">Rs</span>
+                                        <input mask="separator.3" thousandSeparator="" formControlName="finalAmount"
+                                            type="text" placeholder="Amt" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label class="form-label">Ratio</label>
+                                    <div class="input-group">
+                                        <input mask="separator.2" thousandSeparator="" formControlName="ratio"
+                                            type="text" placeholder="" class="form-control">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="salesOrderService.onMoveToDispatched(modal)" type="button"
+                        class="btn btn-primary btn-icon-text">
+                        Move To Despatched <i class="th th-outline-arrow-right-1 ms-1"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #deleteDispatchModal let-modal>
+    <div class="modal-theme modal-confirmation modal-reject">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete Dispatch for <b>{{salesOrderService.dispatchId()}}</b></p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                    <button (click)="salesOrderService.onDeleteDispatch(modal)" type="button"
+                        class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Mark As Completed Dispatch -->
+<ng-template #markAsCompletedModal let-modal>
+    <div class="modal-theme modal-confirmation modal-reject">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Mark As Completed Dispatch for <b>{{salesOrderService.dispatchId()}}</b></p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                    <button (click)="salesOrderService.onConvertToCompleted(modal)" type="button"
+                        class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i> Mark As Completed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Print Packing Slip Modal -->
+<ng-template #printLabelSlipModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Print Packing Slip</h5>
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="salesOrderService.printLabelSlipForm">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Name on Slip</label>
+                            <input formControlName="nameOnSlip" type="text" class="form-control"
+                                placeholder="<Default Customer name / Last Entered Name>">
+                            <div class="message error-message"
+                                *ngIf="salesOrderService.printLabelSlipForm.controls['nameOnSlip'].hasError('required') && salesOrderService.printLabelSlipForm.controls['nameOnSlip'].touched">
+                                {{utilsService.validationService.NAME_ON_SLIP_REQ}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Mobile no on slip</label>
+                            <input formControlName="mobileNoOnSlip" type="text" class="form-control"
+                                placeholder="<Default customer mobile no / Last entered mobile no>">
+                            <div class="message error-message"
+                                *ngIf="salesOrderService.printLabelSlipForm.controls['mobileNoOnSlip'].hasError('required') && salesOrderService.printLabelSlipForm.controls['mobileNoOnSlip'].touched">
+                                {{utilsService.validationService.MOBILE_NO_ON_SLIP_REQ}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 mt-4 mb-2">
+                    <button (click)="salesOrderService.onPrintLabelSlip(modal)" type="button"
+                        class="btn btn-primary btn-icon-text"> <i class="th th-outline-printer"></i> Print Slip</button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Approve/Reject LR Copy Modal -->
+<ng-template #approveLRCopy let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Approve /Reject LR Copy</h5>
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="bg-light rounded p-3 mb-3" style="min-height: 300px;">
+                    @if(salesOrderService.draftListObj.get()?.lrCopy?.formattedName) {
+                        <iframe [src]="salesOrderService.draftListObj.get().lrCopy.formattedName | safe"
+                            class="w-100 border-0" style="height: 400px;"></iframe>
+                    } @else {
+                        <div class="d-flex flex-column align-items-center justify-content-center" style="height: 300px;">
+                            <i class="th th-outline-document-text" style="font-size: 48px; color: #ccc;"></i>
+                            <p class="text-muted mt-2">No LR Copy available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="salesOrderService.onApproveLRCopy(modal, true)" type="button"
+                        class="btn btn-primary btn-icon-text">
+                        <i class="th th-outline-tick-circle"></i> Approve
+                    </button>
+                    <button (click)="salesOrderService.onApproveLRCopy(modal, false)" type="button"
+                        class="btn btn-danger btn-icon-text">
+                        <i class="th th-outline-close-circle"></i> Reject
+                    </button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Convert To Completed Modal -->
+<ng-template #convertToCompletedModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Convert To Completed</h5>
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="salesOrderService.convertToCompletedForm">
+
+                <!-- <div class="alert alert-danger d-flex align-items-start mb-3">
+                    <i class="th th-outline-info-circle me-2 mt-1"></i>
+                    <div>
+                        <span>You cannot mark this as completed because the payment is still pending from the
+                            customer.</span>
+                    </div>
+                </div> -->
+
+                <!-- <div class="alert alert-danger d-flex align-items-start mb-3">
+                    <i class="th th-outline-info-circle me-2 mt-1"></i>
+                    <div>
+                        <span>Are you sure you want to complete this Dispatch ID? Expenses have not been added for this
+                            Dispatch ID.</span>
+                    </div>
+                </div> -->
+
+                <div class="alert alert-warning d-flex align-items-start mb-3">
+                    <i class="th th-outline-info-circle me-2 mt-1"></i>
+                    <div>
+                        <span>Are you sure you want to complete this Dispatch ID?</span>
+                    </div>
+                </div>
+
+                <div class="bg-light rounded p-3 mb-3">
+                    <div class="row mb-2">
+                        <div class="col-6 text-muted">Delivered By</div>
+                        <div class="col-6 fw-bold text-dark">{{salesOrderService.markAsCompletedData.get()?.deliveryBy
+                            || '-'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-6 text-muted">Order Date</div>
+                        <div class="col-6 fw-bold text-dark">
+                            {{salesOrderService.markAsCompletedData.get()?.dispatchDetail?.dispatchDate ?
+                            (salesOrderService.markAsCompletedData.get()?.dispatchDetail?.dispatchDate | date:
+                            'dd/MM/yyyy, hh:mm a') : '-'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-6 text-muted">Delivery Date</div>
+                        <div class="col-6 fw-bold text-dark">{{salesOrderService.markAsCompletedData.get()?.deliveryDate
+                            ? (salesOrderService.markAsCompletedData.get()?.deliveryDate | date: 'dd/MM/yyyy, hh:mm a')
+                            : '-'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-6 text-muted">Vehicle No</div>
+                        <div class="col-6 fw-bold text-dark">{{salesOrderService.markAsCompletedData.get()?.vehicleNo ||
+                            '-'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-6 text-muted">Amount Collected</div>
+                        <div class="col-6 fw-bold text-dark">
+                            {{salesOrderService.markAsCompletedData.get()?.dispatchDetail?.deliveryAmt || '-'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-6 text-muted">E-way Bill</div>
+                        <div class="col-6">
+                            @if(salesOrderService.markAsCompletedData.get()?.ewayBill?.formattedName) {
+                            <a [href]="salesOrderService.markAsCompletedData.get().ewayBill.formattedName"
+                                target="_blank"
+                                class="text-primary text-decoration-underline">{{salesOrderService.markAsCompletedData.get()?.ewayBill?.originalName
+                                || 'eway.pdf'}}</a>
+                            } @else {
+                            <span>-</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-6 text-muted">LR Copy</div>
+                        <div class="col-6">
+                            @if(salesOrderService.markAsCompletedData.get()?.lrCopy &&
+                            salesOrderService.markAsCompletedData.get().lrCopy.length > 0) {
+                            @for (lr of salesOrderService.markAsCompletedData.get().lrCopy; track $index) {
+                            <a [href]="utilsService.imgPath + lr.formattedName" target="_blank"
+                                class="text-primary text-decoration-underline d-block">{{lr.originalName ||
+                                'LRcopy.pdf'}}</a>
+                            }
+                            } @else {
+                            <span>-</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group fw-bold mt-4 mb-3">
+                    <label class="form-label text-dark">Proof of Delivery</label>
+                    <div class="d-flex gap-2">
+                        @if(salesOrderService.markAsCompletedData.get()?.proofOFDelivery &&
+                        salesOrderService.markAsCompletedData.get().proofOFDelivery.length > 0) {
+                        @for (img of salesOrderService.markAsCompletedData.get().proofOFDelivery; track $index) {
+                        <div class="rounded bg-light d-flex align-items-center justify-content-center overflow-hidden"
+                            style="width: 100px; height: 100px;">
+                            <img [src]="utilsService.imgPath + img.formattedName" alt="valamji"
+                                class="w-100 h-100 object-fit-cover">
+                        </div>
+                        }
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button type="button" class="btn btn-primary btn-icon-text"
+                        (click)="salesOrderService.onConvertToCompleted(modal)">
+                        Convert to Completed <i class="th th-outline-arrow-right-1 ms-1"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

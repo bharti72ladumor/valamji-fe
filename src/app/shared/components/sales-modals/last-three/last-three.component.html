@@ -1,0 +1,39 @@
+<div class="card-responsive">
+  <div class="card card-theme4 without-shadow-card-grid">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-header-title">
+          <h2>Last 3 Sale Info</h2>
+        </div>
+      </div>
+      <div class="card-header-right">
+        <button (click)="dropdown().close()"
+          class="btn btn-xs btn-transparent btn-icon text-black column-filter-dropdown-close">
+          <i class="th th-close m-0"></i>
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive marka-inquiry-scroll">
+        <table class="table-theme table-hover table table-bordered">
+          <thead class="border-less">
+            <tr>
+              <th>Price</th>
+              <th>Ordered Qty</th>
+              <th>Order Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(item of lastThreeInfo(); track $index) {
+            <tr>
+              <td>{{item.rate}}</td>
+              <td>{{item.totalQty}}</td>
+              <td>{{item.dateTime | date: 'dd/MM/yyyy h:mm a'}}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

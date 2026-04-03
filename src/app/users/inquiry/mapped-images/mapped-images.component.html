@@ -1,0 +1,277 @@
+@let s = inquiryService;
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input (change)="s.onChangeFilter($event, 'search', false)" type="search" class="form-control" placeholder="Search by name / SKU"
+          [ngModel]="s.paginationRequest.get().searchText">
+      </div>
+    </div>
+    <div class="form-group form-group-sm date-range-filter">
+      <div class="form-group-icon-end">
+        @if(s.paginationRequest.get().dateRange) {
+            <i class="th-bold-close-circle cursor-pointer" (click)="s.onClearDateOnly()"></i>
+        }   @else {
+            <i (click)="open()" class="th th-outline-calendar ngx-daterangepicker-action"></i>
+        }
+        <input #pickerDirective class="form-control" type="text" ngxDaterangepickerMd readonly
+          [ngModel]="s.paginationRequest.get().dateRange" (ngModelChange)="s.onChangeFilter($event, 'date', false)"
+          [showCustomRangeLabel]="true" [alwaysShowCalendars]="true" [ranges]="s.utilsService.ranges"
+          [linkedCalendars]="false" [showClearButton]="false" placeholder="Mapped Date" [autoApply]="true"
+          [showRangeLabelOnInput]="true" startKey="start" endKey="end">
+      </div>
+    </div>
+    <button (click)="s.onClear()" class="btn btn-link btn-sm">Clear</button>
+  </div>
+  <div class="page-filters-right">
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="table-responsive position-static">
+
+      <table class="table-theme table-hover table table-bordered tbl-collapse">
+        <thead class="border-less">
+          <tr>
+            <th>Item Details</th>
+            <th>Tag</th>
+            <th>Mapped Date</th>
+            <th>Customer Count</th>
+            <th>Inquiry Count</th>
+            <th>Real Images</th>
+            <th>Inquiry Item Status</th>
+            <th class="text-center">
+              Action
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of s.mappedImagesTabData.get(); track item.id; let i = $index) {
+            <tr (click)="s.onExpand(i)">
+              <td class="tbl-user">
+                <div class="tbl-user-checkbox-srno">
+                  <div class="tbl-user-wrapper">
+                    <div class="tbl-user-image" *ngIf="item.markAsDefaultImage">
+                      <img [src]="item.markAsDefaultImage ? (s.utilsService.imgPath + item.markAsDefaultImage) : ''" alt="valamji">
+                    </div>
+                    <div class="tbl-user-image" *ngIf="!item.markAsDefaultImage">
+                      {{ item.displayName.charAt(0).toUpperCase() }}
+                    </div>
+                    <div class="tbl-user-text">
+                      <p>{{item.displayName}}</p>
+                      <span *ngIf="item.skuId">#{{item.skuId}}</span>
+                      <span *ngIf="item.dummySKUId">Temp. #{{item.dummySKUId}}</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="badge badge-primary-light">{{item.tag}}</div>
+              </td>
+              <td>{{item.lastModifiedDate | date: 'dd/MM/yyyy'}}</td>
+              <td>{{item.customerCount}}</td>
+              <td>{{item.sumOfInquiry}}</td>
+              <td class="text-center" (click)="$event.stopPropagation()">
+                <app-attachment-download-dropdown [fileList]="(item.itemDocs || [])" [isDelete]="false"/>
+              </td>
+              <td>
+                @let status = item.dummySKUId ? 'New' : 'New';
+                <div class="badge badge-primary-light" [ngClass]="{ '': item.dummySKUId }">
+                  {{status}}
+                </div>
+              </td>
+              <td class="tbl-action" (click)="$event.stopPropagation()">
+                <div class="tbl-action-group">
+                  <button [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.LINK_INQUIRY}"
+                    class="btn btn-xs btn-light-primary btn-icon" (click)="s.openAttachmentModal(i, mappingImageUploadModal)" ngbTooltip="Add Real Images"
+                    placement="left" container="body" triggers="hover">
+                    <i class="th th-outline-image"></i>
+                  </button>
+                  @if(item.isDummyItem) {
+                    <button [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.CONVERT_TO_ITEM}"
+                      (click)="s.redirectToNewItem(item.id)" class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Convert to Item"
+                      placement="left" container="body" triggers="hover">
+                      <i class="th th-outline-add-circle"></i>
+                    </button>
+                  }
+                  <button [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.DELETE_MAPPED_IMAGE_INQUIRY}"
+                    class="btn btn-xs btn-light-danger btn-icon" (click)="s.openDeleteItemMappingModal(item, deleteItemMappedDelete)" ngbTooltip="Delete"
+                    placement="left" container="body" triggers="hover">
+                    <i class="th th-outline-trash"></i>
+                  </button>
+
+                  <button class="btn btn-xs btn-light-white btn-icon" [ngClass]="{'collapse-arrow': item.isExpand}"
+                      (click)="s.onExpand(i)"><i class="th th-outline-arrow-right-3"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            @if(item.isExpand) {
+              <tr class="collapse" #collapse="ngbCollapse" [ngbCollapse]="!item.isExpand">
+                <td colspan="30">
+                  <div class="table-responsive position-static">
+                    <table class="table-theme table-hover table table-bordered ">
+                      <thead class="border-less">
+                        <tr>
+                          <th>Customer Name</th>
+                          <th>Mobile No</th>
+                          <th>Customer Price</th>
+                          <th>Requested Qty</th>
+                          <th>Inquiry Count </th>
+                          <th>Inquiry Date & Time</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      @for(child of item.itemCustomerMaps; track child.id; let j = $index) {
+                        <tbody>
+                          <tr>
+                            <td>{{child.displayName}}</td>
+                            <td>{{child.phone}}</td>
+                            <td>{{child.customerRequestedPrice ? '₹' + child.customerRequestedPrice : '-'}}</td>
+                            <td>{{child.inquiryQuantity ? child.inquiryQuantity : '-'}}</td>
+                            <td>{{child.inquiryCount}}</td>
+                            <td>{{child.lastModifiedDate | date: 'dd/MM/yyyy h:mm a'}}</td>
+                            <td class="text-center">
+                              <app-attachment-download-dropdown [fileList]="(child.inquiryItemDocs || [])" [isDelete]="false"/>
+                            </td>
+                          </tr>
+                        </tbody>
+                      }
+                    </table>
+                  </div>
+                </td>
+              </tr>
+            }
+          }  @empty {
+            <tr *ngIf="s.emptyData()">
+              <td colspan="20" class="text-center">
+                <span class="truncate">{{s.utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
+<div class="paginationbox pagination-fixed">
+  <app-pagination (pagesizeData)="s.addPageSizeData($event)" (pageNumber)="s.pageNumber($event)"
+    [page]="s.paginationRequest.get().pageNo" [pageSize]="s.paginationRequest.get().pageSize"
+    [totalData]="s.paginationRequest.get().totalData">
+  </app-pagination>
+</div>
+
+<!-- DELETE MAPPED WISE ITEM -->
+<ng-template #deleteItemMappedDelete let-modal>
+  <div class="modal-theme modal-confirmation modal-reject">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{s.mappedImageObj.get().displayName}}</b> Item.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+          <button (click)="s.onDeleteMapping(modal)" type="button" class="btn btn-primary btn-icon-text"> <i
+              class="th th-outline-tick-circle"></i>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- IMAGE UPLOAD MODAL -->
+<ng-template #mappingImageUploadModal let-modal>
+  <div class="modal-theme">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add Real Images</h5>
+        <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="attachments-wrapper">
+          <div class='attachments-container h-100' (dragover)="s.onSelectAttachments($event);doc.value = ''"
+            (drop)="s.onSelectAttachments($event);doc.value = ''" (paste)="s.onSelectAttachments($event)">
+            <div class='attachments-content'>
+              <button class='btn btn-attachments'><i class="bi bi-upload"></i></button>
+              <p>Drag and Drop Images & Videos here or <span class='text-primary'>Choose
+                  file</span></p>
+            </div>
+            <input (paste)="s.onSelectAttachments($event)" #doc type="file" ref={imageRef} multiple
+              (change)="s.onSelectAttachments($event);doc.value = ''"
+              accept="image/x-png,image/jpeg,image/jpg,image/jfif" />
+          </div>
+          <div class='attachments-upload-grid-container attachments-upload-grid-container2' style="min-height: 180px;">
+            <div class='attachments-upload-row'>
+              <div class='attachments-upload-col' *ngFor="let item of s.itemDocs; index as i">
+                <div class='card-attachments-upload'>
+                  <div class='attachments-image'>
+                    <ng-container
+                      *ngIf="s.utilsService.isImage((item.formattedName && !item.file) ? item.formattedName : item.originalName) || s.utilsService.isImage(item.file ? item.originalName : item.originalName)">
+                      <img (click)="s.openLink(item.formattedName, null)" loading="lazy" *ngIf="!item.file"
+                        [src]="item.formattedName ? (s.utilsService.imgPath + item.formattedName) : null"
+                        alt="valamji" />
+                      <img (click)="s.openLink(null, item.formattedName)" loading="lazy" *ngIf="item.file"
+                        [src]="item.formattedName ? (item.formattedName) : null" alt="valamji" />
+                    </ng-container>
+                    <ng-container
+                      *ngIf="s.utilsService.isMedia((item.formattedName && !item.file) ? item.formattedName : item.originalName) || s.utilsService.isMedia(item?.file ? item?.originalName : item.originalName)">
+                      <img *ngIf="item.file" (click)="s.openLink(null, item.formattedName)"
+                        src="assets/images/files/file-video.svg" alt="valamji" />
+                      <img *ngIf="!item.file" (click)="s.openLink(item.formattedName, null)"
+                        src="assets/images/files/file-video.svg" alt="valamji" />
+                    </ng-container>
+                  </div>
+                  <div class="attachments-text" [ngbTooltip]="item.originalName" placement="bottom" container="body"
+                    triggers="hover">
+                    <h6 class="file-name">{{item.originalName}}</h6>
+                  </div>
+                  <button (click)="s.removeAttachment(i, item)" class="btn-close" variant="close"><i
+                      class='th th-close'></i></button>
+                </div>
+
+
+                <div class="radio radio-primary"
+                  *ngIf="s.utilsService.isImage((item.formattedName && !item.file) ? item.formattedName : item.originalName) || s.utilsService.isImage(item.file ? item.originalName : item.originalName)">
+                  <input type="radio" [id]="'thumb-' + i" [(ngModel)]="item.isMarkDefault"
+                    [ngModelOptions]="{standalone: true}" [value]="true" (change)="s.onPrimaryChange(i)"
+                    [name]="'thumb-' + i">
+                  <label [for]="'thumb-' + i">Mark default</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-group full-width-btn ">
+          <button [disabled]="s.itemDocs.length === 0" (click)="s.onUpload(modal)" type="button"
+            class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Upload</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text" (click)="modal.close()">
+            Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

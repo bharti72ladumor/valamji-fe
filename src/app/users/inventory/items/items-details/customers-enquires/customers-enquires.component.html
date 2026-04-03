@@ -1,0 +1,96 @@
+<div class="page-content">
+    <div class="page-title-wrapper page-title-with-tab">
+        <div class="page-title-left">
+            <h4>Smart Water Bottle</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-primary btn-icon-text" data-bs-toggle="modal"
+                data-bs-target="#notificationModal">
+                <i class="th th-outline-box-time"></i>Send Notification
+            </button>
+            <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/inventory/items/']"
+                ngbTooltip="Close" placement="left" container="body" triggers="hover">
+                <i class="th th-close"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class='nav-tabs-outer nav-tabs-style2'>
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="nav-customers-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-customers" type="button" role="tab" aria-controls="nav-customers"
+                        aria-selected="true">
+                        <i class="th th-outline-user"></i>Customers
+                    </button>
+                    <button class="nav-link" id="nav-inquires-tab" data-bs-toggle="tab" data-bs-target="#nav-inquires"
+                        type="button" role="tab" aria-controls="nav-inquires" aria-selected="false">
+                        <i class="th th-outline-document-text"></i>Inquires
+                    </button>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active pt-0" id="nav-customers" role="tabpanel"
+                    aria-labelledby="nav-customers-tab">
+                    <app-customers></app-customers>
+                </div>
+                <div class="tab-pane fade pt-0" id="nav-inquires" role="tabpanel" aria-labelledby="nav-inquires-tab">
+                    <app-enquires></app-enquires>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                    Send Notification Modal Start                      -->
+<!-- ----------------------------------------------------------------------- -->
+<div class=" modal modal-theme fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Send Notification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label">Message Title </label>
+                            <input type="text" class="form-control" placeholder="Enter Message Title">
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label">Message Description </label>
+                            <textarea class="form-control" rows="3" placeholder="Enter message"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group ">
+                            <div class="checkbox checkbox-primary checkbox-small form-check-inline">
+                                <input type="checkbox" id="checkbox" class="material-inputs filled-in" />
+                                <label for="checkbox"> Add Item detail pdf </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Send</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                     Send Notification Modal End                       -->
+<!-- ----------------------------------------------------------------------- -->

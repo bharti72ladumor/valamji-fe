@@ -1,0 +1,376 @@
+<div class="page-content"
+    [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.VIEW_MASTER, view: true}">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4 *ngIf="branchTransportGroupId">Edit {{branchTransportObj.transportMasterName}} Branch</h4>
+            <h4 *ngIf="!branchTransportGroupId">Add Transport Branch</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/masters/transporter']"
+                ngbTooltip="Close" placement="left" container="body" triggers="hover">
+                <i class="th th-close"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class="card card-theme card-forms" [formGroup]="branchTransportForm">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-5 col-md-6 col-sm-12">
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label">Branch Code</label>
+                            <div class="form-control-wrapper">
+                                <input id="f" [maxlength]="utilsService.validationService.MAX_50"
+                                    [(ngModel)]="branchTransportObj.branchCode" formControlName="branchCode" type="text"
+                                    class="form-control" placeholder="Enter Branch Code">
+                                <div class="message error-message"
+                                    *ngIf="branchTransportForm.controls['branchCode'].hasError('required') &&  branchTransportForm.controls['branchCode'].touched">
+                                    {{utilsService.validationService.BRANCH_CODE_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!branchTransportForm.controls['branchCode'].hasError('required') && !branchTransportForm.controls['branchCode'].valid && branchTransportForm.controls['branchCode'].touched">
+                                    {{utilsService.validationService.BRANCH_CODE_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label">Address</label>
+                            <div class="form-control-wrapper">
+                                <input [maxlength]="utilsService.validationService.MAX_500"
+                                    [(ngModel)]="branchTransportObj.address" formControlName="address" type="text"
+                                    class="form-control" placeholder="Enter Address">
+                                <div class="message error-message"
+                                    *ngIf="branchTransportForm.controls['address'].hasError('required') &&  branchTransportForm.controls['address'].touched">
+                                    {{utilsService.validationService.ADDRESS_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!branchTransportForm.controls['address'].hasError('required') && !branchTransportForm.controls['address'].valid && branchTransportForm.controls['address'].touched">
+                                    {{utilsService.validationService.ADDRESS_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label">Pin Code</label>
+                            <div class="form-control-wrapper">
+                                <input [maxlength]="utilsService.validationService.MAX_10"
+                                    [(ngModel)]="branchTransportObj.pinCode" formControlName="pinCode" type="text"
+                                    class="form-control" placeholder="Enter Pincode">
+                                <div class="message error-message"
+                                    *ngIf="branchTransportForm.controls['pinCode'].hasError('required') &&  branchTransportForm.controls['pinCode'].touched">
+                                    {{utilsService.validationService.PIN_CODE_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!branchTransportForm.controls['pinCode'].hasError('required') && !branchTransportForm.controls['pinCode'].valid && branchTransportForm.controls['pinCode'].touched">
+                                    {{utilsService.validationService.PIN_CODE_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group  form-group-inline-control required" formArrayName="emails">
+                            <label class="form-label">Email</label>
+                            <div class="form-group-button-wrapper">
+                                <ng-container *ngFor="let arr of emails.controls; index as i" [formGroupName]="i">
+                                    <div class="form-control-wrapper">
+                                        <div class="form-group-button">
+                                            <input [maxlength]="utilsService.validationService.MAX_50"
+                                                formControlName="email" type="text" class="form-control"
+                                                placeholder="Enter Email"
+                                                [(ngModel)]="branchTransportObj.emails[i].email">
+                                            <button (click)="addEmail()"
+                                                class="btn btn-outline-white btn-icon text-black"><i
+                                                    class="th th-outline-add-circle"></i></button>
+                                            <button *ngIf="emails.length > 1" (click)="removeEmail(i)"
+                                                class="btn btn-outline-white btn-icon text-danger"><i
+                                                    class="th th-outline-minus-cirlce"></i></button>
+                                        </div>
+                                        <div *ngIf="arr.get('email').hasError('required') &&  arr.get('email').touched"
+                                            class="message error-message">
+                                            {{utilsService.validationService.EMAIL_REQUIRED}}
+                                        </div>
+                                        <div *ngIf="!arr.get('email').hasError('required') && !arr.get('email').valid && arr.get('email').touched"
+                                            class="message error-message">
+                                            {{utilsService.validationService.EMAIL_INVALID}}
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                            <!-- <div class="form-control-wrapper">
+                                <div class="form-group-button">
+                                    <input type="text" class="form-control" placeholder="support@gmail.com">
+                                    <button class="btn btn-outline-white"><i
+                                            class="th th-outline-add-circle text-primary"></i></button>
+                                </div>
+                            </div> -->
+                        </div>
+                        <div class="form-group  form-group-inline-control" formArrayName="landlineNos">
+                            <label class="form-label">Landline No</label>
+                            <div class="form-group-button-wrapper">
+                                <ng-container *ngFor="let arr of landlineNos.controls; index as i" [formGroupName]="i">
+                                    <div class="form-control-wrapper">
+                                        <div class="form-group-button">
+                                            <input [maxlength]="utilsService.validationService.MAX_15"
+                                                formControlName="number" type="text" class="form-control"
+                                                placeholder="Enter Landline No"
+                                                [(ngModel)]="branchTransportObj.landlineNos[i].landlineNo">
+                                            <button (click)="addLandlineNo()"
+                                                class="btn btn-outline-white btn-icon text-black"><i
+                                                    class="th th-outline-add-circle"></i></button>
+                                            <button *ngIf="landlineNos.length > 1" (click)="removeLandlineNo(i)"
+                                                class="btn btn-outline-white btn-icon text-danger"><i
+                                                    class="th th-outline-minus-cirlce"></i></button>
+                                        </div>
+                                        <div *ngIf="arr.get('number').hasError('required') &&  arr.get('number').touched"
+                                            class="message error-message">
+                                            {{utilsService.validationService.LANDLINE_REQ}}
+                                        </div>
+                                        <div *ngIf="!arr.get('number').hasError('required') && !arr.get('number').valid && arr.get('number').touched"
+                                            class="message error-message">
+                                            {{utilsService.validationService.LANDLINE_INVALID}}
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                            <!-- <div class="form-control-wrapper">
+                                <div class="form-group-button">
+                                    <input type="text" class="form-control" placeholder="9898954545">
+                                    <button class="btn btn-outline-white"><i
+                                            class="th th-outline-add-circle text-primary"></i></button>
+                                </div>
+                            </div> -->
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Booking</label>
+                            <div class="form-control-wrapper">
+                                <ng-select placeholder="Booking" [multiple]="false" [clearable]="false"
+                                    formControlName="booking" [items]="bookingdeliveryDropdown" bindLabel="label"
+                                    bindValue="value" [(ngModel)]="branchTransportObj.booking">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="branchTransportForm.controls['booking'].hasError('required') &&  branchTransportForm.controls['booking'].touched">
+                                    {{utilsService.validationService.BOOKING_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Delivery</label>
+                            <div class="form-control-wrapper">
+                                <ng-select placeholder="Delivery" [multiple]="false" [clearable]="false"
+                                    formControlName="delivery" [items]="bookingdeliveryDropdown" bindLabel="label"
+                                    bindValue="value" [(ngModel)]="branchTransportObj.delivery">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="branchTransportForm.controls['booking'].hasError('required') &&  branchTransportForm.controls['booking'].touched">
+                                    {{utilsService.validationService.DELIVERY_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control">
+                            <label class="form-label">Location Link</label>
+                            <div class="form-control-wrapper">
+                                <input formControlName="location_link" [(ngModel)]="branchTransportObj.locationLink"
+                                    type="text" class="form-control" placeholder="Enter Location Link">
+                                <div class="message error-message"
+                                    *ngIf="branchTransportForm.controls['location_link'].hasError('required') &&  branchTransportForm.controls['location_link'].touched">
+                                    {{utilsService.validationService.LOCATION_LINK_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!branchTransportForm.controls['location_link'].hasError('required') && !branchTransportForm.controls['location_link'].valid && branchTransportForm.controls['location_link'].touched">
+                                    {{utilsService.validationService.LOCATION_LINK_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control ">
+                            <label class="form-label"></label>
+                            <div class="form-control-wrapper">
+                                <div class="checkbox checkbox-primary checkbox-small ">
+                                    <input formControlName="eway_req" type="checkbox" id="checkboxTwo-eway"
+                                        class="material-inputs filled-in" [(ngModel)]="branchTransportObj.isEwayBill" />
+                                    <label for="checkboxTwo-eway"> E-way bill required? </label>
+                                </div>
+                                <div class="checkbox checkbox-primary checkbox-small ">
+                                    <input formControlName="stamp_with_parcel" type="checkbox" id="checkboxTwo2-stamp"
+                                        class="material-inputs filled-in"
+                                        [(ngModel)]="branchTransportObj.isNeedStamp" />
+                                    <label for="checkboxTwo2-stamp"> Need stamp with parcel? </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required ">
+                            <label class="form-label text-color">Status</label>
+                            <div class="form-control-wrapper">
+                                <div class="switch-box">
+                                    <label class="switch" htmlFor="switch">
+                                        <input [(ngModel)]="branchTransportObj.isActive" formControlName="status"
+                                            type="checkbox" id='switch' />
+                                        <div class="slider round"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-12 ">
+
+                        <div class="card card-theme card-forms" formArrayName="contacts">
+                            <div class="card-body p-0">
+                                <div class="row">
+                                    <div class="col-xl-10">
+                                        <div class="inner-title-wrapper">
+                                            <div class="inner-title-left">
+                                                <div class="inner-title-text">
+                                                    <h6 class="">Contacts*</h6>
+                                                </div>
+                                            </div>
+                                            <div class="inner-title-rigth">
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table-theme table-hover table table-bordered ">
+                                                <thead class="border-less">
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <!-- <th>Last Name</th> -->
+                                                        <th>Mobile No </th>
+                                                        <th class="text-center">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <!-- <tr>
+                                                        <td>Niraj</td>
+                                                        <td>+91 45587 85855</td>
+                                                        <td class="tbl-action" *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER, this.utilsService.enumForPage.DELETE_MASTER])">
+                                                            <div class="tbl-action-group">
+                                                                <button class="btn btn-xs btn-light-danger btn-icon" [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.DELETE_MASTER}">
+                                                                    <i class="th th-outline-trash"></i>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr> -->
+                                                    <tr class="tbl-add-row"
+                                                        *ngFor="let contact of contacts.controls; index as i"
+                                                        [formGroupName]="i">
+                                                        <td class="">
+                                                            <div class="form-group"
+                                                                [ngClass]="{'form-error': contact.get('name').invalid && contact.get('name').touched}">
+                                                                <input type="text" class="form-control"
+                                                                    formControlName="name"
+                                                                    [maxlength]="utilsService.validationService.MAX_50"
+                                                                    placeholder="Name"
+                                                                    [(ngModel)]="branchTransportObj.contacts[i].name">
+                                                            </div>
+                                                        </td>
+                                                        <!-- <td class="tbl-form-group-borderless">
+                                                            <div class="form-group">
+                                                                <input type="text" class="form-control"
+                                                                    placeholder="Last Name">
+                                                            </div>
+                                                        </td> -->
+                                                        <td class="">
+                                                            <div class="form-group"
+                                                                [ngClass]="{'form-error': contact.get('mobileNo').invalid && contact.get('mobileNo').touched}">
+                                                                <div class="input-group">
+                                                                    <!-- <ng-select class="" placeholder="Phone No."
+                                                                        [multiple]="false" [clearable]="false"
+                                                                        [items]="Phone" bindLabel="name" bindValue="id"
+                                                                        [(ngModel)]="selectedPhone" appendTo="body">
+                                                                    </ng-select> -->
+                                                                    <input type="text" class="form-control"
+                                                                        formControlName="mobileNo"
+                                                                        [maxlength]="utilsService.validationService.MAX_15"
+                                                                        aria-label="" placeholder="Mobile No."
+                                                                        [(ngModel)]="branchTransportObj.contacts[i].mobileNo">
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="tbl-action">
+                                                            <div class="tbl-action-group">
+                                                                <button *ngIf="contacts.length > 1"
+                                                                    (click)="openRemoveContacts(i)"
+                                                                    class="btn btn-xs btn-light-danger btn-icon"
+                                                                    ngbTooltip="Delete" placement="bottom"
+                                                                    container="body" triggers="hover">
+                                                                    <i class="th th-outline-trash"></i>
+                                                                </button>
+                                                                <!-- <button class="btn btn-xs btn-light-success btn-icon">
+                                                                    <i class="th th-outline-tick-circle"></i>
+                                                                </button>
+                                                                <button class="btn btn-xs btn-light-danger btn-icon" [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.DELETE_MASTER}"> <i
+                                                                        class="th th-outline-close-circle"></i>
+                                                                </button> -->
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr class="tbl-add-new">
+                                                        <td colspan="100">
+                                                            <button (click)="addContact()"
+                                                                class="btn btn-sm btn-link btn-icon-text text-primary">
+                                                                <i class="th-bold-add-circle"></i>
+                                                                Add New Row
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    <button (click)="onSaveBranchTransport()" type="button"
+                        class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>
+                        {{branchTransportGroupId ? 'Update' : 'Save'}}</button>
+                    <button [routerLink]="['/users/masters/transporter']" type="button"
+                        class="btn btn-outline-white btn-icon-text btn-sm"><i
+                            class="th th-outline-close-circle"></i>Cancel</button>
+                </div>
+                <div class='bottombar-right'>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ---------------------------- Delete Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteContactModal" tabindex="-1"
+    aria-labelledby="deleteContactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to remove selected Transporter Contact.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="removeContacts()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ---------------------------- Delete Modal ----------------------------- -->

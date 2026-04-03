@@ -1,0 +1,103 @@
+<div class="page-content page-content-with-tabs">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>Stock Recalculation</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-primary btn-icon-text" data-bs-toggle="modal"
+        data-bs-target="#newRecalculationModal">
+        <i class="th th-outline-add-circle"></i>Add New
+      </button>
+      <button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class='nav-tabs-outer nav-tabs-style2'>
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <button class="nav-link active" id="nav-new-recalculation-tab" data-bs-toggle="tab"
+            data-bs-target="#nav-new-recalculation" type="button" role="tab" aria-controls="nav-new-recalculation"
+            aria-selected="true"> <i class="th th-outline-box"></i>New Recalculation</button>
+          <button class="nav-link" id="nav-completed-recalculation-tab" data-bs-toggle="tab"
+            data-bs-target="#nav-completed-recalculation" type="button" role="tab"
+            aria-controls="nav-completed-recalculation" aria-selected="false"><i
+              class="th th-outline-box-time"></i>Completed </button>
+        </div>
+      </nav>
+      <div class="tab-content" id="nav-tabContent">
+        <div class="tab-pane fade show active pt-0" id="nav-new-recalculation" role="tabpanel"
+          aria-labelledby="nav-new-recalculation-tab">
+          <app-new-stock-recalculation />
+        </div>
+        <div class="tab-pane fade pt-0" id="nav-completed-recalculation" role="tabpanel"
+          aria-labelledby="nav-completed-recalculation-tab">
+          <app-completed-stock-recalculation />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                 Add New Recalculation Forms Modal Start                 -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme fade" id="newRecalculationModal" tabindex="-1"
+  aria-labelledby="newRecalculationModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newRecalculationModalLabel">Add New Recalculation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-12">
+            <div class="form-group theme-ngselect required">
+              <label class="form-label">Warehouse</label>
+              <ng-select placeholder="Warehouse" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                bindValue="id" [(ngModel)]="selectedDemo1">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group theme-ngselect required">
+              <label class="form-label">Item</label>
+              <ng-select placeholder="Item" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                bindValue="id" [(ngModel)]="selectedDemo1">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group theme-ngselect">
+              <label class="form-label">Assign User</label>
+              <ng-select placeholder="Assign User" [multiple]="false" [clearable]="false" [items]="demo"
+                bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group">
+              <label class="form-label">Note</label>
+              <textarea class="form-control" placeholder="Enter Note"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-group full-width-btn">
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Save</button>
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                  Add New Recalculation Forms Modal End                  -->
+<!-- ----------------------------------------------------------------------- -->

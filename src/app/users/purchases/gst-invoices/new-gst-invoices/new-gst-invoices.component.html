@@ -1,0 +1,154 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Add New GST Invoice</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/gst-invoices']"
+        ngbTooltip="Close" placement="left" container="body" triggers="hover">
+        <i class="th th-close"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Supplier</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Supplier" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                  bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Bill No #</label>
+              <div class="form-control-wrapper">
+                <input type="text" class="form-control" placeholder="Enter Bill No">
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Bill Amount</label>
+              <div class="form-control-wrapper">
+                <div class="input-group">
+                  <span class="input-group-text">Rs</span>
+                  <input type="text" class="form-control" placeholder="Enter Bill Amount" aria-label="Bill Amount"
+                    aria-describedby="button-addon1">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="d-flex flex-column h-100">
+              <div class="attachments-wrapper">
+                <div class='attachments-container h-100'>
+                  <div class='attachments-content'>
+                    <button class='btn btn-attachments'><i class="bi bi-upload"></i></button>
+                    <p>Drag and Drop file here or <span class='text-primary'>Choose file</span></p>
+                  </div>
+                  <input type="file" ref={imageRef} multiple />
+                </div>
+                <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                  <div class='attachments-upload-row'>
+                    <div class='attachments-upload-col'>
+                      <div class='card-attachments-upload'>
+                        <div class='attachments-image'>
+                          <img src="assets/images/avatar.jpg" alt="valamji" />
+                        </div>
+                        <div class="attachments-text">
+                          <h6 class="file-name">Filename.jpg</h6>
+                          <p class="file-size">Size: 5mb</p>
+                        </div>
+                        <button class="btn-close" variant="close"><i class='th th-close'></i></button>
+                      </div>
+                      <div class="radio radio-primary">
+                        <input type="radio" id="thumb" name="thumb" checked="">
+                        <label for="thumb">Mark default</label>
+                      </div>
+                    </div>
+                    <div class='attachments-upload-col'>
+                      <div class='card-attachments-upload'>
+                        <div class='attachments-image'>
+                          <img src="assets/images/avatar.jpg" alt="valamji" />
+                        </div>
+                        <div class="attachments-text">
+                          <h6 class="file-name">Filename.jpg</h6>
+                          <p class="file-size">Size: 5mb</p>
+                        </div>
+                        <button class="btn-close" variant="close"><i class='th th-close'></i></button>
+                      </div>
+                      <div class="radio radio-primary">
+                        <input type="radio" id="thumb2" name="thumb" checked="">
+                        <label for="thumb2">Mark default</label>
+                      </div>
+                    </div>
+                    <div class='attachments-upload-col'>
+                      <div class='attachments-container attachments-container2'>
+                        <div class='attachments-content'>
+                          <button class='btn btn-primary btn-icon btn-sm btn-round'><i
+                              class="th th-outline-add"></i></button>
+                        </div>
+                        <input type="file" ref={imageRef} multiple />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm" data-bs-toggle="modal"
+            data-bs-target="#newGSTInvoicesConfirmationModal"> <i
+              class="th th-outline-tick-circle"></i>Continue</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--              Add New GST Invoices Confirmation Modal Start              -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-warning fade" id="newGSTInvoicesConfirmationModal" tabindex="-1"
+  aria-labelledby="newGSTInvoicesConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-danger"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>This Bill <b class="text-black">INV-1521</b> has been already Created, Do you want to see?</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">No, Create New</button>
+          <button type="button" class="btn btn-primary btn-icon-text" data-bs-dismiss="modal"
+            [routerLink]="['/users/purchases/record-gst-invoice-payment']"> <i class="th th-outline-tick-circle"></i>
+            Yes, View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--               Add New GST Invoices Confirmation Modal End               -->
+<!-- ----------------------------------------------------------------------- -->

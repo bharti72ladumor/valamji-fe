@@ -1,0 +1,191 @@
+<div class="modal-content" [formGroup]="warehouseForm" cdkTrapFocusAutoCapture="true" cdkTrapFocus>
+  <div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">{{statusForModal === 'Add' ? 'Add New' : 'Edit'}} Warehouse</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+        class='th th-close'></i></button>
+  </div>
+  <div class="modal-body">
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-group required">
+          <label class="form-label">Warehouse Name</label>
+          <input id="f" [maxlength]="utilsService.validationService.MAX_50" formControlName="warehouseName"
+            [(ngModel)]="warehouseObj.warehouseName" type="text" class="form-control"
+            placeholder="Enter Warehouse Name">
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['warehouseName'].hasError('required') &&  warehouseForm.controls['warehouseName'].touched">
+            {{utilsService.validationService.WAREHOUSE_NAME_REQ}}
+          </div>
+          <div class="message error-message"
+            *ngIf="!warehouseForm.controls['warehouseName'].hasError('required') && !warehouseForm.controls['warehouseName'].valid && warehouseForm.controls['warehouseName'].touched">
+            {{utilsService.validationService.WAREHOUSE_NAME_INVALID}}
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="form-group theme-ngselect required">
+          <div class="form-label">Manager</div>
+          <ng-select (clear)="onClearManager()" [(ngModel)]="warehouseObj.userId" formControlName="userId" class=""
+            placeholder="Select Manager" [multiple]="false" [clearable]="true" [items]="dropdownsList?.dropdown?.users"
+            bindLabel="name" bindValue="id">
+          </ng-select>
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['userId'].hasError('required') &&  warehouseForm.controls['userId'].touched">
+            {{utilsService.validationService.WAREHOUSE_MANAGER_REQ}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group required">
+          <label class="form-label">Warehouse Mobile No.</label>
+          <input [(ngModel)]="warehouseObj.warehouseMobileNo" formControlName="warehouseMobileNo" type="text"
+            class="form-control" placeholder="Enter Warehouse Mobile no">
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['warehouseMobileNo'].hasError('required') &&  warehouseForm.controls['warehouseMobileNo'].touched">
+            {{utilsService.validationService.WAREHOUSE_MOBILE_REQ}}
+          </div>
+          <div class="message error-message"
+            *ngIf="!warehouseForm.controls['warehouseMobileNo'].hasError('required') && !warehouseForm.controls['warehouseMobileNo'].valid && warehouseForm.controls['warehouseMobileNo'].touched">
+            {{utilsService.validationService.WAREHOUSE_MOBILE_INVALID}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group ">
+          <label class="form-label">Email</label>
+          <input [maxlength]="utilsService.validationService.MAX_50" formControlName="warehouseEmail"
+            [(ngModel)]="warehouseObj.warehouseEmail" type="text" class="form-control"
+            placeholder="Enter Email address">
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['warehouseEmail'].hasError('required') &&  warehouseForm.controls['warehouseEmail'].touched">
+            {{utilsService.validationService.WAREHOUSE_EMAIL_REQ}}
+          </div>
+          <div class="message error-message"
+            *ngIf="!warehouseForm.controls['warehouseEmail'].hasError('required') && !warehouseForm.controls['warehouseEmail'].valid && warehouseForm.controls['warehouseEmail'].touched">
+            {{utilsService.validationService.WAREHOUSE_EMAIL_INVALID}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="form-group ">
+          <label class="form-label">Address Line</label>
+          <input formControlName="warehouseAddress" [(ngModel)]="warehouseObj.warehouseAddress"
+            [maxlength]="utilsService.validationService.MAX_150" type="text" class="form-control"
+            placeholder="Enter Address Line">
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['warehouseAddress'].hasError('required') &&  warehouseForm.controls['warehouseAddress'].touched">
+            {{utilsService.validationService.WAREHOUSE_ADDRESS_REQ}}
+          </div>
+          <div class="message error-message"
+            *ngIf="!warehouseForm.controls['warehouseAddress'].hasError('required') && !warehouseForm.controls['warehouseAddress'].valid && warehouseForm.controls['warehouseAddress'].touched">
+            {{utilsService.validationService.WAREHOUSE_ADDRESS_INVALID}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group theme-ngselect required">
+          <div class="form-label">Country</div>
+          <ng-select (change)="onChangeCountry()" formControlName="countryId" [(ngModel)]="warehouseObj.countryId"
+            class="" [items]="dropdownsList?.dropdown?.countries" placeholder="Select Country" [multiple]="false"
+            [clearable]="false" bindLabel="name" bindValue="id">
+          </ng-select>
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['countryId'].hasError('required') &&  warehouseForm.controls['countryId'].touched">
+            {{utilsService.validationService.COUNTRY_REQ}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group theme-ngselect required">
+          <div class="form-label">State</div>
+          <ng-select (change)="onChangeState()" formControlName="stateId" [(ngModel)]="warehouseObj.stateId" class=""
+            placeholder="Select State" [multiple]="false" [clearable]="false" [items]="dropdownsList?.state"
+            bindLabel="name" bindValue="id">
+          </ng-select>
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['stateId'].hasError('required') &&  warehouseForm.controls['stateId'].touched">
+            {{utilsService.validationService.STATE_REQ}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group theme-ngselect required">
+          <div class="form-label">City</div>
+          <ng-select formControlName="cityId" [(ngModel)]="warehouseObj.cityId" class="" placeholder="Select City"
+            [multiple]="false" [clearable]="false" [items]="dropdownsList?.city" bindLabel="name" bindValue="id">
+          </ng-select>
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['cityId'].hasError('required') &&  warehouseForm.controls['cityId'].touched">
+            {{utilsService.validationService.CITY_REQ}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group required">
+          <label class="form-label">Zip Code</label>
+          <input [maxlength]="utilsService.validationService.MAX_15" formControlName="zipCode"
+            [(ngModel)]="warehouseObj.zipCode" type="text" class="form-control" placeholder="Zip Code">
+          <div class="message error-message"
+            *ngIf="warehouseForm.controls['zipCode'].hasError('required') &&  warehouseForm.controls['zipCode'].touched">
+            {{utilsService.validationService.ZIP_CODE_REQ}}
+          </div>
+          <div class="message error-message"
+            *ngIf="!warehouseForm.controls['zipCode'].hasError('required') && !warehouseForm.controls['zipCode'].valid && warehouseForm.controls['zipCode'].touched">
+            {{utilsService.validationService.ZIP_CODE_INVALID}}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="form-group">
+          <label class="form-label">Location Link</label>
+          <input [maxlength]="utilsService.validationService.MAX_500" formControlName="locationLink"
+            [(ngModel)]="warehouseObj.locationLink" type="text" class="form-control" placeholder="Enter Location Link">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+
+          <div class="checkbox checkbox-primary checkbox-small">
+            <input (change)="onChangeMainWarehouse()" type="checkbox" id="warehouse" class="material-inputs filled-in"
+              [(ngModel)]="warehouseObj.isMainWarehouse" formControlName="isMainWarehouse">
+            <label for="warehouse"> Mark As Main Warehouse </label>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+
+          <div class="checkbox checkbox-primary checkbox-small">
+            <input type="checkbox" id="sales" class="material-inputs filled-in" [(ngModel)]="warehouseObj.isSalesPoint"
+              formControlName="isSalesPoint">
+            <label for="sales"> Mark as Sales Point </label>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="form-group d-flex justify-content-between required ">
+          <label class="form-label">Status</label>
+          <div class="switch-box">
+            <label class="switch" htmlFor="switch">
+              <input type="checkbox" id='switch' [(ngModel)]="warehouseObj.isActive" formControlName="isActive" />
+              <div class="slider round"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <div class="modal-footer-group full-width-btn">
+      <button (click)="onSaveWarehouse()" type="button" class="btn btn-primary btn-icon-text"> <i
+          class="th th-outline-tick-circle"></i>
+        {{statusForModal === 'Add' ? 'Save' : 'Update'}}</button>
+      <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+    </div>
+  </div>
+</div>

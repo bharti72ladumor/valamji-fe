@@ -1,0 +1,518 @@
+<div class="page-content" [pageAccess]="{page: utilsService.enumForPage.USER, action: utilsService.enumForPage.VIEW_USER, view: true}">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>{{userId ? 'Edit' : 'Add New'}} User</h4>
+        </div>
+        <div class="page-title-right">
+            <button [routerLink]="'/users/user-management/users'" class="btn btn-sm btn-icon btn-outline-white">
+                <i class="th th-close"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="card card-theme">
+            <div class="card-body" [formGroup]="userForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group theme-ngselect required">
+                                    <label class="form-label">Department</label>
+                                    <div class="form-control-wrapper">
+                                        <div class="form-group-button">
+                                            <ng-select (change)="onChangeDept()" formControlName="idOfDepartment" class="dept-add" placeholder="Select Department"
+                                                [multiple]="false" [clearable]="false" [items]="dropdown?.departments" bindLabel="name" bindValue="id"
+                                                [(ngModel)]="userObj.idOfDepartment">
+                                            </ng-select>
+                                            <button (click)="openDeptModal(addNewDeptModal)" class="btn btn-outline-white"><i
+                                                    class="th th-outline-add-circle text-primary"></i>
+                                            </button>
+                                        </div>
+                                        <div class="message error-message"
+                                            *ngIf="userForm.controls['idOfDepartment'].hasError('required') &&  userForm.controls['idOfDepartment'].touched">
+                                            {{utilsService.validationService.DEPT_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group theme-ngselect required">
+                                    <div class="form-label">Role</div>
+                                    <ng-select formControlName="idOfRole" class="" placeholder="Select Role"
+                                        [multiple]="false" [clearable]="false" [items]="roles"
+                                        bindLabel="name" bindValue="id" [(ngModel)]="userObj.idOfRole">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['idOfRole'].hasError('required') &&  userForm.controls['idOfRole'].touched">
+                                        {{utilsService.validationService.ROLE_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group required">
+                                    <div class="form-label">Name</div>
+                                    <input [maxlength]="utilsService.validationService.MAX_50" [(ngModel)]="userObj.name" formControlName="name" type="text"
+                                        class="form-control" placeholder="Enter Name">
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['name'].hasError('required') &&  userForm.controls['name'].touched">
+                                        {{utilsService.validationService.NAME_REQ}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="!userForm.controls['name'].hasError('required') && !userForm.controls['name'].valid && userForm.controls['name'].touched">
+                                        {{utilsService.validationService.NAME_INVALID}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group required">
+                                    <div class="form-label">Username</div>
+                                    <input [maxlength]="utilsService.validationService.MAX_50" [(ngModel)]="userObj.username" formControlName="userName" type="text"
+                                        class="form-control" placeholder="Enter Username">
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['userName'].hasError('required') &&  userForm.controls['userName'].touched">
+                                        {{utilsService.validationService.USERNAME_REQ}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="!userForm.controls['userName'].hasError('required') && !userForm.controls['userName'].valid && userForm.controls['userName'].touched">
+                                        {{utilsService.validationService.USERNAME_INVALID}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group theme-ngselect required">
+                                    <div class="form-label">Gender </div>
+                                    <ng-select formControlName="gender" class="" placeholder="Select Gender"
+                                        [multiple]="false" [clearable]="false" [items]="dropdown?.Gender"
+                                        bindLabel="label" bindValue="value" [(ngModel)]="userObj.gender">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['gender'].hasError('required') &&  userForm.controls['gender'].touched">
+                                        {{utilsService.validationService.GENDER_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group theme-ngselect required">
+                                    <div class="form-label">Mobile Number</div>
+                                    <div class="form-control-wrapper">
+                                        <div class="input-group input-group-select">
+                                            <ng-select (search)="onSearchCountryCode($event)" class="" placeholder="Ph." [multiple]="false" [clearable]="false" [items]="dropdown?.countryPh"
+                                                bindLabel="countryExtension" bindValue="id" formControlName="countryExtension"
+                                                [(ngModel)]="userObj.contactCountryExtensionId">
+                                            </ng-select>
+                                            <input [(ngModel)]="userObj.mobile" formControlName="mobileNo" type="text" placeholder="Enter Mobile No"
+                                                class="form-control">
+                                        </div>
+                                        <div class="message error-message"
+                                            *ngIf="userForm.controls['countryExtension'].hasError('required') && userForm.controls['countryExtension'].touched">
+                                            {{utilsService.validationService.PHONE_NO_EXTENSION_REQ}}
+                                        </div>
+                                        <div class="message error-message"
+                                            *ngIf="userForm.controls['mobileNo'].hasError('required') &&  userForm.controls['mobileNo'].touched && userForm.controls['countryExtension'].valid">
+                                            {{utilsService.validationService.MOBILE_NUMBER_REQUIRED}}
+                                        </div>
+                                        <div class="message error-message"
+                                            *ngIf="!userForm.controls['mobileNo'].hasError('required') && !userForm.controls['mobileNo'].valid && userForm.controls['mobileNo'].touched && userForm.controls['countryExtension'].valid">
+                                            {{utilsService.validationService.MOBILE_NUMBER_INVALID}}
+                                        </div>
+                                    </div>
+                                    <!-- <div class="input-group">
+                                        <input [(ngModel)]="userObj.mobile" formControlName="mobileNo" type="text"
+                                            class="form-control" aria-label="Text input with segmented dropdown button"
+                                            placeholder="Enter number">
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['mobileNo'].hasError('required') &&  userForm.controls['mobileNo'].touched">
+                                        {{utilsService.validationService.MOBILE_NUMBER_REQUIRED}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="!userForm.controls['mobileNo'].hasError('required') && !userForm.controls['mobileNo'].valid && userForm.controls['mobileNo'].touched">
+                                        {{utilsService.validationService.MOBILE_NUMBER_INVALID}}
+                                    </div> -->
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-label">Email ID</div>
+                                    <input [maxlength]="utilsService.validationService.MAX_50" formControlName="email" [(ngModel)]="userObj.email" type="text"
+                                        class="form-control" placeholder="Enter Email ID">
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['email'].hasError('required') &&  userForm.controls['email'].touched">
+                                        {{utilsService.validationService.EMAIL_REQUIRED}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="!userForm.controls['email'].hasError('required') && !userForm.controls['email'].valid && userForm.controls['email'].touched">
+                                        {{utilsService.validationService.EMAIL_INVALID}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-label">Aadhaar No</div>
+                                    <input formControlName="aadharNo" [(ngModel)]="userObj.aadharNo" type="text"
+                                        class="form-control" placeholder="Enter Aadhaar No">
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['aadharNo'].hasError('required') &&  userForm.controls['aadharNo'].touched">
+                                        {{utilsService.validationService.AADHAR_REQ}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="!userForm.controls['aadharNo'].hasError('required') && !userForm.controls['aadharNo'].valid && userForm.controls['aadharNo'].touched">
+                                        {{utilsService.validationService.AADHAR_INVALID}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-label">PAN No</div>
+                                    <input formControlName="panNo" [(ngModel)]="userObj.panNo" type="text"
+                                        class="form-control" placeholder="Enter PAN No">
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['panNo'].hasError('required') &&  userForm.controls['panNo'].touched">
+                                        {{utilsService.validationService.PAN_REQ}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="!userForm.controls['panNo'].hasError('required') && !userForm.controls['panNo'].valid && userForm.controls['panNo'].touched">
+                                        {{utilsService.validationService.PAN_INVALID}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group required theme-ngselect">
+                                    <div class="form-label">Branch</div>
+                                    <ng-select (change)="onChangeBranch()" formControlName="idOfBranch" class="" placeholder="Select Branch"
+                                        [(ngModel)]="userObj.idOfBranch" [multiple]="true" [clearable]="false" [items]="dropdown?.branches"
+                                        bindLabel="branchName" bindValue="id" [closeOnSelect]="false">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['idOfBranch'].hasError('required') &&  userForm.controls['idOfBranch'].touched">
+                                        {{utilsService.validationService.BRANCH_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group theme-ngselect-group">
+                                    <div class="form-label">Warehouse</div>
+                                    <ng-select (clear)="onClearWarehouse()" formControlName="idOfWarehouse" [(ngModel)]="userObj.idOfWarehouse" class=""
+                                        placeholder="Select Warehouse" [multiple]="true" [clearable]="true" [items]="warehouse" bindLabel="warehouseName"
+                                        bindValue="id" groupBy="branchName" [selectableGroup]="true" [selectableGroupAsModel]="false" [closeOnSelect]="false">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['idOfWarehouse'].hasError('required') &&  userForm.controls['idOfWarehouse'].touched">
+                                        {{utilsService.validationService.WAREHOUSE_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group required">
+                                    <div class="form-label">Shift Start Time</div>
+                                    <div class="form-group-icon-end">
+                                        <div class="trigger" [owlDateTimeTrigger]="dt4" class="control-icon"><i class="th th-outline-clock"></i></div>
+                                        <input class="form-control" placeholder="Shift Start Time" [readonly]="true" [owlDateTimeTrigger]="dt4"
+                                            [owlDateTime]="dt4" [(ngModel)]="userObj.temp_startTime" formControlName="startTime" [max]="userObj.temp_endTime">
+                                        <owl-date-time [hour12Timer]="true" [pickerType]="'timer'" #dt4></owl-date-time>
+                                        <!-- <input [(ngModel)]="userObj.startTime" formControlName="startTime" type="text"
+                                                                                class="form-control" placeholder="Start Time"> -->
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['startTime'].hasError('required') &&  userForm.controls['startTime'].touched">
+                                        {{utilsService.validationService.SHIFT_START_TIME_REQ}}
+                                    </div>
+                                    <div class="message error-message" *ngIf="userForm.hasError('same_time') && !userForm.controls['startTime'].hasError('required')">
+                                        {{utilsService.validationService.SHIFT_START_END_SAME}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group required">
+                                    <div class="form-label">Shift End Time</div>
+                                    <div class="form-group-icon-end">
+                                        <div class="trigger" [owlDateTimeTrigger]="dt5" class="control-icon"><i class="th th-outline-clock"></i></div>
+                                        <input class="form-control" placeholder="Shift End Time" [readonly]="true" [owlDateTimeTrigger]="dt5"
+                                            [owlDateTime]="dt5" [(ngModel)]="userObj.temp_endTime" formControlName="endTime" [min]="userObj.temp_startTime">
+                                        <owl-date-time [hour12Timer]="true" [pickerType]="'timer'" #dt5></owl-date-time>
+                                        <!-- <i class="th th-outline-clock"></i>
+                                        <input [(ngModel)]="userObj.endTime" formControlName="endTime" type="text"
+                                            class="form-control" placeholder="End Time"> -->
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['endTime'].hasError('required') &&  userForm.controls['endTime'].touched">
+                                        {{utilsService.validationService.SHIFT_END_TIME_REQ}}
+                                    </div>
+                                    <div class="message error-message" *ngIf="userForm.hasError('same_time') && !userForm.controls['endTime'].hasError('required')">
+                                        {{utilsService.validationService.SHIFT_START_END_SAME}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" *ngIf="!userId">
+                                <div class="form-group required">
+                                    <div class="form-label">Password</div>
+                                    <div class="form-group-icon-start  form-group-password">
+                                        <i class='th th-outline-lock'></i>
+                                        <input [(ngModel)]="userObj.password" formControlName="password"
+                                            [type]="flagForPasswordHideShow ? 'password' : 'text'" class="form-control"
+                                            placeholder="Enter Password">
+                                        <button class="btn-password"
+                                            (click)="flagForPasswordHideShow = !flagForPasswordHideShow">
+                                            <i
+                                                [ngClass]="{'th th-outline-eye': flagForPasswordHideShow === false, 'th th-outline-eye-slash': flagForPasswordHideShow}"></i>
+                                        </button>
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['password'].hasError('required') && userForm.controls['password'].touched">
+                                        {{utilsService.validationService.PASSWORD_REQUIRED}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['password'].hasError('pattern') && userForm.controls['password'].touched">
+                                        {{ utilsService.validationService.PASSWORD_INVALID }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" *ngIf="!userId">
+                                <div class="form-group required">
+                                    <div class="form-label">Confirm Password</div>
+                                    <div class="form-group-icon-start  form-group-password">
+                                        <i class='th th-outline-lock'></i>
+                                        <input formControlName="c_password" type="password" class="form-control"
+                                            [type]="flagForCPasswordHideShow ? 'password' : 'text'"
+                                            placeholder="Enter Confirm Password">
+                                        <button class="btn-password"
+                                            (click)="flagForCPasswordHideShow = !flagForCPasswordHideShow">
+                                            <i
+                                                [ngClass]="{'th th-outline-eye': flagForCPasswordHideShow === false, 'th th-outline-eye-slash': flagForCPasswordHideShow}"></i>
+                                        </button>
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['c_password'].hasError('required') && userForm.controls['c_password'].touched">
+                                        {{utilsService.validationService.CONFIRM_PASSWORD_REQUIRED}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.hasError('confirmed_check') && userForm.controls['password'].touched && !userForm.controls['c_password'].hasError('required')">
+                                        {{utilsService.validationService.CONFIRM_PASSWORD_NOT_MATCHED}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group ">
+                                    <div class="form-label">Address Line</div>
+                                    <input [maxlength]="utilsService.validationService.MAX_1000" [(ngModel)]="userObj.address" formControlName="address" type="text"
+                                        class="form-control" placeholder="Enter Address Line">
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group theme-ngselect required">
+                                    <div class="form-label">Country</div>
+                                    <ng-select (change)="onChangeCountry()" formControlName="idOfCountry" class="" placeholder="Select Country"
+                                        [multiple]="false" [clearable]="false" [items]="dropdown?.country" bindLabel="name"
+                                        bindValue="id" [(ngModel)]="userObj.idOfCountry">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['idOfCountry'].hasError('required') && userForm.controls['idOfCountry'].touched">
+                                        {{utilsService.validationService.COUNTRY_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group theme-ngselect required">
+                                    <div class="form-label">State</div>
+                                    <ng-select (change)="onChangeState()" formControlName="idOfState" class="" placeholder="Select State"
+                                        [multiple]="false" [clearable]="false" [items]="state" bindLabel="name"
+                                        bindValue="id" [(ngModel)]="userObj.idOfState">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['idOfState'].hasError('required') && userForm.controls['idOfState'].touched">
+                                        {{utilsService.validationService.STATE_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group theme-ngselect required">
+                                    <div class="form-label">City</div>
+                                    <!-- <input type="text" class="form-control" placeholder="Enter City"> -->
+                                    <ng-select formControlName="idOfCity" class="" placeholder="Select City"
+                                        [multiple]="false" [clearable]="false" [items]="city" bindLabel="name"
+                                        bindValue="id" [(ngModel)]="userObj.idOfCity">
+                                    </ng-select>
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['idOfCity'].hasError('required') && userForm.controls['idOfCity'].touched">
+                                        {{utilsService.validationService.CITY_REQ}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <div class="form-label">Zip Code</div>
+                                    <input [maxlength]="utilsService.validationService.MAX_10" type="text" class="form-control" placeholder="Zip Code"
+                                        [(ngModel)]="userObj.zipCode" formControlName="zipCode">
+                                    <div class="message error-message"
+                                        *ngIf="userForm.controls['zipCode'].hasError('required') &&  userForm.controls['zipCode'].touched">
+                                        {{utilsService.validationService.ZIP_REQ}}
+                                    </div>
+                                    <div class="message error-message"
+                                        *ngIf="!userForm.controls['zipCode'].hasError('required') && !userForm.controls['zipCode'].valid && userForm.controls['zipCode'].touched">
+                                        {{utilsService.validationService.ZIP_INVALID}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="form-label">Profile Photo<i class="th th-outline-info-circle ms-1"
+                                            [ngbTooltip]="utilsService.validationService.PROFILE_INFO" placement="bottom" container="body"
+                                            triggers="hover"></i></div>
+                                    <button class='btn btn-fileupload btn-fileupload-white w-auto'>
+                                        <i class="bi bi-upload"></i>
+                                        Upload Profile
+                                        <input #profile type="file" ref={imageRef} (change)="onSelectProfile($event)"
+                                            accept="image/x-png,image/jpeg,image/jpg">
+                                    </button>
+                                </div>
+                                <div class="form-group">
+                                    <div class='attachments-upload-grid-container attachments-upload-grid-container2' *ngIf="userObj.profileUrl">
+                                        <div class='attachments-upload-row'>
+                                            <div class='attachments-upload-col'>
+                                                <div class='card-attachments-upload'>
+                                                    <div class='attachments-image'>
+                                                        <img [src]="userObj.profileUrl?.fileName ? userObj.profileUrl.fileName : (utilsService.imgPath + userObj.profileUrl)"
+                                                            alt="valamji" />
+                                                    </div>
+                                                    <div class="attachments-text" placement="bottom" container="body" triggers="hover"
+                                                        [ngbTooltip]="userObj.originalProfileUrl ? userObj.originalProfileUrl : userObj.profileUrl?.name">
+                                                        <h6 class="file-name">{{userObj.originalProfileUrl ? userObj.originalProfileUrl : userObj.profileUrl?.name}}</h6>
+                                                    </div>
+                                                    <button (click)="removeProfile(null)" class="btn-close" variant="close"><i
+                                                            class='th th-close'></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-12">
+                        <div class="col-12">
+                            <div class="form-group">
+                                <div class="form-label">Upload Documents<i class="th th-outline-info-circle ms-1"
+                                        [ngbTooltip]="utilsService.validationService.DOC_INFO" placement="bottom" container="body"
+                                        triggers="hover"></i></div>
+                                <button class='btn btn-fileupload btn-fileupload-white w-auto'>
+                                    <i class="bi bi-upload"></i>
+                                    Upload Documents
+                                    <input #doc type="file" ref={imageRef} (change)="onSelectAttachments($event)" [multiple]="true"
+                                        accept=".xls,.xlsx,.csv,image/*,.pdf">
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                                    <div class='attachments-upload-row'>
+                                        <div class='attachments-upload-col' *ngFor="let item of userObj.userDocs; index as i">
+                                            <div class='card-attachments-upload'>
+                                                <div class='attachments-image' *ngIf="utilsService.isImage(item.fileName ? item.fileName : item.originalName)">
+                                                    <img (click)="openLink(item.formattedName, item.originalname)" *ngIf="!item.file"
+                                                        [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : null" alt="valamji" />
+                                                    <img (click)="openLink(null, item.originalname)" loading="lazy" *ngIf="item.file"
+                                                        [src]="item.originalname ? (item.originalname) : null" alt="valamji" />
+                                                </div>
+                                                <div (click)="openLink(item.formattedName, item.originalname)" class='attachments-image'
+                                                    *ngIf="utilsService.isDocument(item.fileName ? item.fileName : item.originalName)">
+                                                    <img src="assets/images/files/file-pdf.svg" alt="valamji" />
+                                                </div>
+                                                <div (click)="openLink(item.formattedName, item.originalname)" class='attachments-image'
+                                                    *ngIf="utilsService.isExcel(item.fileName ? item.fileName : item.originalName)">
+                                                    <img src="assets/images/files/file-excel.svg" alt="valamji" />
+                                                </div>
+                                                <div class="attachments-text" [ngbTooltip]="item.fileName ? item.fileName : item.originalName" placement="bottom"
+                                                    container="body" triggers="hover">
+                                                    <h6 class="file-name">{{item.fileName ? item.fileName : item.originalName}}</h6>
+                                                </div>
+                                                <button (click)="removeAttachment(i, item)" class="btn-close" variant="close"><i class='th th-close'></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group form-group-inline required">
+                                <div class="form-label">Status</div>
+                                <div class="switch-box">
+                                    <label htmlfor="switch-status" class="switch">
+                                        <input [attr.disabled]="(utilsService.userId === userObj.id) || userObj.isDefault" type="checkbox" id="switch-status"
+                                            [(ngModel)]="userObj.isActive" formControlName="isActive">
+                                        <div class="slider round"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" *ngIf="!userId">
+                            <div class="checkbox checkbox-primary checkbox-small form-check-inline">
+                                <input type="checkbox" id="isShareOnWhatsapp" class="material-inputs filled-in"
+                                    [(ngModel)]="userObj.isShareOnWhatsapp" formControlName="isShareOnWhatsapp">
+                                <label for="isShareOnWhatsapp">Share login credential on Email / WhatsApp </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    <button (click)="onSaveUser()" type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{userId ? 'Update' : 'Save'}} </button>
+                    <button [routerLink]="'/users/user-management/users'" type="button"
+                        class="btn btn-outline-white btn-icon-text btn-sm"><i
+                            class="th th-outline-close-circle"></i>Cancel</button>
+                </div>
+                <div class='bottombar-right'>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #addNewDeptModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Add New Department</h5>
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="deptGroup">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Department Name </label>
+                            <input id="f"
+                                [maxlength]="utilsService.validationService.MAX_50" formControlName="name" type="text" class="form-control"
+                                placeholder="Enter Department Name">
+                            <div class="message error-message"
+                                *ngIf="deptGroup.controls['name'].hasError('required') &&  deptGroup.controls['name'].touched">
+                                {{utilsService.validationService.DEPT_NAME_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!deptGroup.controls['name'].hasError('required') && !deptGroup.controls['name'].valid && deptGroup.controls['name'].touched">
+                                {{utilsService.validationService.DEPT_NAME_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSaveDept(modal)" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Save</button>
+                    <button (click)="modal.close()" type="button" class="btn btn-outline-white">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

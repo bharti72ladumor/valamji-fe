@@ -1,0 +1,408 @@
+<div class="page-content"
+    [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.VIEW_MASTER, view: true}">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Level Master</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-primary btn-icon-text"
+                [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.ADD_MASTER}"
+                (click)="openAddEditModal(null, 'Add')">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button (click)="getLevelList()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh"
+                placement="left" container="body" triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+    <!-- ---------------------------- content-area ----------------------------- -->
+    <div class="content-area">
+        <div class="page-filters">
+            <div class="page-filters-left ">
+                <div class="form-group form-group-sm filter-search">
+                    <div class="form-group-icon-start">
+                        <i class="th th-outline-search-normal-1 icon-broder "></i>
+                        <input (input)="onSearch($event)" [(ngModel)]="searchText" type="search" class="form-control"
+                            placeholder="Search by level name">
+                    </div>
+                </div>
+                <div class="form-group theme-ngselect form-group-sm">
+                    <ng-select (change)="onChangeActive()" class="" placeholder="Status" [multiple]="false"
+                        [clearable]="true" [items]="activeInactiveStatus" bindLabel="label" bindValue="value"
+                        [(ngModel)]="activeFlag" [hideSelected]="false">
+                    </ng-select>
+                </div>
+                <div class="form-group theme-ngselect form-group-sm w-50 mw-100">
+                    <ng-select (change)="getLevelList()" [(ngModel)]="assignIds" class="" placeholder="Assignee"
+                        [multiple]="true" [clearable]="true" [items]="dropdownAssign" bindLabel="label"
+                        bindValue="value">
+                        <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                            <div class="ng-value" *ngFor="let item of items | slice:0:1">
+                                <span class="ng-value-label">{{item['label']}}</span>
+                                <span class="ng-value-icon right" (click)="clear(item)" aria-hidden="true">×</span>
+                            </div>
+                            <div class="ng-value" *ngIf="items.length > 1">
+                                <span class="ng-value-label">{{items.length - 1}} more...</span>
+                            </div>
+                        </ng-template>
+                    </ng-select>
+                </div>
+            </div>
+            <div class="page-filters-right">
+                <button [disabled]="levelList.length === 0" (click)="onExpandAll()" class="btn btn-outline-white btn-sm"
+                    aria-expanded="true">
+                    <i [ngClass]="{'th th-outline-arrow-down-1': flagForAllExpand, 'th th-outline-arrow-right-3': !flagForAllExpand}"
+                        class=""></i>
+                </button>
+                <!-- <div class="form-group theme-ngselect form-group-sm form-group-export">
+                    <div class="dropdown export-dropdown">
+                        <button [disabled]="utilsService.isEmptyObjectOrNullUndefined(levelList)" type="button"
+                            class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Export
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" (click)="exportReport()">Excel</a></li>
+                        </ul>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <div class="card card-theme card-table-sticky ">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table-theme table-hover table table-bordered tbl-collapse table-sticky">
+                        <thead class="border-less">
+                            <tr>
+                                <th *ngFor="let th of levelTH; index as j" [class]="th.class"
+                                    [ngClass]="{'sorting-asc': sortColumn==th.keyName && sortOrder === enumForSortOrder.A, 
+                                                'sorting-desc': sortColumn==th.keyName && sortOrder === enumForSortOrder.D }"
+                                    (click)="!utilsService.isNullUndefinedOrBlank(th.keyName) ? onSortTH(th.keyName) : $event.preventDefault()">
+                                    {{th.displayName}}
+                                </th>
+                                <th class="tbl-switch w-25"
+                                    *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER])">
+                                    Status</th>
+                                <th class="text-center w-25">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody cdkDropList [cdkDropListData]="levelList" (cdkDropListDropped)="drop($event)">
+                            <ng-container *ngFor="let item of levelList; index as i; trackBy: trackBy">
+                                <tr cdkDragLockAxis="y" cdkDragPreviewContainer="parent" cdkDrag>
+                                    <td class="text-black w-50">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="drag-icon" cdkDragHandle>
+                                                <img src="assets/images/drag.svg" alt="">
+                                            </div>
+                                            <b>{{item.levelName}}</b>
+                                        </div>
+                                    </td>
+                                    <td class="w-50">{{item.shortCode}}</td>
+                                    <td class="tbl-switch w-25" *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER])">
+                                        <div class="switch-box">
+                                            <label class="switch" htmlFor="switch-{{i}}">
+                                                <input (change)="onChangeStatus(item, item.isActive, i)" type="checkbox" id='switch-{{i}}'
+                                                    [(ngModel)]="item.isActive" />
+                                                <div class="slider round"></div>
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-action w-25">
+                                        <div class="tbl-action-group justify-content-start">
+                                            <button class="btn btn-xs btn-light-white btn-icon"
+                                                [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.EDIT_MASTER}"
+                                                (click)="openAddEditModal(item, 'Edit')" ngbTooltip="Edit" placement="bottom" container="body"
+                                                triggers="hover">
+                                                <i class="th th-outline-edit"></i>
+                                            </button>
+                                            <button *ngIf="!item.isDefault"
+                                                class="btn btn-xs btn-light-danger btn-icon"
+                                                [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.DELETE_MASTER}"
+                                                (click)="openDeleteLevelModal(item)" ngbTooltip="Delete" placement="left" container="body"
+                                                triggers="hover">
+                                                <i class="th th-outline-trash"></i>
+                                            </button>
+                                            <button [disabled]="!item.levelCityLinkMasterList" (click)="onCollapse(i)"
+                                                class="btn btn-xs btn-light-primary btn-icon collapse-arrow"
+                                                [ngClass]="{'collapsed': !item.isExpand}" data-bs-toggle="collapse"
+                                                [attr.data.target]="'#accordionSingleCollapseOne'+ i" aria-expanded="true"
+                                                [attr.aria-controls]="'accordionSingleCollapseOne'+ i"><i
+                                                    class="th th-outline-arrow-right-3"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="collapse tr-hierarchy-collapse" [id]="'accordionSingleCollapseOne' + i"
+                                    [ngClass]="{'show': item.isExpand}">
+                                    <td colspan="100" class="tbl-bg-gray p-2">
+                                        <div class="table-responsive ">
+                                            <table class="table-theme table-hover table table-bordered">
+                                                <thead class="border-less">
+                                                    <tr>
+                                                        <th>Assign Person</th>
+                                                        <th>Country</th>
+                                                        <th>State</th>
+                                                        <th>City</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let child of item.levelCityLinkMasterList; index as j">
+                                                        <td>{{child.userName}}</td>
+                                                        <td>{{child.countryMaster?.name}}</td>
+                                                        <td>{{child.stateMaster?.name}}</td>
+                                                        <td>{{child.cityMaster?.name}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="utilsService.isEmptyObjectOrNullUndefined(levelList)">
+                                <tr>
+                                    <td colspan="20" class="text-center">
+                                        <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="paginationbox pagination-fixed">
+            <app-pagination (pagesizeData)="addPageSizeData($event)" (pageNumber)="pageNumber($event)" [page]="pageNo"
+                [pageSize]="pageSize" [totalData]="totalData"></app-pagination>
+        </div> -->
+    </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                     Add and Edit Forms Modal Start                      -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="level-modal modal modal-theme fade" id="levelMasterModal" tabindex="-1"
+    aria-labelledby="levelMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content" cdkTrapFocusAutoCapture="true" cdkTrapFocus>
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{statusForModal === 'Add' ? 'Add New' : 'Edit'}} Level
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="levelGroup">
+                <div class="row">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="form-group required">
+                            <label class="form-label"> Level Name</label>
+                            <input [maxlength]="utilsService.validationService.MAX_50" (keyup.enter)="onSaveLevel()"
+                                [(ngModel)]="levelObj.levelName" id="f" formControlName="name" type="text"
+                                class="form-control" placeholder="Enter level Name">
+                            <div class="message error-message"
+                                *ngIf="levelGroup.controls['name'].hasError('required') &&  levelGroup.controls['name'].touched">
+                                {{utilsService.validationService.LEVEL_NAME_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!levelGroup.controls['name'].hasError('required') && !levelGroup.controls['name'].valid && levelGroup.controls['name'].touched">
+                                {{utilsService.validationService.LEVEL_NAME_INVALID}}
+                            </div>
+                        </div>
+                        <div class="form-group required">
+                            <label class="form-label">Short Code</label>
+                            <input [maxlength]="utilsService.validationService.MAX_10" (keyup.enter)="onSaveLevel()"
+                                [(ngModel)]="levelObj.shortCode" formControlName="short_code" type="text"
+                                class="form-control" placeholder="Enter short code">
+                            <div class="message error-message"
+                                *ngIf="levelGroup.controls['short_code'].hasError('required') &&  levelGroup.controls['short_code'].touched">
+                                {{utilsService.validationService.SHORT_CODE_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!levelGroup.controls['short_code'].hasError('required') && !levelGroup.controls['short_code'].valid && levelGroup.controls['short_code'].touched">
+                                {{utilsService.validationService.SHORT_CODE_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group required mb-0">
+                            <label class="form-label"> Purchase Permission</label>
+                        </div>
+                        <div class="purchase-permission-wrapper" formArrayName="perm">
+                            <div class="purchase-permission-row" *ngFor="let address of perm.controls; index as i"
+                                [formGroupName]="i">
+                                <div class="row" *ngIf="getLevelCities(i) as lcities">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="form-group theme-ngselect required ">
+                                            <label class="form-label"> Assign Person</label>
+                                            <ng-select [(ngModel)]="lcities.userIds" formControlName="person" class=""
+                                                placeholder="Assign Person" [multiple]="true" [clearable]="true"
+                                                [items]="dropdown?.users" bindLabel="label" bindValue="value"
+                                                (clear)="onClearUser(lcities)">
+                                            </ng-select>
+                                            <div class="message error-message"
+                                                *ngIf="address.get('person').invalid && address.get('person').touched">
+                                                {{utilsService.validationService.AP_REQ}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="form-group theme-ngselect required">
+                                            <label class="form-label"> Country</label>
+                                            <ng-select (change)="onCountryChange(i)" [(ngModel)]="lcities.idOfCountry"
+                                                formControlName="country" class="" placeholder="Select Country"
+                                                [multiple]="false" [clearable]="true" [items]="dropdown?.country"
+                                                bindLabel="name" bindValue="id">
+                                            </ng-select>
+                                            <div class="message error-message"
+                                                *ngIf="address.get('country').invalid && address.get('country').touched">
+                                                {{utilsService.validationService.COUNTRY_REQ}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="form-group theme-ngselect required">
+                                            <label class="form-label"> State</label>
+                                            <ng-select (change)="onStateChange(i)" [(ngModel)]="lcities.idOfState"
+                                                formControlName="state" class="" placeholder="Select State"
+                                                [multiple]="false" [clearable]="true" [items]="lcities?.stateList"
+                                                bindLabel="name" bindValue="id">
+                                            </ng-select>
+                                            <div class="message error-message"
+                                                *ngIf="address.get('state').invalid && address.get('state').touched">
+                                                {{utilsService.validationService.STATE_REQ}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="purchase-permission-group">
+                                            <div class="form-group theme-ngselect required">
+                                                <label class="form-label"> City</label>
+                                                <ng-select [(ngModel)]="lcities.idOfCity" formControlName="city"
+                                                    class="" placeholder="Select City" [multiple]="false"
+                                                    [clearable]="true" [items]="lcities?.cityList" bindLabel="name"
+                                                    bindValue="id">
+                                                </ng-select>
+                                                <div class="message error-message"
+                                                    *ngIf="address.get('city').invalid && address.get('city').touched">
+                                                    {{utilsService.validationService.CITY_REQ}}
+                                                </div>
+                                            </div>
+                                            <button (click)="removePerm(i, lcities)"
+                                                class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Delete"
+                                                placement="bottom" container="body" triggers="hover">
+                                                <i class="th th-outline-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class=" ">
+                                <button (click)="addPerm()" class="btn btn-sm btn-primary btn-icon-text"><i
+                                        class="th th-outline-add-circle"></i> Add New
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group d-flex justify-content-between required mt-3">
+                                <label class="form-label">Status</label>
+
+                                <div class="switch-box ">
+                                    <label class="switch" htmlFor="switch">
+                                        <input formControlName="status" type="checkbox" id='switch'
+                                            [(ngModel)]="levelObj.isActive" />
+                                        <div class="slider round"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="modal-footer-group full-width-btn">
+                        <button (click)="onSaveLevel()" type="button" class="btn btn-primary btn-icon-text"> <i
+                                class="th th-outline-tick-circle"></i>
+                            {{statusForModal === 'Add' ? 'Save' : 'Update'}}</button>
+                        <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                      Add and Edit Forms Modal End                       -->
+<!-- ----------------------------------------------------------------------- -->
+
+<!-- ----------------------------------------------------------------------- -->
+<!--            Purchase Permission Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="purchasedeleteModal" tabindex="-1"
+    aria-labelledby="purchasedeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{"SelectedRecords"}}</b> Purchase Permission records.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--               Purchase Permission Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteLevelMasterModal" tabindex="-1"
+    aria-labelledby="deleteLevelMasterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{levelObj.levelName}}</b> level.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="deleteLevel()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

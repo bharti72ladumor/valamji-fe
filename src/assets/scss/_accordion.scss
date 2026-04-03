@@ -1,0 +1,335 @@
+.accordion-group {
+    .accordion-item {
+        border: 0;
+        margin-bottom: 0px;
+        border-radius: 0px;
+
+        .accordion-header {
+            margin-bottom: 0px;
+            display: inline-flex;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 18.2px;
+            border-radius: 0px;
+
+
+            .accordion-button {
+                display: inline-flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                color: $text_black_color;
+                background-color: #f3f5f7;
+                padding: 12px;
+                width: 100%;
+                box-shadow: none;
+                position: relative;
+                border-radius: 0px;
+
+                .accordion-header-drag-icon {
+                    cursor: move;
+
+                    img {
+                        width: 16px;
+                        height: 16px;
+                        background-size: contain;
+                        background-position: center center;
+                    }
+
+                    i {
+                        font-size: 16px;
+                        line-height: 16px;
+                    }
+                }
+
+                .accordion-collapse-arrow {
+                    i {
+                        transition: all 0.5s;
+                    }
+
+                    &:not(.collapsed) {
+
+                        i {
+                            transform: rotate(90deg);
+                        }
+                    }
+                }
+
+                .accordion-header-left {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 10px;
+                    width: 100%;
+
+
+                    .line-text-divider {
+                        display: flex;
+                        align-items: center;
+
+                        h6 {
+                            padding: 0 15px;
+
+                            border-right: 1px solid $stock_dark;
+
+                            &:last-child {
+                                padding-right: 0px;
+                                border-right: 0px;
+                            }
+
+                            &:first-child {
+                                padding-left: 0px;
+                            }
+                        }
+                    }
+
+                    h6 {
+                        font-size: 14px;
+                        font-weight: 600;
+                        margin-bottom: 0;
+                    }
+
+                    h5 {
+                        font-size: 18px;
+                        font-weight: 600;
+                        line-height: 23.4px;
+                        margin-bottom: 0px;
+
+                    }
+
+                    span {
+                        font-size: 12px;
+                    }
+                }
+
+                .accordion-header-right {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: flex-end;
+                    gap: 10px;
+                    padding-right: 30px;
+                    width: 100%;
+                }
+
+                &::after {
+                    position: absolute;
+                    right: 13px;
+                    background-size: 13px;
+                    transform: rotate(-90deg);
+                    height: 13px;
+                    width: 13px;
+                }
+
+                &:not(.collapsed) {
+                    background-color: #E1E6EB;
+
+                    &::after {
+                        transform: rotate(0deg);
+                    }
+                }
+
+
+                &:not(.collapsed) {
+                    &.active {
+                        color: $primary_color;
+
+                        &::after {
+                            filter: brightness(0) saturate(100%) invert(43%) sepia(79%) saturate(594%) hue-rotate(180deg) brightness(104%) contrast(97%);
+                        }
+                    }
+                }
+
+                &.without-arrow {
+                    &::after {
+                        content: none;
+                    }
+                }
+
+            }
+        }
+
+        .accordion-body {
+            padding: 15px 0 0 0;
+
+            &.tbl-accordion-body {
+                padding: 10px;
+                border: 1px solid $stock_light;
+                border-top: 0px;
+            }
+        }
+    }
+
+    &.accordion-parent {
+        .accordion-parent-item {
+            .accordion-parent-header {
+                .accordion-button {
+                    background-color: $secondary_light_color;
+
+                    &:not(.collapsed) {
+                        background-color: #FFF5BF;
+                    }
+                }
+            }
+        }
+    }
+
+    &.without-border-accordion {
+        .accordion-item {
+            .accordion-header {
+                .accordion-button {
+                    padding-left: 0;
+                    padding-right: 0;
+                    background-color: $white_color ;
+
+                    &:not(.collapsed) {
+                        // padding: 0 0 12px 0;
+                    }
+                }
+            }
+
+            .accordion-body {
+                border-color: transparent;
+            }
+        }
+
+    }
+}
+
+.accordion-header-item {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0 15px;
+    padding: 0px;
+    margin: 0px;
+
+    li {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 18.2px;
+        text-align: left;
+        position: relative;
+
+        &::before {
+            content: "|";
+            position: absolute;
+            right: -9px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        &:last-child {
+            &::before {
+                content: none;
+            }
+        }
+
+        .accordion-header-checkbox-srno {
+            display: flex;
+            align-items: center;
+            gap: 0 7px;
+            width: 100%;
+
+            .accordion-header-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 0 8px;
+                width: 100%;
+            }
+        }
+
+        .accordion-header-image {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #F9F9F9;
+            border: 1px solid #E6EAEE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                background-size: cover;
+            }
+        }
+    }
+
+    &.accordion-header-item-normal {
+        gap: 0 10px;
+
+        li {
+            font-size: 12px;
+            font-weight: 400;
+
+            &::before {
+                content: none;
+            }
+        }
+    }
+
+}
+
+
+.accordion {
+
+    &.accordion-theme2 {
+        .accordion-item {
+            border-bottom: 1px solid $stock_light;
+
+            .accordion-header {
+
+                .accordion-button {
+                    background-color: $white_color;
+
+                    &::after {
+                        content: none;
+                    }
+                }
+            }
+
+            .accordion-header-icon {
+                display: flex;
+                align-items: center;
+                height: 100%;
+
+                img {
+                    width: 16px;
+                    height: 16px;
+                    background-size: contain;
+                    background-position: center center;
+                }
+
+                i {
+                    font-size: 16px;
+                    line-height: 16px;
+                }
+            }
+
+
+            &.accordion-open {
+                border-bottom: transparent;
+
+                h6 {
+                    color: $primary_color;
+                }
+
+                .accordion-button {
+                    background-color: $bg_grey;
+
+                }
+
+                .accordion-body {
+                    background-color: $bg_grey;
+                }
+
+            }
+
+        }
+
+    }
+}

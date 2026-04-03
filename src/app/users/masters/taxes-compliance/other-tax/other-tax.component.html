@@ -1,0 +1,133 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input (input)="onSearch.emit($event)" [(ngModel)]="pagination.searchText" type="search"
+                    class="form-control"
+                    [placeholder]="selectedTab === enumForTab.OTHER_TAX ? 'Search by tax name' : 'Search by slab name'">
+            </div>
+        </div>
+
+        <div class="form-group theme-ngselect form-group-sm">
+            <ng-select (change)="onChangeActive()" class="" placeholder="Status" [multiple]="false" [clearable]="true"
+                [items]="pagination.activeInactiveStatus" bindLabel="label" bindValue="value"
+                [(ngModel)]="pagination.activeFlag">
+            </ng-select>
+        </div>
+
+    </div>
+    <div class="page-filters-right">
+        <div class="form-group theme-ngselect form-group-sm form-group-export">
+            <div class="dropdown export-dropdown">
+                <button [disabled]="utilsService.isEmptyObjectOrNullUndefined(taxList)" type="button"
+                    class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    Export
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" (click)="exportReport.emit()">Excel</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card card-theme card-table-sticky ">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered table-sticky">
+                <thead class="border-less">
+                    <tr>
+                        <th *ngFor="let th of taxTH; index as j" [class]="th.class"
+                            [ngClass]="{'sorting-asc': pagination.sortColumn==th.keyName && pagination.sortOrder === enumForSortOrder.A, 
+                                        'sorting-desc': pagination.sortColumn==th.keyName && pagination.sortOrder === enumForSortOrder.D }"
+                            (click)="!utilsService.isNullUndefinedOrBlank(th.keyName) ? onSortTH(th.keyName) : $event.preventDefault()">
+                            <div (click)="$event.stopPropagation()" *ngIf="j === 0"
+                                class="checkbox checkbox-primary checkbox-small">
+                                <input [disabled]="utilsService.isEmptyObjectOrNullUndefined(taxList)"
+                                    (change)="selectAllEmit()" [(ngModel)]="pagination.flagForSelectAll" type="checkbox"
+                                    id="tbl-checkbox" class="material-inputs filled-in" />
+                                <label for="tbl-checkbox"></label>
+                            </div>
+                            {{th.displayName}}
+                        </th>
+                        <!-- <th class="d-flex align-items-center gap-2">
+                            <div class=" checkbox checkbox-primary checkbox-small">
+                                <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                                <label for="tbl-checkbox"></label>
+                            </div>
+                            Tax Name
+                        </th>
+
+                        <th>Rate (%)</th>
+                        <th>Date Created</th> -->
+                        <th class="tbl-switch"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER])">Status
+                        </th>
+                        <th class="text-center"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER, this.utilsService.enumForPage.DELETE_MASTER])">
+                            Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of taxList; index as i; trackBy: trackBy">
+                        <td class="tbl-user tbl-bold">
+                            <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                    <input (change)="selectUnselectEmit(item.id, i, item.isSelected)" type="checkbox"
+                                        id="tbl-checkbox2-{{i}}" class="material-inputs filled-in"
+                                        [(ngModel)]="item.isSelected" />
+                                    <label for="tbl-checkbox2-{{i}}"></label>
+                                </div>
+
+                                <span>{{item.taxName}}</span>
+                            </div>
+                        </td>
+
+                        <td>{{item.rate}}%</td>
+                        <td>{{item.lastModifiedDate | date: 'dd/MM/YYYY h:mm a'}}</td>
+                        <td class="tbl-switch"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER])">
+                            <div class="switch-box ">
+                                <label class="switch" htmlFor="switch-{{i}}">
+                                    <input (change)="onChangeStatus(item, item.isActive, i)" type="checkbox"
+                                        id='switch-{{i}}' [(ngModel)]="item.isActive" />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </td>
+                        <td class="tbl-action"
+                            *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER, this.utilsService.enumForPage.DELETE_MASTER])">
+                            <div class="tbl-action-group">
+                                <button class="btn btn-xs btn-light-white btn-icon"
+                                    [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.EDIT_MASTER}"
+                                    (click)="onEdit(item, 'Edit')" ngbTooltip="Edit" placement="bottom" container="body"
+                                    triggers="hover">
+                                    <i class="th th-outline-edit"></i>
+                                </button>
+                                <button *ngIf="!item.isDefault"
+                                    class="btn btn-xs btn-light-danger btn-icon"
+                                    [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.DELETE_MASTER}"
+                                    (click)="onDelete(item)" ngbTooltip="Delete" placement="left" container="body"
+                                    triggers="hover">
+                                    <i class="th th-outline-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(taxList)">
+                        <td colspan="20" class="text-center">
+                            <span
+                                class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+    <app-pagination (pagesizeData)="addPageSizeData($event)" (pageNumber)="pageNumber($event)"
+        [page]="pagination.pageNo" [pageSize]="pagination.pageSize" [totalData]="pagination.totalData"></app-pagination>
+</div>

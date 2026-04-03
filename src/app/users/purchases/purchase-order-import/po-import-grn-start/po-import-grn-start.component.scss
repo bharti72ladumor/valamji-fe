@@ -1,0 +1,7 @@
+.new-ng-width {
+    min-width: 300px;
+}
+
+::ng-deep .ng-dropdown-panel {
+    z-index: 9999999 !important;
+}

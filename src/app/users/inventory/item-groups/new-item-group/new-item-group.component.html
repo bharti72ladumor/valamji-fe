@@ -1,0 +1,279 @@
+<div class="page-content" [pageAccess]="{page: utilsService.enumForPage.ITEM_GROUP, action: utilsService.enumForPage.VIEW_ITEM_GRP, view: true}">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>{{itemGroupId ? 'Edit' : 'Add New'}} Item Group</h4>
+    </div>
+    <div class="page-title-right">
+      <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/inventory/item-group']"
+        ngbTooltip="Close" placement="left" container="body" triggers="hover">
+        <i class="th th-close"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms" [formGroup]="itemGroupForm">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Group Name</label>
+              <div class="form-control-wrapper">
+                <input [maxlength]="utilsService.validationService.MAX_50" type="text" class="form-control"
+                  placeholder="Enter Group Name" formControlName="name" [(ngModel)]="itemGroupObj.groupName">
+                <div class="message error-message"
+                  *ngIf="itemGroupForm.controls['name'].hasError('required') &&  itemGroupForm.controls['name'].touched">
+                  {{utilsService.validationService.GRP_NAME_REQ}}
+                </div>
+                <div class="message error-message"
+                  *ngIf="!itemGroupForm.controls['name'].hasError('required') && !itemGroupForm.controls['name'].valid && itemGroupForm.controls['name'].touched">
+                  {{utilsService.validationService.GRP_NAME_INVALID}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control" *ngIf="itemGroupId">
+              <label class="form-label">Group Code</label>
+              <div class="form-control-wrapper">
+                <input type="text" class="form-control" placeholder="Enter Group Code" disabled
+                  [ngModelOptions]="{standalone: true}" [(ngModel)]="itemGroupObj.groupCode">
+              </div>
+            </div>
+            <!-- <div class="form-group theme-ngselect form-group-inline-control required theme-ngselect-group-list">
+              <label class="form-label">Category</label>
+              <div class="form-control-wrapper">
+                <div class="form-group-button">
+                  <ng-select placeholder="Select Category" [multiple]="false" [clearable]="false"
+                    [items]="flattenedParentCategory" bindLabel="categoryName" bindValue="id"
+                    [(ngModel)]="itemGroupObj.categoryId" formControlName="category">
+                    <ng-template ng-option-tmp let-item="item">
+                      <span [title]="item.categoryName" [style.padding-left.px]="item.index * 25"
+                        [ngClass]="{'ng-option-child-label' : item.isChild}" [class]="item.className">
+                        {{ item.categoryName }}
+                      </span>
+                    </ng-template>
+                  </ng-select>
+                </div>
+                <div class="message error-message"
+                  *ngIf="itemGroupForm.controls['category'].hasError('required') &&  itemGroupForm.controls['category'].touched">
+                  {{utilsService.validationService.CATEGORY_REQ}}
+                </div>
+              </div>
+              <button (click)="openAddEditModalC()" class="btn btn-outline-white"><i
+                  class="th th-outline-add-circle text-primary"></i></button>
+            </div> -->
+            <div class="form-group theme-ngselect form-group-inline-control">
+              <label class="form-label">HSN Code</label>
+              <div class="form-control-wrapper">
+                <div class="form-group-button">
+                  <ng-select (clear)="clearAll(true)" placeholder="HSN Code" [multiple]="true" [clearable]="true"
+                    [items]="dropdown?.hsn_code" bindLabel="label" bindValue="value"
+                    [(ngModel)]="itemGroupObj.hsnCodeId" formControlName="hsn" [closeOnSelect]="false" [virtualScroll]="true">
+                  </ng-select>
+                  <button (click)="openAddEditModal()" class="btn btn-outline-white"><i
+                      class="th th-outline-add-circle text-primary"></i></button>
+                </div>
+                <div class="message error-message"
+                  *ngIf="itemGroupForm.controls['hsn'].hasError('required') &&  itemGroupForm.controls['hsn'].touched">
+                  {{utilsService.validationService.HSN_NAME_REQ}}
+                </div>
+              </div>
+            </div>
+            <!-- <div class="form-group form-group-inline-control">
+              <label class="form-label">SKU</label>
+              <div class="form-control-wrapper">
+                <input type="text" class="form-control" placeholder="Enter SKU">
+              </div>
+            </div> -->
+            <div class="form-group form-group-inline-control">
+              <label class="form-label">Status</label>
+              <div class="form-control-wrapper">
+                <div class="switch-box">
+                  <label class="switch" htmlFor="switch">
+                    <input type="checkbox" id='switch' formControlName="status" [(ngModel)]="itemGroupObj.isActive" />
+                    <div class="slider round"></div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8 col-md-12" (paste)="onSelectAttachments($event);doc.value = ''"
+            (dragover)="onSelectAttachments($event);doc.value = ''" (drop)="onSelectAttachments($event);doc.value = ''">
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="form-group required">
+                  <div class="form-label">Upload Images & Videos<i class="th th-outline-info-circle ms-1"
+                      [ngbTooltip]="utilsService.validationService.DOC_INFO_IMG_VID" placement="bottom" container="body"
+                      triggers="hover"></i>
+                  </div>
+                  <div class='attachments-container h-100'>
+                    <div class='attachments-content'>
+                      <button class='btn btn-attachments'><i class="bi bi-upload"></i></button>
+                      <p>Drag and Drop Images & Videos here or <span class='text-primary'>Choose file</span></p>
+                    </div>
+                    <input #doc type="file" ref={imageRef} multiple (change)="onSelectAttachments($event);doc.value = ''"
+                      accept="image/x-png,image/jpeg,image/jpg,video/mp4,video/x-m4v" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <div class="attachments-wrapper">
+                    <div class='attachments-upload-grid-container attachments-upload-grid-container2' style="min-height: 10px;">
+                      <div class='attachments-upload-row'>
+                        <div class='attachments-upload-col' *ngFor="let item of itemGroupObj.itemGroupDocs; index as i">
+                          <div class='card-attachments-upload'>
+                            <div class='attachments-image'>
+                              <ng-container *ngIf="utilsService.isImage(item.originalName)">
+                                <img (click)="openLink(item.formattedName, null)" loading="lazy" *ngIf="!item.file"
+                                  [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : null" alt="valamji" />
+                                <img (click)="openLink(null, item.formattedName)" loading="lazy" *ngIf="item.file"
+                                  [src]="item.formattedName ? (item.formattedName) : null" alt="valamji" />
+                              </ng-container>
+                              <ng-container *ngIf="utilsService.isMedia(item.originalName)">
+                                <img *ngIf="item.file" (click)="openLink(null, item.formattedName)"
+                                  src="assets/images/files/file-video.svg" alt="valamji" />
+                                <img *ngIf="!item.file" (click)="openLink(item.formattedName, null)"
+                                  src="assets/images/files/file-video.svg" alt="valamji" />
+                              </ng-container>
+                            </div>
+                            <div class="attachments-text" [ngbTooltip]="item.fileName ? item.fileName : item.originalName"
+                              placement="bottom" container="body" triggers="hover">
+                              <h6 class="file-name">{{item.fileName ? item.fileName : item.originalName}}</h6>
+                            </div>
+                            <button (click)="removeAttachment(i, item)" class="btn-close" variant="close"><i
+                                class='th th-close'></i></button>
+                          </div>
+          
+          
+                          <div class="radio radio-primary" *ngIf="utilsService.isImage(item.originalName)">
+                            <input type="radio" [id]="'thumb-' + i" [(ngModel)]="item.isMarkDefault"
+                              [ngModelOptions]="{standalone: true}" [value]="true" (change)="onPrimaryChange(i)"
+                              [name]="'thumb-' + i">
+                            <label [for]="'thumb-' + i">Mark default</label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-8 col-md-12 col-sm-12">
+            <div class='nav-tabs-outer nav-tabs-style2'>
+              <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                  <button class="nav-link active" id="nav-associates-items-tab" data-bs-toggle="tab"
+                    data-bs-target="#nav-associates-items" type="button" role="tab" aria-controls="nav-associates-items"
+                    aria-selected="true"> <i class="th th-outline-box"></i>Associated Items</button>
+                </div>
+              </nav>
+              <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-associates-items" role="tabpanel"
+                  aria-labelledby="nav-associates-items-tab">
+                  <div class="table-responsive">
+                    <table class="table-theme table-hover table table-bordered ">
+                      <thead class="border-less">
+                        <tr>
+                          <th>Item Details</th>
+                          <th>HSN Code</th>
+                          <th>Stock Qty</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of itemGroupObj.items; index as i">
+                          <td class="tbl-user">
+                            <div class="tbl-user-wrapper">
+                              <div class="tbl-user-image">
+                                <img *ngIf="item.image" [src]="item.image ? (utilsService.imgPath + item.image) : ''"
+                                  alt="valamji">
+                                <ng-container *ngIf="!item.image">
+                                  {{ item.displayName?.charAt(0).toUpperCase() }}
+                                </ng-container>
+                                <!-- <img src="assets/images/avatar.jpg" alt="valamji"> -->
+                              </div>
+                              <div class="tbl-user-text-action">
+                                <div class="tbl-user-text">
+                                  <p>{{item.displayName}}</p>
+                                  <span>{{item.skuId}}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td>{{item.hsnCode}}</td>
+                          <td>-</td>
+                        </tr>
+                        <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(itemGroupObj.items)">
+                          <td colspan="20" class="text-center">
+                            <span
+                              class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button (click)="onSave()" type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+              class="th th-outline-tick-circle"></i>
+            {{itemGroupId ? 'Update' : 'Save'}}</button>
+          <!-- <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-document-text"></i>Save as Draft</button> -->
+          <button [routerLink]="['/users/inventory/item-group']" type="button"
+            class="btn btn-outline-white btn-icon-text btn-sm"><i class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                     Add and Edit Forms Modal Start                      -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="hsn-code-modal modal modal-theme fade" id="itemHsnMasterModal" tabindex="-1"
+  aria-labelledby="hsnMasterModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" cdkTrapFocusAutoCapture="true" cdkTrapFocus *ngIf="showHsnModal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add New HSN Code</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <app-hsn-master [hsnObj]="hsnObj" [gstSlabDropdown]="gstSlabDropdown" [hsnGroup]="hsnGroup"
+        (onSaveHsnCode)="onSaveHsnCode()" [page]="utilsService.enumForPage.ITEM_GROUP"></app-hsn-master>
+    </div>
+  </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                 Add and Edit Category Forms Modal Start                 -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme fade" id="categoryMasterModal" tabindex="-1" aria-labelledby="categoryMasterModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" cdkTrapFocusAutoCapture="true" cdkTrapFocus *ngIf="showCategoryModal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="categoryModalLabel">Add New Category</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <app-category-modal [categoryObj]="categoryObj" [categoryGroup]="categoryGroup" [selectedFlag]="selectedFlag"
+        [page]="utilsService.enumForPage.ITEM_GROUP" [flag]="flag" [categoryMasterModal]="categoryMasterModal"
+        (getRequiredData)="getRequiredData()">
+      </app-category-modal>
+    </div>
+  </div>
+</div>

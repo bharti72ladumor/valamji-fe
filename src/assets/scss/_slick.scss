@@ -1,0 +1,156 @@
+/* -------------------------------------------------------------------------- */
+/*                              Slick Arrow Start                             */
+/* -------------------------------------------------------------------------- */
+
+.slick-arrow {
+
+    &.slick-prev,
+    &.slick-next {
+        position: absolute;
+        display: block;
+        height: 20px;
+        width: 20px;
+        max-width: 20px;
+        font-size: 18px;
+        line-height: 18px;
+        text-align: center;
+        cursor: pointer;
+        color: $text_color;
+        top: 50%;
+        transform: translate(0, -50%);
+        padding: 0;
+        border: none;
+        outline: none;
+        z-index: 1;
+
+        &::before {
+            color: transparent;
+        }
+
+        &:hover,
+        &:focus {
+            color: $primary_color;
+        }
+    }
+
+    i,
+    img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    
+}
+
+
+// custom-slick-arrow
+.custom-slick-arrow {
+    padding-bottom: 50px;
+
+    .slick-prev,
+    .slick-next {
+        width: 26px;
+        max-width: 26px;
+        height: 26px;
+        padding: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 3px;
+        border: 1px solid $stock_light;
+        background-color: $white_color;
+        transition: all 0.3s;
+        z-index: 2;
+
+        &::before {
+            content: "\e93e";
+            font-family: 'techhive';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 16px;
+            color: $text_color;
+        }
+
+        &:hover,
+        &:focus {
+            background-color: transparent;
+            border-color: $primary_color;
+
+            &::before {
+                color: $primary_color;
+            }
+        }
+
+        &.slick-disabled,
+        &.slick-disabled {
+            opacity: 0.25;
+
+            &::before,
+            &::before {
+                opacity: 1;
+            }
+        }
+    }
+
+    .slick-prev {
+        &::before {
+            transform: translate(-50%, -50%) rotate(180deg);
+        }
+    }
+
+    .slick-prev {
+        left: unset;
+        right: calc(50% + 5px);
+        top: calc(100% - 22px);
+    }
+
+    .slick-next {
+        right: 100px;
+        left: calc(50% + 5px);
+        top: calc(100% - 22px);
+    }
+}
+
+// slick-dotted
+.slick-slider {
+    &.slick-dotted {
+        background-color: $white_color;
+
+        li {
+            width: 6px;
+            height: 6px;
+            margin: 0 2px;
+
+            button {
+                width: 6px;
+                height: 6px;
+                border-radius: 0;
+                background-color: #E1E6EB;
+                transition: all 0.3s;
+                padding: 0;
+
+                &::before {
+                    display: none;
+                }
+
+                &:hover {
+                    background-color: $primary_color;
+                }
+            }
+
+            &.slick-active {
+                button {
+                    background-color: $primary_color;
+                }
+            }
+        }
+    }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/*                               Slick Arrow End                              */
+/* -------------------------------------------------------------------------- */

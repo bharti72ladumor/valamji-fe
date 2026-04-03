@@ -1,0 +1,48 @@
+.table-general-ledger-reports {
+    .tbl-row-collapse-title {
+        position: relative;
+
+        .collapse-arrow {
+            position: absolute;
+            transform: translateY(-50%);
+            top: 50%;
+            right: 10px;
+        }
+    }
+
+    .tbl-collapse-child {
+        background-color: #F4F5F6;
+        padding: 10px 10px 10px 75px !important;
+    }
+
+    .general-ledger-reports-row {
+        display: flex;
+        flex-direction: row;
+        margin: 0 -10px;
+
+        .general-ledger-reports-col {
+            padding: 0 10px;
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+    }
+
+    .table-credit-debit {
+
+        thead,
+        tbody,
+        tfoot {
+            tr {
+                th {
+                    color: #292D32;
+                }
+            }
+        }
+
+        .tbl-credit-amount,
+        .tbl-debit-amount {
+            text-align: right;
+            width: 150px;
+        }
+    }
+}

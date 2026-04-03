@@ -1,0 +1,346 @@
+<div class=" page-content">
+  @let isFlag = isAdd;
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>{{isFlag ? 'Record Payment' : 'Edit Payment'}}</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/payments']"
+        ngbTooltip="Close" placement="left" container="body" triggers="hover">
+        <i class="th th-close"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms">
+      <div class="card-body">
+        <div class="row" [formGroup]="form">
+          <div class="col-lg-5 col-md-6 col-sm-12">
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Supplier</label>
+              <div class="form-control-wrapper">
+                <ng-select (change)="onSupplierChange()" placeholder="Select Supplier" [multiple]="false" [clearable]="false"
+                  [items]="dropdownData.suppliers" bindLabel="displayName" bindValue="supplierId" formControlName="supplierId">
+                </ng-select>
+                <div class="message error-message"
+                  *ngIf="form.controls['supplierId'].hasError('required') && form.controls['supplierId'].touched">
+                  {{utilsService.validationService.SUPPLIER_REQ}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <label class="form-label"></label>
+              <div class="form-control-wrapper">
+                <div class="form-group-button">
+                  <div class="card card-amount">
+                    <div class="card-body">
+                      <h6>Credit (RMB)</h6>
+                      <p class="text-success">{{formValue.credit ? formValue.credit : 0}}</p>
+                    </div>
+                  </div>
+                  <div class="card card-amount">
+                    <div class="card-body">
+                      <h6>Due Amount (RMB)</h6>
+                      <p>{{formValue.dueAmount ? formValue.dueAmount : 0}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Payment Date</label>
+              <div class="form-control-wrapper">
+                @let minDate = moment().subtract(10, 'years').format('DD-MM-YYYY');
+                @let maxDate = moment().endOf('day').format('DD-MM-YYYY');
+                <app-date-time-picker formControlName="paymentDate" [placeholder]="'Select Date'" [timer]="false"
+                  [displayFormat]="'DD/MM/YYYY'" [outputDateFormat]="'YYYY-MM-DD'" [minDate]="minDate"
+                  [maxDate]="maxDate" />
+                <div class="message error-message"
+                  *ngIf="form.controls['paymentDate'].hasError('required') && form.controls['paymentDate'].touched">
+                  {{utilsService.validationService.PAYMENT_DATE_REQ}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Payment Amount</label>
+              <div class="form-control-wrapper">
+                <div class="input-group">
+                  <span class="input-group-text">RMB</span>
+                  <input mask="separator.4" thousandSeparator="" [maxlength]="utilsService.validationService.MAX_15"
+                    type="text" class="form-control" placeholder="Enter Amount" formControlName="paymentAmountRMB">
+                </div>
+                <div class="message error-message"
+                  *ngIf="form.controls['paymentAmountRMB'].hasError('required') && form.controls['paymentAmountRMB'].touched">
+                  {{utilsService.validationService.PAYMENT_AMOUNT_REQ_RMB}}
+                </div>
+                <div class="message error-message"
+                  *ngIf="!form.controls['paymentAmountRMB'].hasError('required') && !form.controls['paymentAmountRMB'].valid && form.controls['paymentAmountRMB'].touched">
+                  {{utilsService.validationService.PAYMENT_AMOUNT_INVALID_RMB}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Conversion Rate <br>(RMB to INR)</label>
+              <div class="form-control-wrapper">
+                <input type="text" class="form-control" mask="separator.5" thousandSeparator=""
+                  [maxlength]="utilsService.validationService.MAX_15" placeholder="Enter Conversion Rate"
+                  formControlName="conversionRate">
+                <div class="message error-message"
+                  *ngIf="form.controls['conversionRate'].hasError('required') && form.controls['conversionRate'].touched">
+                  {{utilsService.validationService.CONV_RATE_REQ}}
+                </div>
+                <div class="message error-message"
+                  *ngIf="!form.controls['conversionRate'].hasError('required') && !form.controls['conversionRate'].valid && form.controls['conversionRate'].touched">
+                  {{utilsService.validationService.CONV_RATE_INVALID}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control ">
+              <label class="form-label">Amount (INR)</label>
+              <div class="form-control-wrapper">
+                <div class="input-group">
+                  <span class="input-group-text">Rs</span>
+                  <input type="text" class="form-control" placeholder="Calculated (RMB x Rate)"
+                    formControlName="paymentAmountINR">
+                </div>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Payment Method</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Select Payment Method" [multiple]="false" [clearable]="false"
+                  [items]="dropdownData.paymentTypes" bindLabel="paymentTypeName" bindValue="id"
+                  [searchFn]="onSearchGSTIN" formControlName="paymentTypeId">
+                </ng-select>
+                <div class="message error-message"
+                  *ngIf="form.controls['paymentTypeId'].hasError('required') && form.controls['paymentTypeId'].touched">
+                  {{utilsService.validationService.PAYMENT_METHOD_REQ}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Bank Group</label>
+              <div class="form-control-wrapper">
+                <ng-select [title]="dropdownData.bankGroups | label: bankGroupId" placeholder="Select Bank Group" [multiple]="false" [clearable]="false"
+                  [items]="dropdownData.bankGroups" bindValue="id" formControlName="bankGroupId"
+                  class="hsn-select" [searchFn]="onSearchGSTIN">
+
+                  <ng-template ng-header-tmp>
+                    <div class="d-flex fw-bold bg-light py-2 px-3">
+                      <div class="w-50 fs-13">Bank Name</div>
+                      <div class="w-50 fs-13">GST No</div>
+                    </div>
+                  </ng-template>
+
+                  <ng-template ng-option-tmp let-item="item">
+                    <div class="d-flex align-items-center border-bottom py-2 px-3">
+                      <div class="w-50 fs-13 hsn-description">{{ item.bankName }}</div>
+                      <div class="w-50 fs-13 hsn-description">{{ item.gstNo }}</div>
+                    </div>
+                  </ng-template>
+
+                  <ng-template ng-notfound-tmp>
+                    <div class="d-flex align-items-center justify-content-center border-bottom py-2 px-3">
+                      <div class="fs-13">No Bank Group Found</div>
+                    </div>
+                  </ng-template>
+
+                  <ng-template ng-label-tmp let-item="item">
+                    <div class="text-truncate" style="max-width: 250px">
+                      {{ item.bankName }}
+                    </div>
+                  </ng-template>
+
+                </ng-select>
+                <div class="message error-message"
+                  *ngIf="form.controls['bankGroupId'].hasError('required') && form.controls['bankGroupId'].touched">
+                  {{utilsService.validationService.BANK_GROUP_REQ}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Paid By</label>
+              <div class="form-control-wrapper">
+                <input type="text" class="form-control" placeholder="Enter Paid By" formControlName="paidBy"
+                  [maxlength]="utilsService.validationService.MAX_100">
+                <div class="message error-message"
+                  *ngIf="form.controls['paidBy'].hasError('required') && form.controls['paidBy'].touched">
+                  {{utilsService.validationService.PAID_BY_REQ}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <div class="form-label">Note</div>
+              <div class="form-control-wrapper">
+                <textarea class="form-control" placeholder="Enter Note" formControlName="notes"
+                  [maxlength]="utilsService.validationService.MAX_500"></textarea>
+              </div>
+            </div>
+          </div>
+
+          @if (viewType === 'add_edit') {
+          <div class="col-lg-5 col-md-6 col-sm-12" (dragover)="onSelectAttachments($event);doc.value = ''"
+            (drop)="onSelectAttachments($event);doc.value = ''" (paste)="onSelectAttachments($event)">
+            <div class="d-flex flex-column h-100">
+              <div class="attachments-wrapper">
+                <div class="form-group">
+                  <div class="form-label">Upload Files<i class="th th-outline-info-circle ms-1"
+                      [ngbTooltip]="utilsService.validationService.DOC_INFO" placement="bottom" container="body"
+                      triggers="hover"></i>
+                  </div>
+                </div>
+                <div class='attachments-container'>
+                  <div class='attachments-content'>
+                    <button class='btn btn-attachments'><i class="bi bi-upload"></i></button>
+                    <p>Drag and Drop file here or <span class='text-primary'>Choose file</span></p>
+                  </div>
+                  <input #doc type="file" ref={imageRef} multiple (change)="onSelectAttachments($event);doc.value = ''" />
+                </div>
+                <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                  <div class='attachments-upload-row'>
+                    @for (item of paymentObj()?.paymentImgs; track $index) {
+                    <div class="attachments-upload-col">
+                      <div class="card-attachments-upload">
+                        <div class="attachments-image">
+                          @if (utilsService.isImage(item.originalName)) {
+                          <img loading="lazy"
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            [src]="item.formattedName ? (item.file ? item.formattedName : utilsService.imgPath + item.formattedName) : null"
+                            alt="valamji" />
+                          } @else if (utilsService.isMedia(item.originalName)) {
+                          <img
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            src="assets/images/files/file-video.svg" alt="valamji" />
+                          } @else if (utilsService.isExcel(item.originalName)) {
+                          <img
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            src="assets/images/files/file-excel.svg" alt="valamji" />
+                          } @else if (utilsService.isDocument(item.originalName)) {
+                          <img
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            src="assets/images/files/file-pdf.svg" alt="valamji" />
+                          }
+                        </div>
+                        <div class="attachments-text">
+                          <h6 class="file-name">{{ item.originalName }}</h6>
+                        </div>
+                        <button (click)="removeAttachment($index, item)" class="btn-close" variant="close"><i
+                            class="th th-close"></i></button>
+                      </div>
+                    </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          } @else {
+            <div class="col-lg-5 col-md-6 col-sm-12">
+              <div class="attachments-wrapper">
+                <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                  <div class='attachments-upload-row'>
+                    @for (item of paymentObj()?.paymentImgs; track $index) {
+                    <div class="attachments-upload-col">
+                      <div class="card-attachments-upload">
+                        <div class="attachments-image">
+                          @if (utilsService.isImage(item.originalName)) {
+                          <img loading="lazy"
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            [src]="item.formattedName ? (item.file ? item.formattedName : utilsService.imgPath + item.formattedName) : null"
+                            alt="valamji" />
+                          } @else if (utilsService.isMedia(item.originalName)) {
+                          <img
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            src="assets/images/files/file-video.svg" alt="valamji" />
+                          } @else if (utilsService.isExcel(item.originalName)) {
+                          <img
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            src="assets/images/files/file-excel.svg" alt="valamji" />
+                          } @else if (utilsService.isDocument(item.originalName)) {
+                          <img
+                            (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                            src="assets/images/files/file-pdf.svg" alt="valamji" />
+                          }
+                        </div>
+                        <div class="attachments-text">
+                          <h6 class="file-name">{{ item.originalName }}</h6>
+                        </div>
+                      </div>
+                    </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        @if(paymentObj()?.paymentItems?.length > 0) {
+        <div class="row mt-4">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="table-responsive">
+              <table class="table-theme table table-bordered table-sticky">
+                <thead class="border-less">
+                  <tr>
+                    <th>
+                      Receive ID
+                    </th>
+                    <th>Amount (RMB)</th>
+                    <th>Conversion Rate</th>
+                    <th>Amount In INR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for(item of paymentObj().paymentItems; track $index) {
+                  <tr>
+                    <td><strong>{{item.rcId}}</strong></td>
+                    <td>{{item.amount}}</td>
+                    <td>{{item.conversionRate}}</td>
+                    <td>{{item.amountINR | indianCurrency}}</td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+      <div class='bottombar-wrapper bottom-fixed'>
+        <div class='bottombar-container'>
+          <div class='bottombar-left'>
+            @if (viewType === 'add_edit') {
+          
+            @let waitingForApproval = paymentObj()?.paymentStatus === enumForPaymentStatus.WAITING_FOR_APPROVAL;
+            @let notApproved = paymentObj()?.paymentStatus !== enumForPaymentStatus.APPROVED;
+          
+            @if(notApproved) {
+            <button (click)="onSave(false)" type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+                class="th th-outline-tick-circle"></i>{{isFlag ? 'Record Payment' : 'Edit Payment'}}
+            </button>
+            }
+            @if(waitingForApproval) {
+            <button [pageAccess]="{page: utilsService.enumForPage.PO, action: utilsService.enumForPage.APPROVE_PAYMENT}"
+              (click)="onSave(true)" type="button" class="btn btn-outline-primary btn-icon-text btn-sm"> <i
+                class="th th-outline-tick-circle"></i>
+              Approve
+            </button>
+            }
+          
+            <button [routerLink]="['/users/purchases/payments']" type="button"
+              class="btn btn-outline-white btn-icon-text btn-sm"><i class="th th-outline-close-circle"></i>
+              Cancel
+            </button>
+            }
+            @else {
+            <button [routerLink]="['/users/purchases/payments']" type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+                class="th th-outline-tick-circle"></i>Okay</button>
+            }
+          </div>
+          <div class='bottombar-right'>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

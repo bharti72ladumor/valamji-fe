@@ -1,0 +1,139 @@
+@let s = sbtService;
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input (change)="s.onChangeFilter($event, 'search')"
+          [ngModel]="s.paginationRequest().searchText" type="text" class="form-control"
+          placeholder="Search by name">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm d-flex align-items-center gap-2">
+      <div class="checkbox checkbox-primary checkbox-small">
+        <input [ngModel]="s.paginationRequest().showLowStock"
+          (ngModelChange)="s.onChangeFilter($event, 'showLowStock')" type="checkbox" id="lowStock"
+          class="material-inputs filled-in">
+        <label for="lowStock"> Show Only Low Stock Items </label>
+      </div>
+      <div class="checkbox checkbox-primary checkbox-small">
+        <input [ngModel]="s.paginationRequest().showOutOfStock"
+          (ngModelChange)="s.onChangeFilter($event, 'showOutOfStock')" type="checkbox" id="outOfStock"
+          class="material-inputs filled-in">
+        <label for="outOfStock"> Show Out of Stock Items </label>
+      </div>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button [disabled]="s.stockListEmpty()" type="button" class="btn btn-sm btn-outline-white dropdown-toggle"
+        data-bs-toggle="dropdown" aria-expanded="false">
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a (click)="s.exportExcel()" class="dropdown-item">Excel</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="table-responsive position-static">
+
+      <table class="table-theme table-hover table table-bordered tbl-collapse">
+        <thead class="border-less">
+          <tr>
+            <th rowspan="2">
+              <div class="d-flex align-items-center gap-1">
+                Item Details
+              </div>
+            </th>
+            <th rowspan="2">Our Stock</th>
+            <th rowspan="2">Breach Alert</th>
+            <th [colSpan]="s.allWarehouse().length" class="text-center">{{s.utilsService?.defaultBranch?.branchName}}</th>
+            @for(item of s.allBranches(); let i = $index;track i) {
+            <th rowspan="2">{{item.branchName}}</th>
+            }
+            <th rowspan="2">Current SP</th>
+            <th rowspan="2">Action</th>
+          </tr>
+          <tr>
+            @for(item of s.allWarehouse(); let i = $index;track i) {
+            <th class="text-center">{{item.warehouseName}}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for(item of s.branchStockList(); let parentI = $index;track parentI) {
+          <tr [ngClass]="{'tbl-bg-danger': item.totalQty === 0, 'tbl-bg-secondary-two': (item.totalQty > 0 && item.totalQty < (item.breachQty || 0))}">
+            <td class="tbl-user">
+              <div class="tbl-user-checkbox-srno">
+                <div class="tbl-user-wrapper">
+                  <div class="tbl-user-image">
+                    <img [src]="s.utilsService.imgPath + item?.image" loading="lazy" alt="valamji">
+                  </div>
+                  <div class="tbl-user-text-action">
+                    <div class="tbl-user-text cursor-pointer">
+                      <p [routerLink]="'/users/inventory/items/item-details/' + item.id" class="grid-item" [title]="item.itemName || ''">
+                        <span>{{item.itemName}}</span>
+                      </p>
+                      <span>SKU #{{item.skuId}}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              @if(item.totalQty === 0){
+                <span class="text-danger">Stock Out</span>
+              }
+              @else{
+                {{item.totalQty}}
+              }
+            </td>
+            <td>{{item.breachQty}}</td>
+            @for(warehouse of item.warehouseWiseStocks; let i = $index;track i) {
+            <td [class]="warehouse.totalQty > 0 ? 'text-decoration-underline text-center' : ''">
+              <app-available-qty-modal [value]="warehouse.totalQty" [data]="item.availableQtyModalData || []" 
+                (openModal)="s.getAvailableQtyCommonAPI(item.id, parentI, warehouse.warehouseId)" />
+            </td>
+            }
+            @for(branch of item.branchWiseStocks; let i = $index;track i) {
+            <td class="tbl-level">
+              <span>Available : {{branch.totalQty}}</span>
+              <span>Breach Qty : {{branch.breachQty}}</span>
+            </td>
+            }
+            <td>
+              <b>{{item.itemPrice ? ('₹' + item.itemPrice) : '-'}}</b>
+            </td>
+
+            <td class="tbl-action">
+              <div class="tbl-action-group">
+                <button class="btn btn-xs btn-light-warning btn-icon" ngbTooltip="Tooltip" placement="left"
+                  container="body" triggers="hover">
+                  <i class="th th-outline-truck"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="20" class="text-center">
+              <span class="truncate">{{s.utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
+<div class="paginationbox pagination-fixed">
+  <app-pagination (pagesizeData)="s.addPageSizeData($event)" (pageNumber)="s.pageNumber($event)"
+    [page]="s.paginationRequest().pageNo" [pageSize]="s.paginationRequest().pageSize"
+    [totalData]="s.paginationRequest().totalData">
+  </app-pagination>
+</div>

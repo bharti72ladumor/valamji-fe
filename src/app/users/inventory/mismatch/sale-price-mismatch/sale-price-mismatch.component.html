@@ -1,0 +1,185 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="search" class="form-control" placeholder="Search by name">
+      </div>
+    </div>
+    <div class="form-group form-group-sm">
+      <div class="form-group-icon-end">
+        <i class="th th-outline-calendar"></i>
+        <input type="text" class="form-control" placeholder="Select Date">
+      </div>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <app-table-column-filter-dropdown />
+  </div>
+</div>
+<div class="card card-theme card-table-sticky2">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table-theme table-hover table table-bordered tbl-collapse table-sticky">
+        <thead class="border-less">
+          <tr>
+            <th>Update Token ID</th>
+            <th>Update Date</th>
+            <th>Last Updated By</th>
+            <th>Requested By</th>
+            <th>Requested to</th>
+            <th>Reason</th>
+            <th>Note</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let item of [1,2,3,4,5]">
+            <tr>
+              <td class="tbl-bold">#545458</td>
+              <td>02/08/2024</td>
+              <td>
+                <p class="mb-0">Gayatri</p>
+                <p class="mb-0">29/10/24 11:30 Am</p>
+              </td>
+              <td>Nithi</td>
+              <td>Alpeshbhai</td>
+              <td>Low stock</td>
+              <td>dfg dfg dfg dfgdfg</td>
+              <td class="tbl-action">
+                <div class="tbl-action-group justify-content-start">
+                  <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                    data-bs-target="#deleteSalePriceModal" ngbTooltip="Delete" placement="left" container="body"
+                    triggers="hover">
+                    <i class="th th-outline-trash"></i>
+                  </button>
+                  <button class="btn btn-xs btn-light-white btn-icon collapse-arrow collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#collapseHierarchyLevel1" aria-expanded="false"
+                    aria-controls="collapseHierarchyLevel1"><i class="th th-outline-arrow-right-3"></i></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="collapse tr-hierarchy-collapse" id="collapseHierarchyLevel1">
+              <td colspan="100">
+                <div class="table-responsive">
+                  <table class="table-theme table-hover table table-bordered">
+                    <thead class="border-less">
+                      <tr>
+                        <th>Item Details</th>
+                        <th>Location</th>
+                        <th>Current Price</th>
+                        <th>Updated Price</th>
+                        <th>Status</th>
+                        <th class="text-center">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of [1,2,3]">
+                        <td class="tbl-user">
+                          <div class="tbl-user-checkbox-srno">
+                            <span>01.</span>
+                            <div class="tbl-user-wrapper">
+                              <div class="tbl-user-image"><img src="assets/images/dummy-product.png" alt="valamji">
+                              </div>
+                              <div class="tbl-user-text">
+                                <p>Ink Pen</p>
+                                <span>VO #1550</span>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Z11</td>
+                        <td>500</td>
+                        <td>450</td>
+                        <td><span class="text-warning fw-600">Pending</span></td>
+                        <td class="tbl-action">
+                          <div class="tbl-action-group">
+                            <button class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Tooltip"
+                              placement="bottom" container="body" triggers="hover"><i
+                                class="th th-outline-tick-circle"></i></button>
+                            <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                              container="body" triggers="hover"> <i class="th th-outline-slash"></i></button>
+                            <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                              data-bs-target="#deleteSalePriceItemModal" ngbTooltip="Delete" placement="left"
+                              container="body" triggers="hover">
+                              <i class="th th-outline-trash"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteSalePriceModal" tabindex="-1"
+  aria-labelledby="deleteSalePriceModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{"SelectedRecords"}}</b> Sale Price.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteSalePriceItemModal" tabindex="-1"
+  aria-labelledby="deleteSalePriceItemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{"SelectedRecords"}}</b> Item.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

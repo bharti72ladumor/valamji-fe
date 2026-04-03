@@ -1,0 +1,756 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input type="text" class="form-control" placeholder="Search by Container ID">
+            </div>
+        </div>
+        <div class="form-group form-group-sm">
+            <div class="form-group-icon-end">
+                <i class="th th-outline-calendar"></i>
+                <input type="text" class="form-control" placeholder="Last 30 days">
+            </div>
+        </div>
+        <div class="form-group form-group-sm">
+            <div class="form-group-icon-end">
+                <i class="th th-outline-calendar"></i>
+                <input type="text" class="form-control" placeholder="Import Date">
+            </div>
+        </div>
+        <div class="form-group form-group-sm">
+            <div class="form-group-icon-end">
+                <i class="th th-outline-calendar"></i>
+                <input type="text" class="form-control" placeholder="Delivery Date">
+            </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+            <ng-select placeholder="Payment Status" [multiple]="false" [clearable]="false" [items]="demo"
+                bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1">
+            </ng-select>
+        </div>
+
+    </div>
+    <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+            <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                aria-expanded="false" data-bs-popper-config='{"strategy":"fixed"}'>
+                Export
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+    </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+    <div class="card-body p-0">
+        <div class="table-responsive ">
+            <table class="table-theme table-hover table table-bordered tbl-collapse">
+                <thead class="border-less">
+                    <tr class="">
+                        <th>
+                            Container No
+                        </th>
+                        <th>Loaded Date</th>
+                        <th>Cartons</th>
+                        <th>Delivery Date</th>
+                        <th>Total Payment</th>
+                        <th>Payment Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <ng-container *ngFor="let item of [1,2]">
+                        <tr [ngClass]="{'tbl-bg-secondary-two': isExpanded}">
+                            <td class=" tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                    <span>01.</span>
+                                    <b class="text-black">
+                                        5455
+                                    </b>
+                                    <div class="dropdown dropdown-with-card">
+                                        <button id="tbl-transport-dropdown" class="btn-link text-primary"
+                                            data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside"
+                                            data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="Tooltip"
+                                            placement="bottom" container="body" triggers="hover">
+                                            <i class="th th-outline-truck"></i>
+                                        </button>
+
+                                        <div class="dropdown-menu" aria-labelledby="tbl-transport-dropdown">
+                                            <div class="card-responsive">
+                                                <div class="card card-theme4 without-shadow-card-grid">
+                                                    <div class="card-header">
+                                                        <div class="card-header-left">
+                                                            <div class="card-header-title">
+                                                                <h2>Transport Details</h2>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card-header-right">
+                                                            <button
+                                                                class="btn btn-xs btn-transparent btn-icon text-black column-filter-dropdown-close"
+                                                                data-bs-dismiss="dropdown" aria-label="Close">
+                                                                <i class="th th-close m-0"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-body ">
+                                                        <div class="card-grid-details">
+                                                            <ul class="inline-list">
+                                                                <li>
+                                                                    <label>e-Way Bill No</label>
+                                                                    <span class="text-primary">654654656265</span>
+                                                                </li>
+                                                                <li>
+                                                                    <label>e-Way Bill Date</label>
+                                                                    <span>17/09/2024</span>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>5/10/2024</td>
+                            <td>150</td>
+                            <td>5/10/2024</td>
+                            <td>50,000</td>
+                            <td>Pending</td>
+                            <td class="tbl-action">
+                                <div class="tbl-action-group justify-content-end">
+                                    <button class="btn btn-xs btn-light-primary btn-icon" data-bs-toggle="modal"
+                                        data-bs-target="#wayToconfirmationModal" ngbTooltip="Tooltip" placement="bottom"
+                                        container="body" triggers="hover">
+                                        <i class="th-outline-arrow-right-1"></i>
+                                    </button>
+
+                                    <div class="dropdown">
+                                        <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                            data-bs-toggle="dropdown" aria-expanded="false"
+                                            data-bs-popper-config='{"strategy":"fixed"}' ngbTooltip="More Option"
+                                            placement="bottom" container="body" triggers="hover">
+                                            <i class="th th-outline-more"></i>
+                                        </button>
+                                        <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                            <li><a class="dropdown-item" data-bs-toggle="modal"
+                                                    data-bs-target="#editContainerModal_4"><i
+                                                        class="th th-outline-edit"></i>Edit Container No</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href=""
+                                                    [routerLink]="'/users/purchases/new-po-import-expenses'"><i
+                                                        class="th th-outline-add-circle"></i>Add
+                                                    Expense</a></li>
+                                            <!-- <li><a class="dropdown-item" href="#">
+                                                        <i class="bi bi-download"></i>Download
+                                                                            PDF</a>
+                                                    </li>
+                                                    <li><a class="dropdown-item" href="#"><i
+                                                                class="th th-outline-whatsapp"></i>Send
+                                                            WA/Tel.</a></li> -->
+                                            <li><a class="dropdown-item" href=""><i
+                                                        class="th th-outline-barcode"></i>Print
+                                                    Carton QR Code</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href=""
+                                                    [routerLink]="['/users/purchases/po-import-carton-mapping']"><i
+                                                        class="th th-outline-box"></i>Carton
+                                                    Mapping</a></li>
+                                            <li><a class="dropdown-item" href=""
+                                                    [routerLink]="['/users/audit-tickets/list']"><i
+                                                        class="th th-outline-box-1"></i>Audit
+                                                    Ticket</a></li>
+                                            <li><a class="dropdown-item" href=""
+                                                    [routerLink]="['/users/purchases/new-payments']"><i
+                                                        class="th th-outline-dollar-circle"></i>Make
+                                                    Payment</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href=""><i
+                                                        class="th th-outline-tick-circle"></i>Mark
+                                                    As Received</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href=""><i
+                                                        class="th th-outline-close-circle"></i>Cancel
+                                                    Shipment</a>
+                                            </li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger" href="#"><i
+                                                        class="th th-outline-trash"></i>Delete</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <button class="btn btn-xs text-color btn-icon btn-link collapse-arrow "
+                                        data-bs-toggle="collapse" (click)="toggleExpand()"
+                                        [attr.aria-expanded]="isExpanded" href="#table-collapse-2" role="button"
+                                        aria-expanded="false" aria-controls="table-collapse-2">
+                                        <i class="th th-outline-arrow-right-3"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="collapse show" id="table-collapse-2">
+                            <td colspan="30" class=" tbl-collapse-child tbl-collapse-child-responsive">
+
+                                <div class="table-responsive">
+                                    <table class="table-theme table-hover table table-bordered  table-sticky">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th>Item Details</th>
+                                                <!-- <th>Purchase <br />Breach Qty</th>
+                                                <th>Season Date</th>
+                                                <th>Advance PO <br /> Date</th>
+                                                <th>Average Price <br />(Surat)</th>
+                                                <th>Sale Price</th> -->
+                                                <th>Marka</th>
+                                                <th>Color</th>
+                                                <th>Remarks</th>
+                                                <th>English <br />Comment</th>
+                                                <th>China <br />Comment</th>
+                                                <th>Payment <br />Status</th>
+                                                <th>Item Status</th>
+                                                <th>Order Date</th>
+                                                <th>Expected <br />Delivery Date</th>
+                                                <th>PO Carton</th>
+                                                <th>Received <br />Cartons [CH]</th>
+                                                <th>Receive Id <br />[CH]</th>
+                                                <th>PCS/Carton</th>
+                                                <th>Total Qty</th>
+                                                <th>Pending Qty <br />(Carton)</th>
+                                                <th>Total Pending <br />Qty</th>
+                                                <th>Price /PCS <br />(RMB)</th>
+                                                <th>Total Price <br />(RMB)</th>
+                                                <!-- <th>Expected <br />Delivery <br />(RMB)</th>
+                                                <th>Total Price <br />(RMB) + (Ship. Exp.)</th>
+                                                <th>Conv. Rate</th>
+                                                <th>Total Conv. <br />Amount (INR)</th>
+                                                <th>China Final <br />Expected Cost <br />(Padatar)/PCS  </th> -->
+                                                <th>Carrying Type</th>
+                                                <th>Item <br />Dimension</th>
+                                                <th>Dimensions <br />Age</th>
+                                                <!-- <th class="tbl-bg-secondary">CBM/Carton</th>
+                                                <th class="tbl-bg-secondary">Total CBM</th>
+                                                <th class="tbl-bg-secondary">CBM Price</th>
+                                                <th class="tbl-bg-secondary">Total CBM <br />Expense (₹)  </th> -->
+                                                <th class="tbl-bg-secondary">Shipping <br />Expense/PCS </th>
+                                                <!-- <th>Transportation <br />charges <br />[Mumbai to
+                                                    Surat]/Carton</th>
+                                                <th>Total <br />Transportation <br />charges
+                                                    <br />[Mumbai to Surat]
+                                                </th>
+                                                <th>Transportation <br />charges <br />[Mumbai to Surat]
+                                                    / PCS</th> -->
+                                                <th>Total <br />Insurance (₹)</th>
+                                                <th>Insurance <br />(₹)/PCS</th>
+                                                <th>GST <br />Amount/PCS</th>
+                                                <!-- <th>Crane <br />Expense [Total]</th>
+                                                <th>Crane <br />Expense/PCS</th>
+                                                <th>Total Expense</th> -->
+                                                <th>China <br />To Surat <br />Final <br />Price
+                                                    <br />(Padatar)
+                                                </th>
+                                                <th class="tbl-bg-secondary-two"> Weight<br />/Carton
+                                                </th>
+                                                <th class="tbl-bg-secondary-two"> Total Weight </th>
+                                                <th class="tbl-bg-secondary-two"> Weight / <br />Kg (Rs)
+                                                </th>
+                                                <th class="tbl-bg-secondary-two"> Total Load. <br />AMT [Weight] (₹)
+                                                </th>
+                                                <!-- <th class="tbl-bg-secondary-two"> Shipping <br />Cost /  Piece (₹) </th>
+                                                <th class="tbl-bg-secondary-two"> Total Shipping <br />  Expense / Weight </th>
+                                                <th class="tbl-bg-success"> Percentage -<br /> [%]</th>
+                                                <th class="tbl-bg-success"> Total Expense <br />/ Piece (₹) [%]</th>
+                                                <th class="tbl-bg-success"> Total Final<br /> Cost /
+                                                    <br />Piece(₹) [%]
+                                                </th>
+                                                <th class="tbl-bg-danger"> Item Amount <br />(₹) [Fixed]
+                                                </th>
+                                                <th class="tbl-bg-danger"> Total Item <br />Amount  (₹)<br /> [Fixed]</th>
+                                                <th class="tbl-bg-primary">Expense/PCS </th>
+                                                <th class="tbl-bg-primary"> Total Item <br />Amount (₹)  </th>
+                                                <th>Last 3 <br />Purchase <br />[Shop No, Price,<br />  Cartons]</th>
+                                                <th>Inquiry Shop<br /> with price</th>
+                                                <th>Inquiry <br />(Cus Count) - <br />[Inquiry  <br />(Total  inq. Count)]
+                                                </th>
+                                                <th>Container No</th>
+                                                <th>Real Carton<br /> LxWxH cm</th>
+                                                <th>Real CBM/<br /> Carton</th>
+                                                <th>Total Real<br /> CBM</th>
+                                                <th>Real Weight/<br /> Carton (kg)</th>
+                                                <th>GST Invoice <br />Status</th> -->
+                                                <th>Photo/Video<br /> Upload</th>
+                                                <!-- <th>QC Checklist</th> -->
+                                                <th>CHA - <br />Importer</th>
+                                                <th>Received ID</th>
+                                                <th>GST Amount</th>
+                                                <th>GST TAX <br />Amount</th>
+                                                <th>Extra Expense</th>
+                                                <th>Purchase <br />Ratio</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of [1,2]">
+                                                <td class="tbl-user">
+                                                    <div class="tbl-user-checkbox-srno">
+
+                                                        <span>01.</span>
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image">
+                                                                <img src="assets/images/dummy-product.png"
+                                                                    alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text-action">
+                                                                <div class="tbl-user-text">
+                                                                    <p>VO-58554</p>
+                                                                    <span>Water Bottle</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-xs btn-light-white btn-icon"
+                                                                    id="actionDropDown" data-bs-toggle="dropdown"
+                                                                    aria-expanded="false"
+                                                                    data-bs-popper-config='{"strategy":"fixed"}'
+                                                                    ngbTooltip="More Option" placement="bottom"
+                                                                    container="body" triggers="hover">
+                                                                    <i class="th th-outline-more"></i>
+                                                                </button>
+                                                                <ul class="dropdown-menu"
+                                                                    aria-labelledby="actionDropDown">
+                                                                    <li><a class="dropdown-item" data-bs-toggle="modal"
+                                                                            data-bs-target="#ChangeStatusModal_10">
+                                                                            <i class="th th-outline-status"></i>Change
+                                                                            Status</a>
+                                                                    </li>
+                                                                    <li><a class="dropdown-item" href=""
+                                                                            [routerLink]="['/users/purchases/new-po-import-expenses']"><i
+                                                                                class="th th-outline-add-circle"></i>Add
+                                                                            Expense</a></li>
+                                                                    <li><a class="dropdown-item" href=""
+                                                                            [routerLink]="['/users/audit-tickets/list']"><i
+                                                                                class="th th-outline-box-1"></i>Audit
+                                                                            Ticket</a>
+                                                                    </li>
+                                                                    <li><a class="dropdown-item" href=""
+                                                                            [routerLink]="['/users/purchases/new-payments']"><i
+                                                                                class="th th-outline-dollar-circle"></i>Make
+                                                                            Payment</a></li>
+                                                                    <!-- <li><a class="dropdown-item" href=""
+                                                                            data-bs-toggle="modal"
+                                                                            data-bs-target="#AssigncartonModal"><i
+                                                                                class="th th-outline-add-circle"></i>
+                                                                            Assign carton to CHA</a></li>
+                                                                    <li><a class="dropdown-item" href=""
+                                                                            [routerLink]="['/users/inventory/customers-enquires']"><i
+                                                                                class="th th-outline-eye"></i>
+                                                                            Customers & Inquiry</a> -->
+                                                                    <li><a class="dropdown-item" href=""><i
+                                                                                class="th th-outline-tick-circle"></i>
+                                                                            Mark As Received</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <hr class="dropdown-divider">
+                                                                    </li>
+                                                                    <li><a class="dropdown-item text-danger" href=""><i
+                                                                                class="th th-outline-trash"></i>Delete</a>
+                                                                    </li>
+                                                                </ul>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <!-- <td>300</td>
+                                                <td>10-10 to 25-10</td>
+                                                <td>01-08</td>
+                                                <td>60</td>
+                                                <td>70</td> -->
+                                                <td>
+                                                    A042 <br />
+                                                    ZO-2354-24-10A<br />
+                                                    100 Pcs. <br />
+                                                    10 x 12 x 15 cm. <br />
+                                                    [CMT-China]
+                                                </td>
+
+                                                <td>Blue</td>
+                                                <td>sadsfsdfsd</td>
+                                                <td>sadsfsdfsd</td>
+                                                <td>sadsfsdfsd</td>
+
+                                                <td>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-warning  fw-400 fs-12 py-1">
+                                                        Pending
+                                                    </button>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12 py-1"><i
+                                                            class="th-outline-dollar-circle"></i>Payment
+                                                    </button>
+                                                </td>
+
+                                                <td>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-warning  fw-400 fs-12 py-1">
+                                                        RC-China
+                                                    </button>
+                                                    <!-- <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-primary  fw-400 fs-12 py-1">
+                                                        Loaded
+                                                    </button> -->
+                                                </td>
+                                                <td> 10/8/2024 </td>
+                                                <td>10/8/2024</td>
+                                                <td>
+                                                    <span class="d-block w-100">10</span>
+                                                    <!-- <span class="d-block w-100 text-danger">10</span> -->
+                                                </td>
+                                                <td>
+                                                    <span>10</span>
+                                                </td>
+                                                <td>
+                                                    <span class="d-block w-100">#REC54525</span>
+                                                    <span class="d-block w-100">5/10/2024</span>
+                                                </td>
+                                                <td>100</td>
+                                                <td>1000</td>
+                                                <td>0</td>
+                                                <td>0</td>
+                                                <td>8</td>
+                                                <td>8000</td>
+                                                <!-- <td>100</td>
+                                                <td>8100</td>
+                                                <td>12.05</td>
+                                                <td>101250</td>
+                                                <td>101.50</td> -->
+                                                <td>CBM</td>
+                                                <td>50 x 40 x 35</td>
+                                                <td>254 days</td>
+                                                <!-- <td>0.07</td>
+                                                <td>0.7</td>
+                                                <td>12000</td>
+                                                <td>8400</td> -->
+                                                <td>8.4</td>
+                                                <!-- <td>70</td>
+                                                <td>700</td>
+                                                <td>0.7</td> -->
+                                                <td>1012.5</td>
+                                                <td>1.0125</td>
+                                                <td>5.5</td>
+                                                <!-- <td>2000.0</td>
+                                                <td>2.0</td>
+                                                <td>9.2</td> -->
+                                                <td>118.8</td>
+                                                <td>20</td>
+                                                <td>200</td>
+                                                <td>60</td>
+                                                <td>12000</td>
+                                                <!-- <td>12</td>
+                                                <td>122.4</td>
+                                                <td>30.0</td>
+                                                <td>30.4</td>
+                                                <td>140.8</td>
+                                                <td>110.4</td>
+                                                <td>119.6</td>
+                                                <td>50.0</td>
+                                                <td>160.4</td>
+                                                <td>
+                                                    1520, 50, 12C<br />
+                                                    3020, 40, 20C<br />
+                                                    1020, 80, 10C
+                                                </td>
+                                                <td>
+                                                    1520, 50<br />
+                                                    3020, 40<br />
+                                                    1020, 80
+                                                </td>
+                                                <td>
+                                                    10 [50]
+                                                </td>
+                                                <td>#585452</td>
+                                                <td>20 x 20 x 12 cm</td>
+                                                <td>0.7</td>
+                                                <td>7.0</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-warning  fw-400 fs-12 py-1">
+                                                        Pending
+                                                    </button>
+                                                </td> -->
+                                                <td>
+                                                    <button class="btn btn-xs btn-light-white btn-icon-text">
+                                                        <i class="th th-outline-attach-circle"></i> 2
+                                                    </button>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12 py-1"><i
+                                                            class="th-outline-add-circle"></i>Add
+                                                        Photos
+                                                    </button>
+                                                </td>
+                                                <!-- <td>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12 py-1"><i
+                                                            class="th-outline-add-circle"></i>Add
+                                                    </button>
+                                                </td> -->
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>10.5</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </ng-container>
+
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+    <app-pagination></app-pagination>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                     Change Status Forms Modal Start                      -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme fade" id="ChangeStatusModal_10" tabindex="-1" aria-labelledby="ChangeStatusModal_10Label"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Change Status</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="product-details-container product-status">
+                    <div class="product-details-left">
+                        <a href="" data-bs-toggle="modal" data-bs-target="#productmodalSliderModal">
+                            <div class="product-image">
+                                <img src="assets/images/dummy-product.png" alt="valamji">
+                            </div>
+                        </a>
+                        <div class="product-title ">
+                            <div class="tbl-user-text">
+                                <p class="text-black">VO-58554</p>
+                                <span>Water Bottle</span>
+                            </div>
+                        </div>
+                        <div class="product-title ms-1">
+                            <div class="tbl-user-text">
+                                <span>Current Status</span>
+                                <p class="text-black">Way to Surat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group theme-ngselect ">
+                            <label class="form-label">Select Status</label>
+                            <ng-select class="" placeholder="Loaded" [multiple]="false" [clearable]="false"
+                                [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group theme-ngselect ">
+                            <label class="form-label">Select Container</label>
+                            <ng-select class="" placeholder="Type to add new  and select" [multiple]="false"
+                                [clearable]="false" [items]="Option" bindLabel="name" bindValue="id"
+                                [(ngModel)]="selectedOption">
+                            </ng-select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn justify-content-end">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                Change Status Forms Edit Forms Modal End              -->
+<!-- ----------------------------------------------------------------------- -->
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                     Assign carton Forms Modal Start                      -->
+<!-- ----------------------------------------------------------------------- -->
+<div class=" modal modal-theme fade" id="AssigncartonModal" tabindex="-1" aria-labelledby="AssigncartonModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Assign Carton to CHA</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group theme-ngselect ">
+                            <label class="form-label">CHA</label>
+                            <ng-select class="" placeholder="Select" [multiple]="false" [clearable]="false"
+                                [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group theme-ngselect ">
+                            <label class="form-label">No of Cartons</label>
+                            <ng-select class="" placeholder="Enter Carton Qty" [multiple]="false" [clearable]="false"
+                                [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                            </ng-select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn justify-content-end">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Assign</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                Assign carton  Forms Modal End              -->
+<!-- ----------------------------------------------------------------------- -->
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                     Add and Edit Forms Modal Start                      -->
+<!-- ----------------------------------------------------------------------- -->
+<div class=" modal modal-theme fade" id="editContainerModal_4" tabindex="-1" aria-labelledby="editContainerModal_4Label"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Edit Container No</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group  theme-ngselect ">
+                            <label class="form-label">Select Item</label>
+                            <ng-select placeholder="Select" [multiple]="false" [clearable]="false" [items]="demo"
+                                bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group  ">
+                            <label class="form-label">Change Container</label>
+                            <div class="form-group-icon-end">
+                                <i class="th th-outline-calendar-1"></i>
+                                <input type="text" class="form-control" placeholder="Enter container Id">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group ">
+                            <label class="form-label">Date</label>
+                            <div class="form-group-icon-end">
+                                <i class="th th-outline-calendar-1"></i>
+                                <input type="text" class="form-control" placeholder="dd/mm/yyyy">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group  ">
+                            <label class="form-label">Note</label>
+                            <div class="form-group-icon-end">
+                                <i class="th th-outline-calendar-1"></i>
+                                <input type="text" class="form-control" placeholder="dd/mm/yyyy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn justify-content-end">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                      Add and Edit Forms Modal End                       -->
+<!-- ----------------------------------------------------------------------- -->
+
+<!-- ---------------------------- confirmation Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-approve fade" id="wayToconfirmationModal" tabindex="-1"
+    aria-labelledby="wayToconfirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-outline-tick-circle"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>
+                            You want to convert this <b>{{"#2024-A"}}</b> in to <b>{{"“Received In Surat”"}}</b>
+                        </p>
+                    </div>
+                </div>
+
+
+
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-sm btn-outline-white  btn-icon-text"
+                        data-bs-dismiss="modal">No, Change my
+                        mind</button>
+                    <button type="button" class="btn btn-sm btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Yes, Change</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ---------------------------- confirmation Modal ----------------------------- -->

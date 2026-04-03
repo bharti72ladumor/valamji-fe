@@ -1,0 +1,120 @@
+@let isDraftTab = salesOrderService.selectedTab() === salesOrderService.enumForTabs.DRAFT;
+@let isInquiryTab = salesOrderService.selectedTab() === salesOrderService.enumForTabs.INQUIRY;
+@let addRoleDraftTab = isInquiryTab ? salesOrderService.utilsService.checkPageAccess([salesOrderService.utilsService.enumForPage.ADD_INQUIRY]) 
+                        : salesOrderService.utilsService.checkPageAccess([salesOrderService.utilsService.enumForPage.ADD_SO]);
+<div class="page-content page-content-with-tabs ">
+    <div class="page-title-wrapper page-title-with-tab">
+        <div class="page-title-left">
+            <h4>Sales Orders</h4>
+        </div>
+        <div class="page-title-right">
+            <button *ngIf="addRoleDraftTab" (click)="salesOrderService.redirectTo()" class="btn btn-sm btn-primary btn-icon-text"
+                [routerLink]="isDraftTab ? ['/users/sales/sales-orders/new-sales-order'] : ['/users/sales/sales-orders/new-inquiry']">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button (click)="salesOrderService.onRefresh()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh"
+                placement="left" container="body" triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class='nav-tabs-outer nav-new nav-tabs-style2'>
+            <ul ngbNav #nav="ngbNav" class="nav-tabs" [destroyOnHide]="true" [activeId]="salesOrderService.selectedTab()"
+                (activeIdChange)="salesOrderService.onChangeTab($event)">
+
+                <li [pageAccess]="{page: salesOrderService.utilsService.enumForPage.INQUIRY, action: salesOrderService.utilsService.enumForPage.VIEW_INQUIRY}"
+                    [ngbNavItem]="salesOrderService.enumForTabs.INQUIRY">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-box-time"></i>Inquiry
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-inquiry/>
+                    </ng-template>
+                </li>
+
+                <li [ngbNavItem]="salesOrderService.enumForTabs.STOCK_CHECK">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="bi bi-list-ul"></i>Stock Check
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-stock-check/>
+                    </ng-template>
+                </li>
+
+                <li [pageAccess]="{page: salesOrderService.utilsService.enumForPage.SALES_ORDERS, action: salesOrderService.utilsService.enumForPage.VIEW_SO}"
+                    [ngbNavItem]="salesOrderService.enumForTabs.DRAFT">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-document-text"></i>Draft
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-draft/>
+                    </ng-template>
+                </li>
+
+                <li [ngbNavItem]="salesOrderService.enumForTabs.PROFORMA_INVOICE">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-box-tick"></i>Proforma Invoice
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-proforma-invoice/>
+                    </ng-template>
+                </li>
+
+                <li [ngbNavItem]="salesOrderService.enumForTabs.OTHER_BRANCH">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-house"></i>Other Branch
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-other-branch/>
+                    </ng-template>
+                </li>
+
+                <li [pageAccess]="{page: salesOrderService.utilsService.enumForPage.SALES_ORDERS, action: salesOrderService.utilsService.enumForPage.VIEW_SO}"
+                    [ngbNavItem]="salesOrderService.enumForTabs.SO_CREATED">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-ship"></i>SO Created
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-draft/>
+                    </ng-template>
+                </li>
+
+                <!-- <li [ngbNavItem]="salesOrderService.enumForTabs.PACKING">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-shield-tick"></i>Packing
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-packing/>
+                    </ng-template>
+                </li>
+
+                <li [ngbNavItem]="salesOrderService.enumForTabs.SHIPPED">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-truck-fast"></i>Shipped
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-shipped/>
+                    </ng-template>
+                </li>
+
+                <li [ngbNavItem]="salesOrderService.enumForTabs.DELIVERED">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-house-2"></i>Delivered
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-delivered/>
+                    </ng-template>
+                </li> -->
+
+                <li [ngbNavItem]="salesOrderService.enumForTabs.DISPATCHED">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-tick-circle"></i>Dispatched
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-draft/>
+                    </ng-template>
+                </li>
+
+                <li [ngbNavItem]="salesOrderService.enumForTabs.COMPLETED">
+                    <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-tick-circle"></i>Completed
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-sales-orders-draft/>
+                    </ng-template>
+                </li>
+            </ul>
+            <div [ngbNavOutlet]="nav" class="tab-content pt-0"></div>
+        </div>
+    </div>
+</div>

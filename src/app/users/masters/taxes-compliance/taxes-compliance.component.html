@@ -1,0 +1,271 @@
+<div class="page-content"
+    [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.VIEW_MASTER, view: true}">
+    <div class="page-title-wrapper page-title-with-tab">
+        <div class="page-title-left">
+            <h4>Taxes & Compliance</h4>
+        </div>
+        <div class="page-title-right">
+            <button *ngIf="selectedTab === enumForTab.OTHER_TAX" class="btn btn-sm btn-primary btn-icon-text"
+                [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.ADD_MASTER}"
+                (click)="openAddEditModal(null, 'Add')">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button *ngIf="selectedTab === enumForTab.GST_SLAB_MASTER" class="btn btn-sm btn-primary btn-icon-text"
+                [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.ADD_MASTER}"
+                (click)="openAddEditModal(null, 'Add')">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button (click)="onRefresh()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh"
+                placement="left" container="body" triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class='nav-tabs-outer nav-tabs-style2'>
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button (click)="onChangeTab(enumForTab.OTHER_TAX)" class="nav-link" id="nav-other-tax-tab"
+                        [ngClass]="{'active': selectedTab === enumForTab.OTHER_TAX}" data-bs-toggle="tab"
+                        data-bs-target="#nav-other-tax" type="button" role="tab" aria-controls="nav-other-tax"
+                        aria-selected="true">
+                        <i class="th th-outline-percentage-circle"></i>Other Tax
+                    </button>
+                    <button (click)="onChangeTab(enumForTab.GST_SLAB_MASTER)" class="nav-link" id="nav-gst-slab-tab"
+                        [ngClass]="{'active': selectedTab === enumForTab.GST_SLAB_MASTER}" data-bs-toggle="tab"
+                        data-bs-target="#nav-gst-slab" type="button" role="tab" aria-controls="nav-gst-slab"
+                        aria-selected="false">
+                        <i class="th th-outline-document-text-1"></i>GST Slab Master
+                    </button>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade pt-0" id="nav-other-tax" role="tabpanel"
+                    [ngClass]="{'show active': selectedTab === enumForTab.OTHER_TAX}"
+                    aria-labelledby="nav-other-tax-tab">
+                    <app-other-tax *ngIf="selectedTab === enumForTab.OTHER_TAX" [taxTH]="taxTH" [taxList]="taxList"
+                        [pagination]="pagination" (sort)="onSortTH($event)" [selectedTab]="selectedTab"
+                        (getTaxList)="getTaxList()" (openDeleteTaxModal)="openDeleteTaxModal($event.item)"
+                        (selectAll)="selectAll()" [selectedIds]="selectedIds"
+                        (openAddEditModal)="openAddEditModal($event.item, $event.status)" (onSearch)="onSearch($event)"
+                        (exportReport)="exportReport()"
+                        (selectUnselect)="selectUnselect($event.id, $event.index, $event.value)"
+                        [paginationTax]="paginationTax">
+                    </app-other-tax>
+                </div>
+                <div class="tab-pane fade pt-0" id="nav-gst-slab" role="tabpanel" aria-labelledby="nav-gst-slab-tab"
+                    [ngClass]="{'show active': selectedTab === enumForTab.GST_SLAB_MASTER}">
+                    <app-other-tax *ngIf="selectedTab === enumForTab.GST_SLAB_MASTER" [taxTH]="taxTH"
+                        [taxList]="taxList" [pagination]="pagination" (sort)="onSortTH($event)"
+                        [selectedIds]="selectedIds" [selectedTab]="selectedTab" (getTaxList)="getTaxList()"
+                        (openDeleteTaxModal)="openDeleteTaxModal($event.item)" (selectAll)="selectAll()"
+                        (openAddEditModal)="openAddEditModal($event.item, $event.status)" (onSearch)="onSearch($event)"
+                        (exportReport)="exportReport()"
+                        (selectUnselect)="selectUnselect($event.id, $event.index, $event.value)"
+                        [paginationTax]="paginationTax">
+                    </app-other-tax>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="other-tax-modal modal modal-theme fade" id="otherTaxModal" tabindex="-1"
+    aria-labelledby="otherTaxModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" cdkTrapFocusAutoCapture="true" cdkTrapFocus>
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{pagination.statusForModal === 'Add' ? 'Add New' :
+                    'Edit'}} Other Tax</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="row" [formGroup]="taxGroup">
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Other Tax Name </label>
+                            <input id="f" (keyup.enter)="onSaveTax()"
+                                [maxlength]="utilsService.validationService.MAX_50" formControlName="name"
+                                [(ngModel)]="taxObj.taxName" type="text" class="form-control" placeholder="Enter Name">
+                            <div class="message error-message"
+                                *ngIf="taxGroup.controls['name'].hasError('required') &&  taxGroup.controls['name'].touched">
+                                {{utilsService.validationService.OTHER_TAX_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!taxGroup.controls['name'].hasError('required') && !taxGroup.controls['name'].valid && taxGroup.controls['name'].touched">
+                                {{utilsService.validationService.OTHER_TAX_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Rate (%) </label>
+                            <input (keyup.enter)="onSaveTax()" [maxlength]="utilsService.validationService.MAX_8"
+                                formControlName="rate" [(ngModel)]="taxObj.rate" type="text" class="form-control"
+                                placeholder="Enter Rate ">
+                            <div class="message error-message"
+                                *ngIf="taxGroup.controls['rate'].hasError('required') &&  taxGroup.controls['rate'].touched">
+                                {{utilsService.validationService.RATE_TAX_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!taxGroup.controls['rate'].hasError('required') && !taxGroup.controls['rate'].valid && taxGroup.controls['rate'].touched">
+                                {{utilsService.validationService.RATE_TAX_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group d-flex justify-content-between required ">
+                            <label class="form-label">Status</label>
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch">
+                                    <input type="checkbox" id='switch' formControlName="status"
+                                        [(ngModel)]="taxObj.isActive" />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSaveTax()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{pagination.statusForModal === 'Add' ? 'Save' : 'Update'}}</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteOtherTaxModal" tabindex="-1"
+    aria-labelledby="otherTaxdeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{taxObj.taxName}}</b> tax.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="deleteTax()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="gst-slab-modal modal modal-theme fade" id="slabTaxModal" tabindex="-1" aria-labelledby="slabTaxModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" cdkTrapFocusAutoCapture="true" cdkTrapFocus>
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{pagination.statusForModal === 'Add' ? 'Add New' :
+                    'Edit'}} GST Slab</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="taxGroup">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">GST Slab Name</label>
+                            <input id="f1" (keyup.enter)="onSaveTax()"
+                                [maxlength]="utilsService.validationService.MAX_50" [(ngModel)]="taxObj.taxName"
+                                formControlName="name" type="text" class="form-control"
+                                placeholder="Enter GST Slab Name">
+                            <div class="message error-message"
+                                *ngIf="taxGroup.controls['name'].hasError('required') &&  taxGroup.controls['name'].touched">
+                                {{utilsService.validationService.GSTSLAB_TAX_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!taxGroup.controls['name'].hasError('required') && !taxGroup.controls['name'].valid && taxGroup.controls['name'].touched">
+                                {{utilsService.validationService.GSTSLAB_TAX_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Rate (%)</label>
+                            <input (keyup.enter)="onSaveTax()" [maxlength]="utilsService.validationService.MAX_8"
+                                [(ngModel)]="taxObj.rate" formControlName="rate" type="text" class="form-control"
+                                placeholder="Enter Rate">
+                            <div class="message error-message"
+                                *ngIf="taxGroup.controls['rate'].hasError('required') &&  taxGroup.controls['rate'].touched">
+                                {{utilsService.validationService.RATE_TAX_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!taxGroup.controls['rate'].hasError('required') && !taxGroup.controls['rate'].valid && taxGroup.controls['rate'].touched">
+                                {{utilsService.validationService.RATE_TAX_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group d-flex justify-content-between required ">
+                            <label class="form-label">Status</label>
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch">
+                                    <input [(ngModel)]="taxObj.isActive" formControlName="status" type="checkbox"
+                                        id='switch' />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSaveTax()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{pagination.statusForModal === 'Add' ? 'Save' : 'Update'}}</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteSlabTaxModal" tabindex="-1"
+    aria-labelledby="deleteSlabTaxModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{taxObj.taxName}}</b> gst-slab.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="deleteTax()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

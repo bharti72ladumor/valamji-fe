@@ -1,0 +1,150 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Payment Made</h4>
+    </div>
+    <div class="page-title-right">
+      <Button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="text" class="form-control" placeholder="Search by ID/Bill">
+          </div>
+        </div>
+        <div class="form-group form-group-sm">
+          <div class="form-group-icon-end">
+            <i class="th th-outline-calendar"></i>
+            <input type="text" class="form-control" placeholder="Select Date">
+          </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+          <ng-select placeholder="Supplier" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+            bindValue="id" [(ngModel)]="selectedDemo1">
+          </ng-select>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+          <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Export
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+      </div>
+
+    </div>
+    <div class="card card-theme card-table-sticky2">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered table-sticky">
+            <thead class="border-less">
+              <tr>
+                <th>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class=" checkbox checkbox-primary checkbox-small">
+                      <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                      <label for="tbl-checkbox"></label>
+                    </div>
+                    Supplier
+                  </div>
+                </th>
+                <th>Payment ID</th>
+                <th>Bill No</th>
+                <th>Payment Date</th>
+                <th>Bill Amount</th>
+                <th>Amount Paid</th>
+                <th>Amount Due</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of [1,2,3,4,5]">
+                <td class="tbl-user tbl-bold">
+                  <div class="tbl-user-checkbox-srno">
+                    <div class="checkbox checkbox-primary checkbox-small">
+                      <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in" />
+                      <label for="tbl-checkbox2"></label>
+                    </div>
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-text">
+                        <p>Ju Chow Hungo</p>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>4585545</td>
+                <td>INV-548545</td>
+                <td>12/12/2024 11:30 AM</td>
+                <td>₹ 15,480</td>
+                <td>₹ 10,480</td>
+                <td>₹ 5,000</td>
+                <td class="tbl-action">
+                  <div class="tbl-action-group">
+                    <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                      container="body" triggers="hover"> <i class="th th-outline-eye"></i></button>
+                    <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                      data-bs-target="#deleteModal" ngbTooltip="Delete" placement="left" container="body"
+                      triggers="hover">
+                      <i class="th th-outline-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="paginationbox pagination-fixed">
+      <app-pagination></app-pagination>
+    </div>
+  </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteModal" tabindex="-1"
+  aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{"SelectedRecords"}}</b> Payment Made.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

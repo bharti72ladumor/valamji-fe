@@ -1,0 +1,93 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search2">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input type="search" class="form-control" placeholder="Search by order id"
+                    [ngModel]="salesHistoryReq.get().searchText" (change)="onChangeFilter($event, 'search')">
+            </div>
+        </div>
+        <div class="form-group form-group-sm date-range-filter filter-search2">
+            <div class="form-group-icon-end">
+                @if(salesHistoryReq.get().dateRange) {
+                    <i class="th-bold-close-circle cursor-pointer" (click)="onClearDateOnly()"></i>
+                } @else {
+                    <i (click)="open()" class="th th-outline-calendar ngx-daterangepicker-action"></i>
+                }
+                <input #pickerDirective class="form-control" type="text" ngxDaterangepickerMd readonly
+                    [ngModel]="salesHistoryReq.get().dateRange" (ngModelChange)="onChangeFilter($event, 'date')"
+                    [showCustomRangeLabel]="true" [alwaysShowCalendars]="true" [ranges]="utilsService.ranges"
+                    [linkedCalendars]="false" [showClearButton]="false" [placeholder]="'Select Date Range'" [autoApply]="true"
+                    [showRangeLabelOnInput]="true" startKey="start" endKey="end">
+            </div>
+        </div>
+         <div class="form-group theme-ngselect filter-item-all">
+            <ng-select (ngModelChange)="onChangeFilter($event, 'customerId')"
+                [ngModel]="salesHistoryReq.get().customerId" placeholder="Customer" [multiple]="false"
+                [clearable]="true" [items]="customers" bindLabel="displayName" bindValue="id">
+            </ng-select>
+        </div>
+        <button  class="btn btn-link btn-sm" (click)="onClear()">Clear</button>
+    </div>
+    <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+            <button [disabled]="utilsService.isEmptyObjectOrNullUndefined(salesHistoryList.get())"  type="button" 
+                    class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Export
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" (click)="exportReport(false)">Excel</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="card card-theme card-table-sticky">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered table-sticky">
+                <thead class="border-less">
+                    <tr>
+                        <th class="d-flex align-items-center gap-2">
+                            SO Date
+                        </th>
+                        <th>Sales Order #</th>
+                        <th>Customer Name</th>
+                        <th>Qty Sold</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th>SO Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(history of salesHistoryList.get(); let i = $index; track $index) {
+                        <tr>
+                            <td class="tbl-user tbl-bold">
+                                {{history.soDate}}
+                            </td>
+                            <td>{{history.salesOrderNo}}</td>
+                            <td>{{history.customerName}}</td>
+                            <td>{{history.qtySold}}</td>
+                            <td>{{history.price}}</td>
+                            <td>{{history.total}}</td>
+                            <td class="">{{history.soStatus}}</td>
+                        </tr>
+                    }
+                    @if(utilsService.isEmptyObjectOrNullUndefined(salesHistoryList.get())) {
+                        <tr>
+                            <td colspan="20" class="text-center">
+                                <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="paginationbox">
+    <app-pagination (pagesizeData)="addPageSizeData($event)" (pageNumber)="pageNumber($event)"
+        [page]="salesHistoryReq.get().pageNo" [pageSize]="salesHistoryReq.get().pageSize"
+        [totalData]="salesHistoryReq.get().totalData">
+    </app-pagination>
+</div>

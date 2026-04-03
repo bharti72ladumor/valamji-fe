@@ -1,0 +1,105 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="text" class="form-control" placeholder="Search by name">
+      </div>
+    </div>
+    <div class="form-group form-group-sm">
+      <div class="form-group-icon-end">
+        <i class="th th-outline-calendar"></i>
+        <input type="text" class="form-control" placeholder="Select Date">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <ng-select placeholder="Payment Status" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+        bindValue="id" [(ngModel)]="selectedDemo1">
+      </ng-select>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+    <app-table-column-filter-dropdown />
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table-theme table-hover table table-bordered">
+        <thead class="border-less">
+          <tr>
+            <th class="d-flex align-items-center gap-2">
+              <div class="checkbox checkbox-primary checkbox-small">
+                <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                <label for="tbl-checkbox"></label>
+              </div>
+              Supplier Name
+            </th>
+            <th>Mobile No</th>
+            <th>Due Days</th>
+            <th>Old Credit Limit</th>
+            <th>New Credit Limit</th>
+            <th>Payment Status</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of [1,2,3,4,5]">
+            <td class="tbl-user">
+              <div class="tbl-user-checkbox-srno">
+                <div class="checkbox checkbox-primary checkbox-small">
+                  <input type="checkbox" id="tbl-checkbox1" class="material-inputs filled-in" />
+                  <label for="tbl-checkbox1"></label>
+                </div>
+                <div class="tbl-user-wrapper">
+                  <div class="tbl-user-image">
+                    <img src="assets/images/avatar.jpg" alt="valamji">
+                  </div>
+                  <div class="tbl-user-text-action">
+                    <div class="tbl-user-text">
+                      <p>Bradley Lawlor</p>
+                      <span>ID: #58545854585</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>+91 ******5856</td>
+            <td>10</td>
+            <td>₹ 15,480</td>
+            <td>₹ 12,310</td>
+            <td>
+              <span class="text-warning fw-600">Pending</span><br />
+              <span class="text-success fw-600">Approved</span><br />
+              <span class="text-danger fw-600">Rejected</span>
+            </td>
+            <td class="tbl-action">
+              <div class="tbl-action-group">
+                <button class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                  container="body" triggers="hover"><i class="th th-outline-tick-circle"></i></button>
+                <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Delete" placement="left"
+                  container="body" triggers="hover"><i class="th th-outline-slash"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>

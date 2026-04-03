@@ -1,0 +1,14 @@
+export const EnumForPOImportStatus = {
+    DRAFT: "DRAFT",
+    PO_CREATED: "PO_CREATED",
+    RECEIVED_CHINA: "RECEIVED_CHINA",
+    LOADED: "LOADED",
+    RELEASED: "RELEASED",
+    WAY_TO_SURAT: "WAY_TO_SURAT",
+    REC_SURAT: "REC_SURAT",
+    GRN: "GRN",
+    COMPLETED: "COMPLETED",
+    BREACH: "BREACH",
+    ALL: "ALL",
+    TEMPO: "TEMPO"
+} as const

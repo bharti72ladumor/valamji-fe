@@ -1,0 +1,178 @@
+<div class="page-content" [pageAccess]="{page: utilsService.enumForPage.ROLES, action: utilsService.enumForPage.VIEW_ROLE, view: true}">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>{{roleId ? 'Edit' : 'Add New'}} Role</h4>
+        </div>
+        <div class="page-title-right">
+            <button [routerLink]="'/users/user-management/roles'" class="btn btn-sm btn-icon btn-outline-white">
+                <i class="th th-close"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="card card-theme">
+            <div class="card-body">
+                <div class="row" [formGroup]="roleForm">
+                    <div class="col-md-4">
+                        <div class="row">
+
+                            <div class="col-md-12">
+                                <div class="form-group required form-group-inline-control">
+                                    <div class="form-label">Role Name</div>
+                                    <div class="form-control-wrapper">
+                                        <input [maxlength]="utilsService.validationService.MAX_50"
+                                            [(ngModel)]="roleObj.roleName" formControlName="name" type="text"
+                                            class="form-control" placeholder="Enter Name">
+                                        <div class="message error-message"
+                                            *ngIf="roleForm.controls['name'].hasError('required') &&  roleForm.controls['name'].touched">
+                                            {{utilsService.validationService.ROLE_NAME_REQ}}
+                                        </div>
+                                        <div class="message error-message"
+                                            *ngIf="!roleForm.controls['name'].hasError('required') && !roleForm.controls['name'].valid && roleForm.controls['name'].touched">
+                                            {{utilsService.validationService.ROLE_NAME_INVALID}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group theme-ngselect required form-group-inline-control">
+                                    <div class="form-label">Department</div>
+                                    <div class="form-control-wrapper">
+                                        <ng-select formControlName="dept" class="" placeholder="Select Department"
+                                            [multiple]="false" [clearable]="false" [items]="dropdown?.departments"
+                                            bindLabel="name" bindValue="id" [(ngModel)]="roleObj.idOfDepartment">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="roleForm.controls['dept'].hasError('required') &&  roleForm.controls['dept'].touched">
+                                            {{utilsService.validationService.DEPT_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group form-group-inline-control">
+                                    <div class="form-label">Description</div>
+                                    <div class="form-control-wrapper">
+                                        <textarea [maxlength]="utilsService.validationService.MAX_150"
+                                            [(ngModel)]="roleObj.description" formControlName="description"
+                                            class="form-control" placeholder="Enter description"></textarea>
+                                        <div class="message error-message"
+                                            *ngIf="!roleForm.controls['description'].hasError('required') && !roleForm.controls['description'].valid && roleForm.controls['description'].touched">
+                                            {{utilsService.validationService.DES_INVALID}}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group form-group-inline required">
+                                    <div class="form-label">Status</div>
+                                    <div class="switch-box">
+                                        <label htmlfor="switch" class="switch">
+                                            <input type="checkbox" id="switch" [(ngModel)]="roleObj.isActive"
+                                                formControlName="status">
+                                            <div class="slider round"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+
+                </div>
+
+                <div class="row row-gap-2">
+                    <div class="col-md-12">
+                        <div class="form-group form-group-inline justify-content-start gap-2 align-items-center mb-0">
+                            <div class="form-label text-bold mb-0">Module</div>
+                            <div class="checkbox checkbox-primary checkbox-small">
+                                <input (change)="toggleSelectAll()" [(ngModel)]="flagForSelectAll" type="checkbox"
+                                    id="tbl-checkbox1-all" class="material-inputs filled-in" />
+                                <label for="tbl-checkbox1-all">All Access</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" *ngFor="let item of allScreenData; index as i">
+                        <div class="card card-theme2 h-100">
+                            <div class="card-header">
+                                <div class="card-header-left">
+                                    <div class="card-header-title">
+                                        <h2>{{item.name}}</h2>
+                                    </div>
+                                </div>
+                                <div class="card-header-right ">
+                                    <div class="checkbox checkbox-primary checkbox-small m-0">
+                                        <input (change)="screenSelect(item)" type="checkbox" id="tbl-checkbox-{{i}}"
+                                            class="material-inputs filled-in" [(ngModel)]="item.isSelected" />
+                                        <label for="tbl-checkbox-{{i}}">All Access</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-row row">
+                                    <div class="card-col col-md-4"
+                                        *ngFor="let child of item.screenOperations; index as j">
+                                        <table class="table-theme table-hover table table-bordered ">
+                                            <thead class="border-less">
+                                                <tr>
+                                                    <th class="tbl-bg-grey">
+                                                        {{child.operation}}
+                                                    </th>
+                                                    <th class=" tbl-bg-grey tbl-checkbox">
+                                                        <div class="checkbox checkbox-primary checkbox-small ">
+                                                            <input [disabled]="child.isDisable" (change)="screenOperationSelect(item, child)"
+                                                                type="checkbox" id="tbl-checkbox1-{{i}}-{{j}}"
+                                                                class="material-inputs filled-in"
+                                                                [(ngModel)]="child.isSelected" />
+                                                            <label for="tbl-checkbox1-{{i}}-{{j}}"></label>
+                                                        </div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let subchild of child.privileges; index as k">
+                                                    <td class="tbl-description">
+                                                        <div [title]="subchild?.screenPrivName || ''">
+                                                            {{subchild?.screenPrivName}}
+                                                        </div>
+                                                    </td>
+                                                    <td class="tbl-checkbox">
+                                                        <div class="checkbox checkbox-primary checkbox-small">
+                                                            <input [disabled]="subchild.isDisable"
+                                                                (change)="screenPrivilegeSelect(item, child, subchild)"
+                                                                [(ngModel)]="subchild.isSelected" type="checkbox"
+                                                                id="tbl-checkbox2-{{i}}-{{j}}-{{k}}"
+                                                                class="material-inputs filled-in" />
+                                                            <label for="tbl-checkbox2-{{i}}-{{j}}-{{k}}"></label>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    <button (click)="onSaveRole()" type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{roleId ? 'Update' : 'Save'}}</button>
+                    <button (click)="utilsService.redirectTo('/users/user-management/roles')" type="button"
+                        class="btn btn-outline-white btn-icon-text btn-sm"><i
+                            class="th th-outline-close-circle"></i>Cancel</button>
+                </div>
+                <div class='bottombar-right'>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

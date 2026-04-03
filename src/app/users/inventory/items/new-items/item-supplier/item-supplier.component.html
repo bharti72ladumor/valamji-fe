@@ -1,0 +1,468 @@
+<div class="card card-theme card-forms">
+  <div class="card-body p-0">
+    <div class="row">
+      <div class="table-responsive mb-5 reg-associated-table" [formGroup]="regForm">
+        <table class="table-theme table-hover table table-bordered table-sticky" formArrayName="supplierList">
+          <thead class="border-less">
+            <tr>
+              <th>Supplier</th>
+              <th>Supplier SKU</th>
+              <th>Item Dimension</th>
+              <th>Item Weight</th>
+              <th>Item Dimension <br /> (With Box)</th>
+              <th>Item Weight <br /> (With Box)</th>
+              <th>Carton Dimension </th>
+              <th>Carton Weight </th>
+              <th>CBM</th>
+              <th>Qty/Carton</th>
+              <th>Price/Item <br /> (RMB)</th>
+              <th>Price/Carton <br /> (RMB)</th>
+              <th>Enter Tag</th>
+              <th *ngIf="isEdit">Color</th>
+              <th>Packing Type</th>
+              <th>English <br /> Comment</th>
+              <th>China <br /> Comment</th>
+              <th>Measurement <br /> Code </th>
+              <th class="text-center">Status</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="tbl-add-row" *ngFor="let contact of supplierList.controls; index as i" [formGroupName]="i"
+              [attr.id]="'item-' + i">
+              <td class="tbl-user tbl-form-group">
+                <div class="tbl-user-checkbox-srno">
+                  <div class="form-group theme-ngselect theme-ngselect-user-list form-border-less w-100"
+                    *ngIf="!associatedSupplier[i].id">
+                    <ng-select [appendTo]="'.theme-ngselect'" class="new-ng-width"
+                      [ngClass]="{'required': contact.get('supplierId').invalid && contact.get('supplierId').touched}"
+                      formControlName="supplierId" [(ngModel)]="associatedSupplier[i].supplierId"
+                      [items]="associatedSupplier[i].supplierDropdown" placeholder="Select Supplier"
+                      [searchFn]="customSearchFn" bindValue="id" [clearable]="false">
+                      <ng-template ng-label-tmp let-item="item">
+                        <div class="tbl-user">
+                          <div class="tbl-user-checkbox-srno">
+                            <div class="tbl-user-wrapper">
+                              <div class="tbl-user-image">
+                                {{item.displayName?.charAt(0).toUpperCase()}}
+                                <!-- <img [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : ''"
+                                  alt="valamji"> -->
+                              </div>
+                              <div class="tbl-user-text-action">
+                                <div class="tbl-user-text">
+                                  <p>{{ item.displayName }} </p>
+                                  <span>{{item.supplierShortCode}}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-template>
+                      <ng-template ng-option-tmp let-item="item">
+                        <div class="tbl-user">
+                          <div class="tbl-user-checkbox-srno">
+                            <div class="tbl-user-wrapper">
+                              <div class="tbl-user-image">
+                                <!-- <img [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : ''"
+                                  alt="valamji"> -->
+                                {{item.displayName?.charAt(0).toUpperCase()}}
+                              </div>
+                              <div class="tbl-user-text-action">
+                                <div class="tbl-user-text">
+                                  <p>{{ item.displayName }} </p>
+                                   <span>{{item.supplierShortCode}}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-template>
+                    </ng-select>
+                  </div>
+                  <div *ngIf="associatedSupplier[i].id">
+                    <div class="tbl-user-checkbox-srno">
+                      <div class="tbl-user-wrapper new-ng-width justify-content-space-between">
+                        <!-- <div class="tbl-user-image" *ngIf="associatedSupplier[i].formattedName">
+                          <img
+                            [src]="associatedSupplier[i].formattedName ? (utilsService.imgPath + associatedSupplier[i].formattedName) : ''"
+                            alt="valamji">
+                        </div> -->
+                        <div class="tbl-user-image">
+                          {{associatedSupplier[i].supplierName?.charAt(0).toUpperCase()}}
+                        </div>
+                        <div class="tbl-user-text-action">
+                          <div class="tbl-user-text">
+                            <p>{{ associatedSupplier[i].supplierName }} </p>
+                            <span>{{associatedSupplier[i].supplierShortCode}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm"
+                  [ngClass]="{'form-error': contact.get('supplierSku').invalid && contact.get('supplierSku').touched}">
+                  <input [(ngModel)]="associatedSupplier[i].supplierSku"
+                    [maxlength]="utilsService.validationService.MAX_30" formControlName="supplierSku" type="text"
+                    class="form-control">
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm">
+                  <div class="form-control-wrapper">
+                    <div class="input-group input-group-sm input-group-select tbl-input-group">
+                      <input [(ngModel)]="associatedSupplier[i].itemLength"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemLength').invalid && contact.get('itemLength').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemLength" type="text"
+                        class="form-control">
+                      <input [(ngModel)]="associatedSupplier[i].itemWidth"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemWidth').invalid && contact.get('itemWidth').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemWidth" type="text"
+                        class="form-control">
+                      <input [(ngModel)]="associatedSupplier[i].itemHeight"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemHeight').invalid && contact.get('itemHeight').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemHeight" type="text"
+                        class="form-control">
+                      <ng-select class="unit-width" placeholder="Unit" [multiple]="false" [clearable]="false"
+                        [appendTo]="'body'"
+                        [ngClass]="{'required': contact.get('itemDimUnitMaster').invalid && contact.get('itemDimUnitMaster').touched}"
+                        [items]="associatedSupplier[i].itemDimArr" bindLabel="shortCode" bindValue="id"
+                        formControlName="itemDimUnitMaster" [(ngModel)]="associatedSupplier[i].itemDimUnitMasterId">
+                        <ng-template ng-option-tmp let-item="item">
+                          <div [title]="item.shortCode">
+                            {{ item.shortCode }}
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm ">
+                  <div class="form-control-wrapper">
+                    <div class="input-group input-group-sm input-group-select tbl-input-group ">
+                      <input [(ngModel)]="associatedSupplier[i].itemWeight"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemWeight').invalid && contact.get('itemWeight').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemWeight" type="text"
+                        class="form-control">
+                      <ng-select [disableControl]="true"
+                        [ngClass]="{'required': contact.get('cartonWeightDim').invalid && contact.get('cartonWeightDim').touched}"
+                        class="unit-width unit-width-ng-no-arrow" placeholder="Unit" [multiple]="false"
+                        [clearable]="false" [appendTo]="'.input-group'" [items]="associatedSupplier[i].cartownWdropdown"
+                        bindLabel="shortCode" bindValue="id" formControlName="cartonWeightDim"
+                        [(ngModel)]="associatedSupplier[i].cartonWeightDim">
+                        <ng-template ng-option-tmp let-item="item">
+                          <div [title]="item.shortCode">
+                            {{ item.shortCode }}
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm">
+                  <div class="form-control-wrapper">
+                    <div class="input-group input-group-sm input-group-select tbl-input-group">
+                      <input [(ngModel)]="associatedSupplier[i].itemWithBoxLength"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemWithBoxLength').invalid && contact.get('itemWithBoxLength').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemWithBoxLength" type="text"
+                        class="form-control">
+                      <input [(ngModel)]="associatedSupplier[i].itemWithBoxWidth"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemWithBoxWidth').invalid && contact.get('itemWithBoxWidth').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemWithBoxWidth" type="text"
+                        class="form-control">
+                      <input [(ngModel)]="associatedSupplier[i].itemWithBoxHeight"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemWithBoxHeight').invalid && contact.get('itemWithBoxHeight').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemWithBoxHeight" type="text"
+                        class="form-control">
+                      <ng-select class="unit-width" placeholder="Unit" [multiple]="false" [clearable]="false"
+                        [appendTo]="'body'"
+                        [ngClass]="{'required': contact.get('itemWithBoxDimUnitMaster').invalid && contact.get('itemWithBoxDimUnitMaster').touched}"
+                        [items]="associatedSupplier[i].itemBoxDimArr" bindLabel="shortCode" bindValue="id"
+                        formControlName="itemWithBoxDimUnitMaster"
+                        [(ngModel)]="associatedSupplier[i].itemWithBoxDimUnitMasterId">
+                        <ng-template ng-option-tmp let-item="item">
+                          <div [title]="item.shortCode">
+                            {{ item.shortCode }}
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm ">
+                  <div class="form-control-wrapper">
+                    <div class="input-group input-group-sm input-group-select tbl-input-group ">
+                      <input [(ngModel)]="associatedSupplier[i].itemWithBoxWeight"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('itemWithBoxWeight').invalid && contact.get('itemWithBoxWeight').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="itemWithBoxWeight" type="text"
+                        class="form-control">
+                      <ng-select [disableControl]="true"
+                        [ngClass]="{'required': contact.get('cartonWeightDim').invalid && contact.get('cartonWeightDim').touched}"
+                        class="unit-width unit-width-ng-no-arrow" placeholder="Unit" [multiple]="false"
+                        [clearable]="false" [appendTo]="'.input-group'" [items]="associatedSupplier[i].cartownWdropdown"
+                        bindLabel="shortCode" bindValue="id" formControlName="cartonWeightDim"
+                        [(ngModel)]="associatedSupplier[i].cartonWeightDim">
+                        <ng-template ng-option-tmp let-item="item">
+                          <div [title]="item.shortCode">
+                            {{ item.shortCode }}
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm">
+                  <div class="form-control-wrapper">
+                    <div class="input-group input-group-sm input-group-select tbl-input-group">
+                      <input [(ngModel)]="associatedSupplier[i].cartonLength"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('cartonLength').invalid && contact.get('cartonLength').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="cartonLength" type="text"
+                        class="form-control" (input)="calculateCBM(associatedSupplier[i])">
+                      <input [(ngModel)]="associatedSupplier[i].cartonWidth"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('cartonWidth').invalid && contact.get('cartonWidth').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="cartonWidth" type="text"
+                        class="form-control" (input)="calculateCBM(associatedSupplier[i])">
+                      <input [(ngModel)]="associatedSupplier[i].cartonHeight"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('cartonHeight').invalid && contact.get('cartonHeight').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="cartonHeight" type="text"
+                        class="form-control" (input)="calculateCBM(associatedSupplier[i])">
+                      <ng-select class="unit-width" placeholder="Unit" [multiple]="false" [clearable]="false"
+                        [appendTo]="'body'"
+                        [ngClass]="{'required': contact.get('unitId').invalid && contact.get('unitId').touched}"
+                        [items]="associatedSupplier[i].unitDropdown" bindLabel="shortCode" bindValue="id"
+                        formControlName="unitId" [(ngModel)]="associatedSupplier[i].unitId"
+                        (change)="calculateCBM(associatedSupplier[i])">
+                        <ng-template ng-option-tmp let-item="item">
+                          <div [title]="item.shortCode">
+                            {{ item.shortCode }}
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm ">
+                  <div class="form-control-wrapper">
+                    <div class="input-group input-group-sm input-group-select tbl-input-group ">
+                      <input [(ngModel)]="associatedSupplier[i].cartonWeight"
+                        [maxlength]="utilsService.validationService.MAX_10"
+                        [ngClass]="{'required': contact.get('cartonWeight').invalid && contact.get('cartonWeight').touched}"
+                        mask="separator.3" thousandSeparator="" formControlName="cartonWeight" type="text"
+                        class="form-control">
+                      <ng-select [disableControl]="true"
+                        [ngClass]="{'required': contact.get('cartonWeightDim').invalid && contact.get('cartonWeightDim').touched}"
+                        class="unit-width unit-width-ng-no-arrow" placeholder="Unit" [multiple]="false"
+                        [clearable]="false" [appendTo]="'.input-group'" [items]="associatedSupplier[i].cartownWdropdown"
+                        bindLabel="shortCode" bindValue="id" formControlName="cartonWeightDim"
+                        [(ngModel)]="associatedSupplier[i].cartonWeightDim">
+                        <ng-template ng-option-tmp let-item="item">
+                          <div [title]="item.shortCode">
+                            {{ item.shortCode }}
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm form-group-100">
+                  <input [(ngModel)]="associatedSupplier[i].cbm" [maxlength]="utilsService.validationService.MAX_10"
+                    mask="separator.5" thousandSeparator="" formControlName="cbm" type="text" class="form-control">
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm"
+                  [ngClass]="{'form-error': contact.get('cartonQuantity').invalid && contact.get('cartonQuantity').touched}">
+                  <input (input)="onChangeTagQty(associatedSupplier[i], i)"
+                    [(ngModel)]="associatedSupplier[i].cartonQuantity"
+                    [maxlength]="utilsService.validationService.MAX_10" mask="separator.0" thousandSeparator=""
+                    formControlName="cartonQuantity" type="text" class="form-control">
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm"
+                  [ngClass]="{'form-error': contact.get('pricePerItem').invalid && contact.get('pricePerItem').touched}">
+                  <input [(ngModel)]="associatedSupplier[i].pricePerItem"
+                    [maxlength]="utilsService.validationService.MAX_10" mask="separator.4" thousandSeparator=""
+                    formControlName="pricePerItem" type="text" class="form-control">
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm"
+                  [ngClass]="{'form-error': contact.get('pricePerCarton').invalid && contact.get('pricePerCarton').touched}">
+                  <input [(ngModel)]="associatedSupplier[i].pricePerCarton"
+                    [maxlength]="utilsService.validationService.MAX_10" mask="separator.2" thousandSeparator=""
+                    formControlName="pricePerCarton" type="text" class="form-control">
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm"
+                  [ngClass]="{'form-error': contact.get('tag').invalid && contact.get('tag').touched}">
+                  <input (input)="onChangeTagQty(associatedSupplier[i], i)" [(ngModel)]="associatedSupplier[i].tag"
+                    [maxlength]="utilsService.validationService.MAX_30" formControlName="tag" type="text"
+                    class="form-control">
+                </div>
+              </td>
+              <td class="tbl-form-group" *ngIf="isEdit">
+                <div class="form-group theme-ngselect form-border-less">
+                  <ng-select class="" placeholder="Select Color" [clearable]="false" [closeOnSelect]="false"
+                    [ngClass]="{'required': contact.get('colorIds').invalid && contact.get('colorIds').touched}"
+                    [items]="associatedSupplier[i].suppColor" [multiple]="true" bindLabel="colorMasterName"
+                    bindValue="id" [clearSearchOnAdd]="true"
+                    (clear)="preventRemovalColor($event, associatedSupplier[i])"
+                    [(ngModel)]="associatedSupplier[i].colorIds" formControlName="colorIds"
+                    [appendTo]="'.theme-ngselect'">
+                  </ng-select>
+                </div>
+              </td>
+              <td class="tbl-form-group">
+                <div class="form-group theme-ngselect form-border-less">
+                  <ng-select class="" placeholder="Select" [clearable]="false" [closeOnSelect]="false"
+                    [ngClass]="{'required': contact.get('packingTypeIds').invalid && contact.get('packingTypeIds').touched}"
+                    [items]="associatedSupplier[i].packingTypes" [multiple]="true" bindLabel="label" bindValue="value"
+                    [clearSearchOnAdd]="true" [(ngModel)]="associatedSupplier[i].packingTypeIds"
+                    formControlName="packingTypeIds" [appendTo]="'.theme-ngselect'">
+                  </ng-select>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm form-group-200 eng-china-comment"
+                  [ngClass]="{'form-error': contact.get('englishComment').invalid && contact.get('englishComment').touched}">
+                  <textarea autosize [minRows]="2" [maxRows]="7" [(ngModel)]="associatedSupplier[i].englishComment"
+                    [maxlength]="utilsService.validationService.MAX_100" formControlName="englishComment" type="text"
+                    class="form-control"></textarea>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm form-group-200 eng-china-comment"
+                  [ngClass]="{'form-error': contact.get('chinaComment').invalid && contact.get('chinaComment').touched}">
+                  <textarea autosize [minRows]="2" [maxRows]="7" [(ngModel)]="associatedSupplier[i].chinaComment"
+                    [maxlength]="utilsService.validationService.MAX_100" formControlName="chinaComment" type="text"
+                    class="form-control"></textarea>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm new-ng-width"
+                  [ngClass]="{'form-error': contact.get('measurementCode').invalid && contact.get('measurementCode').touched}">
+                  <input [(ngModel)]="associatedSupplier[i].measurementCode"
+                    [maxlength]="utilsService.validationService.MAX_100" formControlName="measurementCode" type="text"
+                    class="form-control">
+                </div>
+              </td>
+              <td class="tbl-switch">
+                <div class="switch-box">
+                  <label class="switch" htmlFor="switch-{{i}}">
+                    <input type="checkbox" id='switch-{{i}}' [(ngModel)]="associatedSupplier[i].isActive"
+                      formControlName="isActive" />
+                    <div class="slider round"></div>
+                  </label>
+                </div>
+              </td>
+              <td class="tbl-action">
+                <div class="tbl-action-group">
+                  <button (click)="imgs.click()" class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Upload"
+                    placement="bottom" container="body" triggers="hover">
+                    <i class="bi bi-upload"></i>
+                  </button>
+                  <input #imgs type="file" (change)="onSelectImages($event, i);imgs.value=''" accept="image/*" hidden
+                    [multiple]="true">
+                  <button [disabled]="associatedSupplier[i].isDeleteFlag" (click)="openDeleteModal(associatedSupplier[i], deleteItemSupplier, i)" class="btn btn-xs btn-light-danger btn-icon"
+                    ngbTooltip="Remove Supplier" placement="left" container="body" triggers="hover">
+                    <i class="th th-outline-trash"></i>
+                  </button>
+                  <app-attachment-download-dropdown
+                    (openRemoveImageItemModal)="openRemoveImageSuppModal($event.index, $event.childIndex, deleteSupplierImage)"
+                    [fileList]="associatedSupplier[i].images" [local]="true" [selectedIndex]="i" />
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="tbl-add-new">
+              <td colspan="100">
+                <button (click)="addSupplier.emit()" class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                    class="th-bold-add-circle"></i>
+                  Add New Row
+                </button>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #deleteItemSupplier let-modal>
+  <div class="modal-theme modal-confirmation modal-reject">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to remove selected Supplier.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+          <button (click)="removeSupplier(modal)" type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>Remove</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #deleteSupplierImage let-modal>
+  <div class="modal-theme modal-confirmation modal-reject">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Remove Selected Image from the Supplier.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+          <button (click)="removeImageItem(modal)" type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>Remove</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

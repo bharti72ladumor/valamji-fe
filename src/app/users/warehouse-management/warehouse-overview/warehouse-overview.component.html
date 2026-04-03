@@ -1,0 +1,200 @@
+<div class="card card-theme ">
+  <div class="card-body pt-0">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card card-theme4">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-title">
+                <h2>Warehouse Details</h2>
+              </div>
+            </div>
+            <div class="card-header-right"></div>
+          </div>
+          <div class="card-body">
+            <ul class="inline-list">
+              <li>
+                <label>Warehouse Code</label>
+                <span class="text-primary">{{warehouseDetails?.warehouseCode ? warehouseDetails?.warehouseCode :
+                  '-'}}</span>
+              </li>
+              <li>
+                <label>Number of Aisle</label>
+                <span>{{warehouseDetails?.numberOfAisles ? warehouseDetails?.numberOfAisles : 0}}</span>
+              </li>
+              <li>
+                <label>Number of Racks</label>
+                <span>{{warehouseDetails?.numberOfRacks ? warehouseDetails?.numberOfRacks : 0}}</span>
+              </li>
+              <li>
+                <label>Email</label>
+                <span>{{warehouseDetails?.warehouseEmail ? warehouseDetails?.warehouseEmail : '-'}}</span>
+              </li>
+              <li>
+                <label>Mobile No</label>
+                <span>{{warehouseDetails?.warehouseMobileNo ? warehouseDetails?.warehouseMobileNo : '-'}}</span>
+              </li>
+              <li>
+                <label>State</label>
+                <span>{{warehouseDetails?.stateName ? warehouseDetails?.stateName : '-'}}</span>
+              </li>
+              <li>
+                <label>City</label>
+                <span>{{warehouseDetails?.cityName ? warehouseDetails?.cityName : '-'}}</span>
+              </li>
+              <li>
+                <label>Address</label>
+                <span>{{warehouseDetails?.warehouseAddress ? warehouseDetails?.warehouseAddress : '-'}}</span>
+              </li>
+            </ul>
+
+            <div class="card-bg-image">
+              <img src="assets/images/card-bg-image1.svg" alt="Valamji">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card card-theme4">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-title">
+                <h2>Manager Datails</h2>
+              </div>
+            </div>
+            <div class="card-header-right"></div>
+          </div>
+          <div class="card-body">
+            <ul class="inline-list">
+              <li>
+                <label>Manager Name</label>
+                <span class="text-primary">{{managerDetails?.name ? managerDetails?.name : '-'}}</span>
+              </li>
+              <li>
+                <label>Email</label>
+                <span>{{managerDetails?.email ? managerDetails?.email : '-'}}</span>
+              </li>
+              <li>
+                <label>Mobile No</label>
+                <span>{{managerDetails?.mobileNo ? managerDetails?.mobileNo : '-'}}</span>
+              </li>
+              <li>
+                <label>PAN Number</label>
+                <span>{{managerDetails?.panNo ? managerDetails?.panNo : '-'}}</span>
+              </li>
+              <li>
+                <label>Aadhaar No</label>
+                <span>{{managerDetails?.aadharNo ? managerDetails?.aadharNo : '-'}}</span>
+              </li>
+              <li>
+                <label>State</label>
+                <span>{{managerDetails?.stateName ? managerDetails?.stateName : '-'}}</span>
+              </li>
+              <li>
+                <label>City</label>
+                <span>{{managerDetails?.cityName ? managerDetails?.cityName : '-'}}</span>
+              </li>
+              <li>
+                <label>Address</label>
+                <span>{{managerDetails?.address ? managerDetails?.address : '-'}}</span>
+              </li>
+            </ul>
+            <div class="card-bg-image">
+              <img src="assets/images/card-bg-image2.svg" alt="Valamji">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="card card-theme4 mt-4">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-title">
+                <h2>Warehouse Employees ({{warehouseEmp ? warehouseEmp?.length : 0}})</h2>
+              </div>
+            </div>
+            <div class="card-header-right">
+              <!-- <a class="text-link text-link-sm text-black"> <i class="bi bi-download text-primary"></i> Export</a> -->
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-theme table-hover">
+                <thead>
+                  <tr>
+                    <th class="">
+                      <div class="d-flex align-items-center gap-2">
+                        <!-- 
+                        <div class="checkbox checkbox-primary checkbox-small">
+                          <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in">
+                          <label for="tbl-checkbox"></label>
+                        </div> -->
+                        Name
+                      </div>
+                    </th>
+                    <th>Role</th>
+                    <th>Mobile No</th>
+                    <th class="tbl-full-address">Address</th>
+                    <th>PAN No</th>
+                    <th>Aadhaar No</th>
+                    <th class="text-center" [pageAccess]="{page: utilsService.enumForPage.WAREHOUSE, action: utilsService.enumForPage.REMOVE_WAREHOUSE_EMP}">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of warehouseEmp; index as i">
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <!-- <div class="checkbox checkbox-primary checkbox-small">
+                          <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in">
+                          <label for="tbl-checkbox2"></label>
+                        </div> -->
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image">
+                            <img
+                              [src]="item.profileUrl ? (utilsService.imgPath + item.profileUrl) : 'assets/images/avatar-default.svg'"
+                              alt="valamji">
+                          </div>
+
+                          <div class="tbl-user-text">
+                            <p>{{item.name}}</p>
+                            <span>{{item.email}}</span>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </td>
+                    <td>{{item.roleName}}</td>
+                    <td>{{item.mobileNo}}</td>
+                    <td class="tbl-description" [ngbTooltip]="item.address" placement="bottom" container="body" triggers="hover">
+                      <div>{{item.address ? item.address : '-'}}</div>
+                    </td>
+                    <td>{{item.panNo ? (item.panNo | asterick: 6) : '-'}}</td>
+                    <td>{{item.aadharNo ? (item.aadharNo | asterick: 8): '-'}}</td>
+                    <td class="tbl-action"
+                      [pageAccess]="{page: utilsService.enumForPage.WAREHOUSE, action: utilsService.enumForPage.REMOVE_WAREHOUSE_EMP}">
+                      <div class="tbl-action-group">
+                        <button ngbTooltip="Remove" placement="left" container="body" triggers="hover"
+                          class="btn btn-xs btn-light-danger btn-icon" (click)="openEmpDel(item)">
+                          <i class="th th-outline-close-circle"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(warehouseEmp)">
+                    <td colspan="20" class="text-center">
+                      <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- <app-pagination (pagesizeData)="addPageSizeData($event)" (pageNumber)="pageNumber($event)" [smallTable]="true"
+                [page]="warehouseEmpPage?.pageNo" [pageSize]="warehouseEmpPage?.pageSize" [totalData]="warehouseEmpPage?.totalData">
+              </app-pagination> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="page-content page-content-with-tabs">
+    <div class="page-title-wrapper page-title-with-tab">
+        <div class="page-title-left">
+            <h4>Stock Warehouse Transfer</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-primary btn-icon-text"
+                [routerLink]="['/users/inventory/stock-warehouse-transfer/swt-new-requested-by-self']">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button (click)="swtService.onRefresh()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+                triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class='nav-tabs-outer nav-new nav-tabs-style2'>
+            <ul ngbNav #nav="ngbNav" class="nav-tabs" [destroyOnHide]="true" [activeId]="swtService.selectedTab()"
+                (activeIdChange)="swtService.onChangeTab($event)">
+                <li [ngbNavItem]="swtService.enumForTab.REQUESTED_BY_SELF">
+                    <button ngbNavLink class="nav-link" type="button">
+                        <i class="th th-outline-image"></i>Requested By Self
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-swt-requested-by-self />
+                    </ng-template>
+                </li>
+                <li [ngbNavItem]="swtService.enumForTab.REQUESTED_TO_US">
+                    <button ngbNavLink class="nav-link" type="button">
+                        <i class="th th-outline-image"></i>Requested to Us
+                    </button>
+                    <ng-template ngbNavContent>
+                        <app-swt-requested-by-us />
+                    </ng-template>
+                </li>
+            </ul>
+            <div [ngbNavOutlet]="nav" class="tab-content pt-0"></div>
+        </div>
+    </div>
+</div>

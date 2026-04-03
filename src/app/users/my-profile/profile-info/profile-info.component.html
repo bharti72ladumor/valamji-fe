@@ -1,0 +1,128 @@
+<div class="card card-theme card-forms">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6">
+
+
+        <div class="card card-theme3 card-forms overflow-visible">
+          <div class="card-body">
+            <div class="profile-upload mb-3">
+              <div class="profile-image">
+                <img src="/assets/images/avatar.jpg" alt="Valamji">
+              </div>
+              <div class="profile-text">
+                <h6>Alpeshbhai Patel</h6>
+                <button class="btn btn-fileupload btn-light-primary btn-sm w-100 ">
+                  <i class="bi bi-upload"></i> Change Profile
+                  <input type="file" ref="{imageRef}" accept="image/x-png,image/jpeg,image/jpg"></button>
+              </div>
+            </div>
+
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group required">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" placeholder="Enter Full Name" class="form-control">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group required">
+                  <label class="form-label ">User Name</label>
+                  <input type="text" placeholder="Enter User Name" class="form-control">
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group required">
+                  <div  class="form-label">Phone</div>
+                    <div  class="input-group">
+                      <button  type="button" data-bs-toggle="dropdown" aria-expanded="false" class="btn dropdown-toggle dropdown-toggle-split"> +91<span  class="visually-hidden">Toggle Dropdown</span></button>
+                      <ul  class="dropdown-menu" >
+                          <li ><a  href="#" class="dropdown-item">+2</a></li>
+                          <li ><a  href="#" class="dropdown-item">+99</a></li>
+                          <li ><a  href="#" class="dropdown-item">+7</a></li>
+                          <li >
+                            <hr class="dropdown-divider">
+                          </li>
+                          <li ><a href="#" class="dropdown-item">Separated link</a></li>
+                      </ul>
+                      <input  type="text" aria-label="Text input with segmented dropdown button" placeholder="Enter number" class="form-control">
+                    </div>
+                  
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" placeholder="Enter Email" class="form-control">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group theme-ngselect">
+                  <label class="form-label">Branch</label>
+                      <ng-select class="" placeholder="Select" [multiple]="false" [clearable]="false" [items]="Option"
+                        bindLabel="name" bindValue="id" [(ngModel)]="selectedOption" disabled="">
+                      </ng-select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group theme-ngselect">
+                  <label class="form-label">Warehouse</label>
+                      <ng-select class="" placeholder="Select" [multiple]="false" [clearable]="false" [items]="Option"
+                        bindLabel="name" bindValue="id" [(ngModel)]="selectedOption" disabled="">
+                      </ng-select>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group theme-ngselect">
+                  <label class="form-label">Role</label>
+                      <ng-select class="" placeholder="Select" [multiple]="false" [clearable]="false" [items]="Option"
+                        bindLabel="name" bindValue="id" [(ngModel)]="selectedOption" disabled="">
+                      </ng-select>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="form-label">Address Line</label>
+                  <input type="text" placeholder="Enter Address" class="form-control">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group theme-ngselect">
+                  <label class="form-label">State</label>
+                  <ng-select class="" placeholder="Select" [multiple]="false" [clearable]="false" [items]="Option"
+                  bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                </ng-select>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group theme-ngselect">
+                  <label class="form-label">City</label>
+                  <ng-select class="" placeholder="Select" [multiple]="false" [clearable]="false" [items]="Option"
+                  bindLabel="name" bindValue="id" [(ngModel)]="selectedOption" >
+                </ng-select>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-label">Zip Code</label>
+                  <input type="text" placeholder="Enter Zip Code" class="form-control">
+
+                </div>
+              </div>
+
+              <div class="button-group mt-3">
+                <button class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>  Save</button>
+                <button class="btn btn-outline-white btn-icon-text"> <i class="th th-outline-close-circle"></i>  Cancel</button>
+              </div>
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

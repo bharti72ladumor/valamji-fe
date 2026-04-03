@@ -1,0 +1,121 @@
+.paginationbox {
+    &.pagination-fixed {
+        z-index: 9;
+        position: fixed;
+        left: 250px;
+        right: 0;
+        bottom: 0;
+    }
+}
+
+[data-layout=vertical][data-sidebar-size=md] .paginationbox.pagination-fixed {
+    left: 250px;
+}
+
+[data-layout=vertical][data-sidebar-size=sm] .paginationbox.pagination-fixed {
+    left: 70px;
+}
+
+.pagination-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #EDF9FF;
+    padding: 6px 10px;
+
+    .pagination-left {
+        p {
+            font-size: 13px;
+            color: #292D32;
+        }
+    }
+
+    .pagination-right {
+
+        display: flex;
+        flex-direction: row;
+
+
+        ul {
+            display: flex;
+            flex-direction: row;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+
+            li {
+                .btn {
+                    margin: 0 4px;
+                    min-width: 26px;
+                    height: 26px;
+                    border-radius: 4px;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                }
+
+                &.previous,
+                &.next {
+                    .btn {
+                        border: 1px solid #E6EAEE;
+                        background-color: $white_color;
+                        color: #292D32;
+
+                        &:hover {
+                            border: 1px solid $primary_color;
+                            background-color: $primary_color;
+                            color: $white_color;
+                        }
+                    }
+                }
+
+                &.number {
+                    .btn {
+                        background-color: transparent;
+                        color: #292D32;
+                        border: 1px solid transparent;
+                        font-weight: 500;
+
+                        &:hover {
+                            color: $primary_color;
+                        }
+                    }
+                }
+
+                &.active {
+                    .btn {
+                        background-color: $primary_color;
+                        color: $white_color;
+                    
+
+                        &:hover {
+                            background-color: $primary_color;
+                            color: $white_color;
+                        }
+                    }
+                }
+
+                &.disabled {
+                    .btn {
+                        opacity: 0.65;
+                        pointer-events: none;
+                    }
+                }
+            }
+        }
+
+        .form-group {
+            min-width: 80px;
+
+            &.theme-ngselect{
+                .ng-select-container{
+                    height: 26px;
+                    min-height: 26px;
+                }
+            }
+        }
+    }
+}

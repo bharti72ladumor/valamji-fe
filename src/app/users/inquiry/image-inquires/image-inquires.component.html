@@ -1,0 +1,178 @@
+@let s = inquiryService;
+<div class="card card-theme">
+  <div class="card-body p-0">
+    <div class="row m-0">
+      <div class="col-md-8">
+        <div class="card card-theme">
+          <div class="card-body p-0">
+            <div class="page-filters">
+              <div class="page-filters-left">
+                <div class="form-group form-group-sm filter-search mb-0">
+                  <div class="form-group-icon-start">
+                    <i class="th th-outline-search-normal-1 icon-broder "></i>
+                    <input type="text" class="form-control" placeholder="Search" [ngModel]="s.paginationRequest.get().searchText" (change)="s.onChangeFilterImageInq($event, 'search', false)">
+                  </div>
+                </div>
+                <div class="form-group form-group-sm date-range-filter">
+                  <div class="form-group-icon-end">
+                    @if(s.paginationRequest.get().dateRange) {
+                        <i class="th-bold-close-circle cursor-pointer" (click)="s.onClearDateOnly()"></i>
+                    }   @else {
+                        <i (click)="open()" class="th th-outline-calendar ngx-daterangepicker-action"></i>
+                    }
+                    <input #pickerDirective class="form-control" type="text" ngxDaterangepickerMd readonly
+                      [ngModel]="s.paginationRequest.get().dateRange" (ngModelChange)="s.onChangeFilterImageInq($event, 'date', false)"
+                      [showCustomRangeLabel]="true" [alwaysShowCalendars]="true" [ranges]="s.utilsService.ranges"
+                      [linkedCalendars]="false" [showClearButton]="false" placeholder="Image Inquiry Date" [autoApply]="true"
+                      [showRangeLabelOnInput]="true" startKey="start" endKey="end">
+                  </div>
+                </div>
+                <button (click)="s.onClear()" class="btn btn-link btn-sm">Clear</button>
+
+              </div>
+              <div class="page-filters-right">
+
+              </div>
+            </div>
+
+
+            <div class="item-grid-view" [ngClass]="{'image-inquiry-scroll': !s.emptyInquiryImageData()}">
+              <div class="row">
+                @for(item of s.imageInquiryTabData.get(); track item.id; let i = $index) {
+                  <div class="col-md-4">
+                    <div class="product-card card m-0 mb-3">
+                      <div class="card-image">
+                        <div class="product-checkbox checkbox checkbox-primary checkbox-small">
+                          <input (ngModelChange)="s.onSelectImage(i, $event)" [ngModel]="item.isSelected" type="checkbox"
+                            id="checkbox2-grid-{{i}}" class="material-inputs filled-in">
+                          <label for="checkbox2-grid-{{i}}"></label>
+                        </div>
+                        <ngx-slick-carousel class="carousel inquire-card-slider " #slickModal="slick-carousel"
+                          [config]="inquireCardImageSlider">
+                          @for(doc of item.images; track doc.id; let j = $index) {
+                          <div ngxSlickItem class="inquire-card-item">
+                            <div class="card-image">
+                              <img [src]="s.utilsService.imgPath + doc.formattedName" alt="valamji">
+                            </div>
+                          </div>
+                          }
+                        </ngx-slick-carousel>
+                      </div>
+                      <div class="card-body">
+                        <div class="title mb-0">
+                          <h6>{{item.otherData.customerName}}</h6>
+                          <p>{{item.otherData.phone}}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                } @empty {
+                  <app-no-record />
+                }
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="page-title-wrapper page-title-with-tab px-0" style="padding-bottom: 10px;">
+          <div class="page-title-left">
+            <h4>Mapped Images</h4>
+          </div>
+          <div class="page-title-right">
+            <div class="form-group form-group-sm filter-search mb-0">
+              <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input [ngModel]="s.paginationRequest.get().searchText" type="text" class="form-control" placeholder="Search"
+                  (change)="s.onChangeFilter($event, 'search', false)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-inquiry-scroll">
+          <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered tbl-collapse">
+              <thead class="border-less">
+                <tr>
+                  <th>Temp Items</th>
+                  <th class="text-center" [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.LINK_INQUIRY}">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for(item of s.mappedImagesTabData.get(); track item.id; let i = $index) {
+                  <tr>
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image" *ngIf="item.markAsDefaultImage">
+                            <img [src]="item.markAsDefaultImage ? (s.utilsService.imgPath + item.markAsDefaultImage) : ''" alt="valamji" loading="lazy">
+                          </div>
+                          <div class="tbl-user-image" *ngIf="!item.markAsDefaultImage">
+                            {{ item.displayName.charAt(0).toUpperCase() }}
+                          </div>
+                          <div class="tbl-user-text">
+                            <p>{{item.displayName}}</p>
+                            <span *ngIf="item.skuId">#{{item.skuId}}</span>
+                            <span *ngIf="item.dummySKUId">Temp. #{{item.dummySKUId}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center" [pageAccess]="{page: s.utilsService.enumForPage.INQUIRY, action: s.utilsService.enumForPage.LINK_INQUIRY}">
+                      <button [disabled]="s.checkIfAnySelected()" (click)="s.openLinkInquiryModal(item, linkInqWarningModal)"
+                        class="btn btn-outline-white m-auto">Link Inquiry</button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="20" class="text-center">
+                      <span class="truncate">{{s.utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="paginationbox">
+          <app-pagination (pagesizeData)="s.addPageSizeData($event)" (pageNumber)="s.pageNumber($event)"
+            [page]="s.paginationRequest.get().pageNo" [pageSize]="s.paginationRequest.get().pageSize"
+            [totalData]="s.paginationRequest.get().totalData">
+          </app-pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LINK INQUIRY WARNING MODAL -->
+<ng-template #linkInqWarningModal let-modal>
+  <div class="modal-theme modal-confirmation modal-warning-two">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-outline-info-circle"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>Do you want link images to this item? </p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+          <button (click)="s.onLinkInquiry(modal)" type="button" class="btn btn-primary btn-icon-text"> <i
+              class="th th-outline-tick-circle"></i>Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

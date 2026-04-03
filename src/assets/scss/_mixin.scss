@@ -1,0 +1,47 @@
+@mixin selection {
+    ::-moz-selection {
+        @content;
+    }
+
+    ::selection {
+        @content;
+    }
+}
+
+@mixin flexCenter ($direction, $wrap) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: $direction;
+    flex-wrap: $wrap;
+}
+
+@mixin flexStart ($direction, $wrap) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: start;
+    flex-direction: $direction;
+    flex-wrap: $wrap;
+}
+
+@mixin flexEnd ($direction, $wrap) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: end;
+    flex-direction: $direction;
+    flex-wrap: $wrap;
+}
+
+@mixin flexBetween($align, $direction, $wrap) {
+    display: flex;
+    align-items: $align;
+    justify-content: space-between;
+    flex-direction: $direction;
+    flex-wrap: $wrap;
+}
+
+@mixin liststyleType {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}

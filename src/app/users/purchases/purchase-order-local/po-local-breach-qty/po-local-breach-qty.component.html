@@ -1,0 +1,581 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="text" class="form-control" placeholder="Search by item Name / SKU">
+      </div>
+    </div>
+    <div class="form-group form-group-sm">
+      <div class="form-group-icon-end">
+        <i class="th th-outline-calendar"></i>
+        <input type="text" class="form-control" placeholder="Select Date">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <ng-select placeholder="Breach Type" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+        bindValue="id" [(ngModel)]="selectedDemo1">
+      </ng-select>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="accordion accordion-group accordion-parent" id="accordionBreachQty">
+      <div class="accordion-item accordion-parent-item">
+        <h2 class="accordion-header accordion-parent-header" id="accordionBreachQty_headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionBreachQty_CollapseOne" aria-expanded="true"
+            aria-controls="accordionBreachQty_CollapseOne">
+            <div class="accordion-header-left">
+              <ul class="accordion-header-item">
+                <li>Valamji</li>
+              </ul>
+            </div>
+            <div class="accordion-header-right">
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-shopping-cart"></i></button>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionBreachQty_CollapseOne" class="accordion-collapse collapse show"
+          aria-labelledby="accordionBreachQty_headingOne" data-bs-parent="#accordionBreachQty">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="accordion accordion-group " id="accordionDoubleNormal">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_HeadingOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_CollapseOne" aria-expanded="true"
+                    aria-controls="accordionDoubleNormal_CollapseOne">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item">
+                        <li>Supplier Name: Nilishbhai</li>
+                        <li>Mobile No +91 98985 985452</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                        container="body" triggers="hover"><i class="th th-outline-shopping-cart"></i></button>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_CollapseOne" class="accordion-collapse collapse show"
+                  aria-labelledby="accordionDoubleNormal_HeadingOne" data-bs-parent="#accordionDoubleNormal">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme  table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th class="d-flex align-items-center gap-2">Item Details</th>
+                            <th>Pur- Breach</th>
+                            <th>Stock on Hand</th>
+                            <th>Deficit</th>
+                            <th>Location</th>
+                            <th>Received</th>
+                            <th>Loaded</th>
+                            <th>Container No</th>
+                            <th>Released</th>
+                            <th>Way to surat</th>
+                            <th>Rec Surat</th>
+                            <th>GRN</th>
+                            <th>Breach Type</th>
+                            <th class="text-center">Action</th>
+                          </tr>
+                        </thead>
+                        <ng-container *ngFor="let item of [1,2,3,4,5]">
+                          <tfoot>
+                            <tr>
+                              <th>Total</th>
+                              <th>-</th>
+                              <th>700</th>
+                              <th>-200</th>
+                              <th>-</th>
+                              <th>3600</th>
+                              <th>1000</th>
+                              <th>-</th>
+                              <th>1000</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>-</th>
+                              <th>-</th>
+                            </tr>
+                          </tfoot>
+                          <tbody>
+                            <tr>
+                              <td rowspan="100" class="tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                  <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in" />
+                                    <label for="tbl-checkbox2"></label>
+                                  </div>
+                                  <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-image">
+                                      <img src="assets/images/avatar.jpg" alt="valamji">
+                                    </div>
+                                    <div class="tbl-user-text-action">
+                                      <div class="tbl-user-text">
+                                        <p>Ink Pen</p>
+                                        <span>SKU #58545854585</span>
+                                      </div>
+
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td rowspan="100">
+                                <p class="mb-0">Level 1 : <b>4500</b></p>
+                                <p class="mb-0">Level 2: <b>100</b></p>
+                                <p class="mb-0">Level 3: <b>50</b></p>
+                              </td>
+                              <td rowspan="100">700</td>
+                              <td rowspan="100" class="text-danger">-200</td>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td rowspan="100" class="text-primary fw-600">TYPE II</td>
+                              <td rowspan="100" class="tbl-action">
+                                <div class="tbl-action-group">
+                                  <button class="btn btn-xs btn-primary btn-icon-text">
+                                    <i class="th th-outline-add-circle"></i>Create PO
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                            </tr>
+                          </tbody>
+                        </ng-container>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_HeadingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_CollapseTwo" aria-expanded="false"
+                    aria-controls="accordionDoubleNormal_CollapseTwo">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item">
+                        <li>Supplier Name: Nilishbhai</li>
+                        <li>Mobile No +91 98985 985452</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                        container="body" triggers="hover"><i class="th th-outline-shopping-cart"></i></button>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_CollapseTwo" class="accordion-collapse collapse"
+                  aria-labelledby="accordionDoubleNormal_HeadingTwo" data-bs-parent="#accordionDoubleNormal">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme  table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th class="d-flex align-items-center gap-2">Item Details</th>
+                            <th>Pur- Breach</th>
+                            <th>Stock on Hand</th>
+                            <th>Deficit</th>
+                            <th>Location</th>
+                            <th>Received</th>
+                            <th>Loaded</th>
+                            <th>Container No</th>
+                            <th>Released</th>
+                            <th>Way to surat</th>
+                            <th>Rec Surat</th>
+                            <th>GRN</th>
+                            <th>Breach Type</th>
+                            <th class="text-center">Action</th>
+                          </tr>
+                        </thead>
+                        <ng-container *ngFor="let item of [1,2,3,4,5]">
+                          <tfoot>
+                            <tr>
+                              <th>Total</th>
+                              <th>-</th>
+                              <th>700</th>
+                              <th>-200</th>
+                              <th>-</th>
+                              <th>3600</th>
+                              <th>1000</th>
+                              <th>-</th>
+                              <th>1000</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>-</th>
+                              <th>-</th>
+                            </tr>
+                          </tfoot>
+                          <tbody>
+                            <tr>
+                              <td rowspan="100" class="tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                  <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in" />
+                                    <label for="tbl-checkbox2"></label>
+                                  </div>
+                                  <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-image">
+                                      <img src="assets/images/avatar.jpg" alt="valamji">
+                                    </div>
+                                    <div class="tbl-user-text-action">
+                                      <div class="tbl-user-text">
+                                        <p>Ink Pen</p>
+                                        <span>SKU #58545854585</span>
+                                      </div>
+
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td rowspan="100">
+                                <p class="mb-0">Level 1 : <b>4500</b></p>
+                                <p class="mb-0">Level 2: <b>100</b></p>
+                                <p class="mb-0">Level 3: <b>50</b></p>
+                              </td>
+                              <td rowspan="100">700</td>
+                              <td rowspan="100" class="text-danger">-200</td>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td rowspan="100" class="text-primary fw-600">TYPE II</td>
+                              <td rowspan="100" class="tbl-action">
+                                <div class="tbl-action-group">
+                                  <button class="btn btn-xs btn-primary btn-icon-text">
+                                    <i class="th th-outline-add-circle"></i>Create PO
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                            </tr>
+                          </tbody>
+                        </ng-container>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item accordion-parent-item">
+        <h2 class="accordion-header accordion-parent-header" id="accordionBreachQty_headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionBreachQty_CollapseTwo" aria-expanded="false"
+            aria-controls="accordionBreachQty_CollapseTwo">
+            <div class="accordion-header-left ">
+              <ul class="accordion-header-item ">
+                <li>Yogichowk</li>
+              </ul>
+            </div>
+            <div class="accordion-header-right">
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-shopping-cart"></i></button>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionBreachQty_CollapseTwo" class="accordion-collapse collapse"
+          aria-labelledby="accordionBreachQty_headingTwo" data-bs-parent="#accordionBreachQty">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="accordion accordion-group " id="accordionDoubleNormal_2">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_2_HeadingOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_2_CollapseOne" aria-expanded="true"
+                    aria-controls="accordionDoubleNormal_2_CollapseOne">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item">
+                        <li>Supplier Name: Nilishbhai</li>
+                        <li>Mobile No +91 98985 985452</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                        container="body" triggers="hover"><i class="th th-outline-shopping-cart"></i></button>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_2_CollapseOne" class="accordion-collapse collapse show"
+                  aria-labelledby="accordionDoubleNormal_2_HeadingOne" data-bs-parent="#accordionDoubleNormal_2">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme  table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th class="d-flex align-items-center gap-2">Item Details</th>
+                            <th>Pur- Breach</th>
+                            <th>Stock on Hand</th>
+                            <th>Deficit</th>
+                            <th>Location</th>
+                            <th>Received</th>
+                            <th>Loaded</th>
+                            <th>Container No</th>
+                            <th>Released</th>
+                            <th>Way to surat</th>
+                            <th>Rec Surat</th>
+                            <th>GRN</th>
+                            <th>Breach Type</th>
+                            <th class="text-center">Action</th>
+                          </tr>
+                        </thead>
+                        <ng-container *ngFor="let item of [1,2,3,4,5]">
+                          <tfoot>
+                            <tr>
+                              <th>Total</th>
+                              <th>-</th>
+                              <th>700</th>
+                              <th>-200</th>
+                              <th>-</th>
+                              <th>3600</th>
+                              <th>1000</th>
+                              <th>-</th>
+                              <th>1000</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>-</th>
+                              <th>-</th>
+                            </tr>
+                          </tfoot>
+                          <tbody>
+                            <tr>
+                              <td rowspan="100" class="tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                  <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in" />
+                                    <label for="tbl-checkbox2"></label>
+                                  </div>
+                                  <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-image">
+                                      <img src="assets/images/avatar.jpg" alt="valamji">
+                                    </div>
+                                    <div class="tbl-user-text-action">
+                                      <div class="tbl-user-text">
+                                        <p>Ink Pen</p>
+                                        <span>SKU #58545854585</span>
+                                      </div>
+
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td rowspan="100">
+                                <p class="mb-0">Level 1 : <b>4500</b></p>
+                                <p class="mb-0">Level 2: <b>100</b></p>
+                                <p class="mb-0">Level 3: <b>50</b></p>
+                              </td>
+                              <td rowspan="100">700</td>
+                              <td rowspan="100" class="text-danger">-200</td>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td rowspan="100" class="text-primary fw-600">TYPE II</td>
+                              <td rowspan="100" class="tbl-action">
+                                <div class="tbl-action-group">
+                                  <button class="btn btn-xs btn-primary btn-icon-text">
+                                    <i class="th th-outline-add-circle"></i>Create PO
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                            </tr>
+                          </tbody>
+                        </ng-container>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="accordionDoubleNormal_2_HeadingTwo">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#accordionDoubleNormal_2_CollapseTwo" aria-expanded="false"
+                    aria-controls="accordionDoubleNormal_2_CollapseTwo">
+                    <div class="accordion-header-left ">
+                      <ul class="accordion-header-item">
+                        <li>Supplier Name: Nilishbhai</li>
+                        <li>Mobile No +91 98985 985452</li>
+                      </ul>
+                    </div>
+                    <div class="accordion-header-right">
+                      <button class="btn btn-xs btn-light-primary btn-icon"><i
+                          class="th th-outline-shopping-cart"></i></button>
+                    </div>
+                  </button>
+                </h2>
+                <div id="accordionDoubleNormal_2_CollapseTwo" class="accordion-collapse collapse"
+                  aria-labelledby="accordionDoubleNormal_2_HeadingTwo" data-bs-parent="#accordionDoubleNormal_2">
+                  <div class="accordion-body tbl-accordion-body">
+                    <div class="table-responsive">
+                      <table class="table-theme  table table-bordered ">
+                        <thead class="border-less">
+                          <tr>
+                            <th class="d-flex align-items-center gap-2">Item Details</th>
+                            <th>Pur- Breach</th>
+                            <th>Stock on Hand</th>
+                            <th>Deficit</th>
+                            <th>Location</th>
+                            <th>Received</th>
+                            <th>Loaded</th>
+                            <th>Container No</th>
+                            <th>Released</th>
+                            <th>Way to surat</th>
+                            <th>Rec Surat</th>
+                            <th>GRN</th>
+                            <th>Breach Type</th>
+                            <th class="text-center">Action</th>
+                          </tr>
+                        </thead>
+                        <ng-container *ngFor="let item of [1,2,3,4,5]">
+                          <tfoot>
+                            <tr>
+                              <th>Total</th>
+                              <th>-</th>
+                              <th>700</th>
+                              <th>-200</th>
+                              <th>-</th>
+                              <th>3600</th>
+                              <th>1000</th>
+                              <th>-</th>
+                              <th>1000</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>0</th>
+                              <th>-</th>
+                              <th>-</th>
+                            </tr>
+                          </tfoot>
+                          <tbody>
+                            <tr>
+                              <td rowspan="100" class="tbl-user">
+                                <div class="tbl-user-checkbox-srno">
+                                  <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in" />
+                                    <label for="tbl-checkbox2"></label>
+                                  </div>
+                                  <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-image">
+                                      <img src="assets/images/avatar.jpg" alt="valamji">
+                                    </div>
+                                    <div class="tbl-user-text-action">
+                                      <div class="tbl-user-text">
+                                        <p>Ink Pen</p>
+                                        <span>SKU #58545854585</span>
+                                      </div>
+
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td rowspan="100">
+                                <p class="mb-0">Level 1 : <b>4500</b></p>
+                                <p class="mb-0">Level 2: <b>100</b></p>
+                                <p class="mb-0">Level 3: <b>50</b></p>
+                              </td>
+                              <td rowspan="100">700</td>
+                              <td rowspan="100" class="text-danger">-200</td>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td rowspan="100" class="text-primary fw-600">TYPE II</td>
+                              <td rowspan="100" class="tbl-action">
+                                <div class="tbl-action-group">
+                                  <button class="btn btn-xs btn-primary btn-icon-text">
+                                    <i class="th th-outline-add-circle"></i>Create PO
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>China</td>
+                              <td>3500<br />10/10/2024</td>
+                              <td>1000<br />10/10/2024</td>
+                              <td>#2024 A</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                            </tr>
+                          </tbody>
+                        </ng-container>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>

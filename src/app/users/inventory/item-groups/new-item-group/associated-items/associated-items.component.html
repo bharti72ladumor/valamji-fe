@@ -1,0 +1,109 @@
+<div class="table-responsive">
+  <table class="table-theme table-hover table table-bordered ">
+    <thead class="border-less">
+      <tr>
+        <th>Item Details</th>
+        <th>HSN Code</th>
+        <th>Stock Qty</th>
+        <!-- <th class="text-center">Action</th> -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of [1,2,3,4,5,6]">
+        <td class="tbl-user">
+          <div class="tbl-user-wrapper">
+            <div class="tbl-user-image">
+              <img src="assets/images/avatar.jpg" alt="valamji">
+            </div>
+            <div class="tbl-user-text-action">
+              <div class="tbl-user-text">
+                <p>Ink Pen</p>
+                <span>SKU #58545854585</span>
+              </div>
+              <!-- <div class="user-action">
+                <button class="btn-user-action"> <i class="th th-outline-close-circle"></i></button>
+              </div> -->
+            </div>
+          </div>
+        </td>
+        <td>345346</td>
+        <td>300</td>
+        <!-- <td class="tbl-action">
+          <div class="tbl-action-group">
+            <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal" data-bs-target="#deleteModal">
+              <i class="th th-outline-trash"></i>
+            </button>
+          </div>
+        </td> -->
+      </tr>
+    </tbody>
+    <!-- <tr class="tbl-add-row">
+      <td>
+        <div class="form-group theme-ngselect">
+          <ng-select placeholder="Category" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+            bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+          </ng-select>
+        </div>
+      </td>
+      <td>
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Enter HSN Code">
+        </div>
+      </td>
+      <td>
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Enter Stock Qty">
+        </div>
+      </td>
+      <td class="tbl-action">
+        <div class="tbl-action-group">
+          <button class="btn btn-xs btn-light-success btn-icon"><i class="th th-outline-tick-circle"></i></button>
+          <button class="btn btn-xs btn-light-danger btn-icon"><i class="th th-outline-close-circle"></i></button>
+        </div>
+      </td>
+    </tr> -->
+    <!-- <tfoot>
+      <tr class="tbl-add-new">
+        <td colspan="100">
+          <button class="btn btn-sm btn-link btn-icon-text text-primary"> <i class="th-bold-add-circle"></i>
+            Add New Row
+          </button>
+        </td>
+      </tr>
+    </tfoot> -->
+  </table>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteModal" tabindex="-1"
+  aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{"SelectedRecords"}}</b> Associated Items.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

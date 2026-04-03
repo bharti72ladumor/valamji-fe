@@ -1,0 +1,492 @@
+<div class="page-content"
+    [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.VIEW_MASTER, view: true}">
+    <div class="page-title-wrapper page-title-with-tab">
+        <div class="page-title-left">
+            <h4>Location Master</h4>
+        </div>
+        <div class="page-title-right">
+            <button (click)="openAddEditModal(null, 'Add')" *ngIf="selectedTab === enumForTab.COUNTRY"
+                [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.ADD_MASTER}"
+                class="btn btn-sm btn-primary btn-icon-text">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button (click)="openAddEditModal(null, 'Add')" *ngIf="selectedTab === enumForTab.STATE"
+                [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.ADD_MASTER}"
+                class="btn btn-sm btn-primary btn-icon-text">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button (click)="openAddEditModal(null, 'Add')" *ngIf="selectedTab === enumForTab.CITY"
+                [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.ADD_MASTER}"
+                class="btn btn-sm btn-primary btn-icon-text">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button (click)="getCountryList()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh"
+                placement="left" container="body" triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class='nav-tabs-outer nav-tabs-style2'>
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button (click)="onChangeTab(enumForTab.COUNTRY)" class="nav-link" id="nav-country-tab"
+                        data-bs-toggle="tab" [ngClass]="{'active': selectedTab === enumForTab.COUNTRY}"
+                        data-bs-target="#nav-country" type="button" role="tab" aria-controls="nav-country"
+                        aria-selected="true">
+                        <i class="th th-outline-global"></i>Country Master
+                    </button>
+                    <button (click)="onChangeTab(enumForTab.STATE)" class="nav-link" id="nav-state-tab"
+                        data-bs-toggle="tab" data-bs-target="#nav-state"
+                        [ngClass]="{'active': selectedTab === enumForTab.STATE}" type="button" role="tab"
+                        aria-controls="nav-state" aria-selected="false">
+                        <i class="th th-outline-buliding"></i>State Master
+                    </button>
+                    <button (click)="onChangeTab(enumForTab.CITY)" class="nav-link" id="nav-city-tab"
+                        data-bs-toggle="tab" data-bs-target="#nav-city"
+                        [ngClass]="{'active': selectedTab === enumForTab.CITY}" type="button" role="tab"
+                        aria-controls="nav-city" aria-selected="false">
+                        <i class="th th-outline-building-4"></i>City Master
+                    </button>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade pt-0" id="nav-country" role="tabpanel" aria-labelledby="nav-country-tab"
+                    [ngClass]="{'show active': selectedTab === enumForTab.COUNTRY}">
+                    <app-country *ngIf="selectedTab === enumForTab.COUNTRY" [locationListing]="locationListing"
+                        [locationTH]="locationTH" [selectedTab]="selectedTab" [pagination]="pagination"
+                        [selectedIds]="selectedIds" (onSearch)="onSearch($event)" (selectAll)="selectAll()"
+                        (openDeleteModal)="openDeleteModal($event.item)"
+                        (selectUnselect)="selectUnselect($event.id, $event.index, $event.value)"
+                        (sort)="onSortTH($event)" (getCountryList)="getCountryList()"
+                        (openAddEditModal)="openAddEditModal($event.item, $event.status)"
+                        (exportReport)="exportReport()" [paginationLoc]="paginationLoc">
+                    </app-country>
+                </div>
+                <div class="tab-pane fade pt-0" id="nav-state" role="tabpanel" aria-labelledby="nav-state-tab"
+                    [ngClass]="{'show active': selectedTab === enumForTab.STATE}">
+                    <app-state *ngIf="selectedTab === enumForTab.STATE" [locationListing]="locationListing"
+                        [locationTH]="locationTH" [dropdown]="dropdown" [selectedTab]="selectedTab"
+                        [pagination]="pagination" [selectedIds]="selectedIds" (onSearch)="onSearch($event)"
+                        (selectAll)="selectAll()" (openDeleteModal)="openDeleteModal($event.item)"
+                        (selectUnselect)="selectUnselect($event.id, $event.index, $event.value)"
+                        (sort)="onSortTH($event)" (getCountryList)="getCountryList()"
+                        (openAddEditModal)="openAddEditModal($event.item, $event.status)"
+                        (exportReport)="exportReport()" [listDropdown]="listDropdown" [paginationLoc]="paginationLoc">
+                    </app-state>
+                </div>
+                <div class="tab-pane fade pt-0" id="nav-city" role="tabpanel" aria-labelledby="nav-city-tab"
+                    [ngClass]="{'show active': selectedTab === enumForTab.CITY}">
+                    <app-city *ngIf="selectedTab === enumForTab.CITY" [locationListing]="locationListing"
+                        [locationTH]="locationTH" [dropdown]="dropdown" [selectedTab]="selectedTab"
+                        [pagination]="pagination" [selectedIds]="selectedIds" (onSearch)="onSearch($event)"
+                        (selectAll)="selectAll()" (openDeleteModal)="openDeleteModal($event.item)"
+                        (selectUnselect)="selectUnselect($event.id, $event.index, $event.value)"
+                        (sort)="onSortTH($event)" (getCountryList)="getCountryList()"
+                        (openAddEditModal)="openAddEditModal($event.item, $event.status)"
+                        [paginationLoc]="paginationLoc" (exportReport)="exportReport()">
+                    </app-city>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- country Modal-->
+<div class="modal modal-theme fade" id="countryMasterModal" tabindex="-1" aria-labelledby="countryModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content" [formGroup]="countryGroup">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{pagination.statusForModal === 'Add' ? 'Add New' :
+                    'Edit'}} Country</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class='th th-close'></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Country Name </label>
+                            <input id="f" [maxlength]="utilsService.validationService.MAX_50" (keyup.enter)="onSave()"
+                                [(ngModel)]="locationObj.name" formControlName="name" type="text" class="form-control"
+                                placeholder="Enter Country Name">
+                            <div class="message error-message"
+                                *ngIf="countryGroup.controls['name'].hasError('required') &&  countryGroup.controls['name'].touched">
+                                {{utilsService.validationService.COUNTRY_NAME_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!countryGroup.controls['name'].hasError('required') && !countryGroup.controls['name'].valid && countryGroup.controls['name'].touched">
+                                {{utilsService.validationService.COUNTRY_NAME_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Country Code</label>
+                            <input [maxlength]="utilsService.validationService.MAX_50" (keyup.enter)="onSave()"
+                                [(ngModel)]="locationObj.code" formControlName="code" type="string" class="form-control"
+                                placeholder="Enter Country Code">
+                            <div class="message error-message"
+                                *ngIf="countryGroup.controls['code'].hasError('required') &&  countryGroup.controls['code'].touched">
+                                {{utilsService.validationService.COUNTRY_CODE_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!countryGroup.controls['code'].hasError('required') && !countryGroup.controls['code'].valid && countryGroup.controls['code'].touched">
+                                {{utilsService.validationService.COUNTRY_CODE_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">Phone No Extension</label>
+                            <input [maxlength]="utilsService.validationService.MAX_10" (keyup.enter)="onSave()"
+                                [(ngModel)]="locationObj.countryExtension" formControlName="countryExtension" type="string"
+                                class="form-control" placeholder="Enter Phone No Extension">
+                            <div class="message error-message"
+                                *ngIf="countryGroup.controls['countryExtension'].hasError('required') &&  countryGroup.controls['countryExtension'].touched">
+                                {{utilsService.validationService.PHONE_COUNTRY_EXTENSION_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!countryGroup.controls['countryExtension'].hasError('required') && !countryGroup.controls['countryExtension'].valid && countryGroup.controls['countryExtension'].touched">
+                                {{utilsService.validationService.PHONE_COUNTRY_EXTENSION_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-xl-4">
+                        <div class="form-group required">
+                            <label class="form-label">Country Flag </label>
+                            <button class='btn btn-fileupload btn-fileupload-white w-100 mb-3'> <i
+                                    class="bi bi-upload"></i>
+                                Upload Flag
+                                <input #file (change)="onSelectProfile($event)" type="file" ref={imageRef}
+                                    accept="image/x-png,image/jpeg,image/jpg">
+                            </button>
+                            <!-- <div *ngIf="filenameForFlag" class="message success-message">
+                                {{filenameForFlag}}
+                            </div> -->
+                            <!-- <div (click)="!filenameForFlag ? openLink(locationObj.flagUrl): null" *ngIf="locationObj.flagUrl" class="message success-message">
+                                {{locationObj.flagUrl}}
+                            </div> -->
+                        </div>
+                        <div class="form-group">
+                            <div class='attachments-upload-grid-container attachments-upload-grid-container2' *ngIf="locationObj.flagUrl">
+                                <div class='attachments-upload-row'>
+                                    <div class='attachments-upload-col'>
+                                        <div class='card-attachments-upload'>
+                                            <div class='attachments-image'>
+                                                <img [src]="fileLocal ? fileLocal : (utilsService.imgPath + locationObj.flagUrl)" alt="valamji" />
+                                            </div>
+                                            <div class="attachments-text" [ngbTooltip]="filenameForFlag ? filenameForFlag : locationObj.originalName"
+                                                placement="bottom" container="body" triggers="hover">
+                                                <h6 class="file-name">{{locationObj.originalName ? locationObj.originalName : filenameForFlag}}</h6>
+                                            </div>
+                                            <!-- <button (click)="removeProfile(null)" class="btn-close" variant="close"><i
+                                                    class='th th-close'></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group d-flex justify-content-between required ">
+                            <label class="form-label">Status</label>
+
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch">
+                                    <input type="checkbox" id='switch' [(ngModel)]="locationObj.isActive"
+                                        formControlName="status" />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required ">
+                            <div class="checkbox checkbox-primary checkbox-small">
+                                <input formControlName="markAsPurchaseCountry" type="checkbox" id="checkbox"
+                                    class="material-inputs filled-in" [(ngModel)]="locationObj.markAsPurchaseCountry" />
+                                <label for="checkbox"> Mark as purchase country </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSave()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{pagination.statusForModal === 'Add' ? 'Save' : 'Update'}}</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- state Modal-->
+<div class="modal modal-theme fade" id="stateMasterModal" tabindex="-1" aria-labelledby="stateModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{pagination.statusForModal === 'Add' ? 'Add New' :
+                    'Edit'}} State</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="stateGroup">
+                <div class="row">
+
+                    <div class="col-12">
+                        <div class="form-group theme-ngselect  required">
+                            <label class="form-label">Country</label>
+                            <ng-select formControlName="country" [(ngModel)]="locationObj.idOfCountry" class=""
+                                placeholder="Select Country" [multiple]="false" [clearable]="false"
+                                [items]="dropdown?.country" bindLabel="name" bindValue="id">
+                            </ng-select>
+                            <div class="message error-message"
+                                *ngIf="stateGroup.controls['country'].hasError('required') &&  stateGroup.controls['country'].touched">
+                                {{utilsService.validationService.COUNTRY_CODE_REQ}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">State Name</label>
+                            <input [maxlength]="utilsService.validationService.MAX_50" (keyup.enter)="onSave()"
+                                formControlName="name" [(ngModel)]="locationObj.name" type="text" class="form-control"
+                                placeholder="Enter State Name">
+                            <div class="message error-message"
+                                *ngIf="stateGroup.controls['name'].hasError('required') &&  stateGroup.controls['name'].touched">
+                                {{utilsService.validationService.STATE_NAME_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!stateGroup.controls['name'].hasError('required') && !stateGroup.controls['name'].valid && stateGroup.controls['name'].touched">
+                                {{utilsService.validationService.STATE_NAME_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">State Code</label>
+                            <input [maxlength]="utilsService.validationService.MAX_50" (keyup.enter)="onSave()"
+                                formControlName="code" [(ngModel)]="locationObj.code" type="text" class="form-control"
+                                placeholder="Enter State Code">
+                            <div class="message error-message"
+                                *ngIf="stateGroup.controls['code'].hasError('required') &&  stateGroup.controls['code'].touched">
+                                {{utilsService.validationService.STATE_CODE_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!stateGroup.controls['code'].hasError('required') && !stateGroup.controls['code'].valid && stateGroup.controls['code'].touched">
+                                {{utilsService.validationService.STATE_CODE_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group d-flex justify-content-between required ">
+                            <label class="form-label">Status</label>
+
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch">
+                                    <input formControlName="status" type="checkbox" id='switch'
+                                        [(ngModel)]="locationObj.isActive" />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <div class="checkbox checkbox-primary checkbox-small">
+                                <input formControlName="markAsPurchaseState"
+                                    [(ngModel)]="locationObj.markAsPurchaseState" type="checkbox" id="checkboxMark"
+                                    class="material-inputs filled-in" />
+                                <label for="checkboxMark"> Mark as purchase state</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSaveStateCity()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{pagination.statusForModal === 'Add' ? 'Save' : 'Update'}}</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- city Modal-->
+<div class="modal modal-theme fade" id="cityMasterModal" tabindex="-1" aria-labelledby="cityModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{pagination.statusForModal === 'Add' ? 'Add New' :
+                    'Edit'}} City</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="cityGroup">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group theme-ngselect  required">
+                            <div class="form-label">Country</div>
+                            <ng-select (change)="getRequiredData()" [(ngModel)]="locationObj.idOfCountry"
+                                formControlName="country" class="" placeholder="Select Country" [multiple]="false"
+                                [clearable]="false" [items]="dropdown?.country" bindLabel="name" bindValue="id">
+                            </ng-select>
+                            <div class="message error-message"
+                                *ngIf="cityGroup.controls['country'].hasError('required') &&  cityGroup.controls['country'].touched">
+                                {{utilsService.validationService.COUNTRY_NAME_REQ}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group theme-ngselect  required">
+                            <div class="form-label">State</div>
+                            <ng-select formControlName="state" [(ngModel)]="locationObj.idOfState" class=""
+                                placeholder="Select State" [multiple]="false" [clearable]="false"
+                                [items]="dropdown?.state" bindLabel="label" bindValue="value">
+                            </ng-select>
+                            <div class="message error-message"
+                                *ngIf="cityGroup.controls['state'].hasError('required') &&  cityGroup.controls['state'].touched">
+                                {{utilsService.validationService.STATE_NAME_REQ}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group required">
+                            <label class="form-label">City Name </label>
+                            <input [maxlength]="utilsService.validationService.MAX_50" (keyup.enter)="onSave()"
+                                formControlName="name" [(ngModel)]="locationObj.name" type="text" class="form-control"
+                                placeholder="Enter City Name">
+                            <div class="message error-message"
+                                *ngIf="cityGroup.controls['name'].hasError('required') &&  cityGroup.controls['name'].touched">
+                                {{utilsService.validationService.CITY_NAME_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!cityGroup.controls['name'].hasError('required') && !cityGroup.controls['name'].valid && cityGroup.controls['name'].touched">
+                                {{utilsService.validationService.CITY_NAME_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group required">
+                            <label class="form-label">Shipping Days </label>
+                            <input [maxlength]="utilsService.validationService.MAX_30" formControlName="shippingDays"
+                                [(ngModel)]="locationObj.shippingDays" type="text" class="form-control"
+                                placeholder="Enter Shipping Days">
+                            <div class="message error-message"
+                                *ngIf="cityGroup.controls['shippingDays'].hasError('required') &&  cityGroup.controls['shippingDays'].touched">
+                                {{utilsService.validationService.SHIPPINGDATE_CODE_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!cityGroup.controls['shippingDays'].hasError('required') && !cityGroup.controls['shippingDays'].valid && cityGroup.controls['shippingDays'].touched">
+                                {{utilsService.validationService.SHIPPINGDATE_CODE_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required">
+                            <label class="form-label">City Code</label>
+                            <input [maxlength]="utilsService.validationService.MAX_30" formControlName="code"
+                                [(ngModel)]="locationObj.code" type="text" class="form-control"
+                                placeholder="Enter City Code">
+                            <div class="message error-message"
+                                *ngIf="cityGroup.controls['code'].hasError('required') &&  cityGroup.controls['code'].touched">
+                                {{utilsService.validationService.CITY_CODE_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!cityGroup.controls['code'].hasError('required') && !cityGroup.controls['code'].valid && cityGroup.controls['code'].touched">
+                                {{utilsService.validationService.CITY_CODE_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group d-flex justify-content-between required ">
+                            <label class="form-label">Status</label>
+
+                            <div class="switch-box">
+                                <label class="switch" htmlFor="switch">
+                                    <input formControlName="status" type="checkbox" id='switch'
+                                        [(ngModel)]="locationObj.isActive" />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group required ">
+                            <div class="checkbox checkbox-primary checkbox-small">
+                                <input formControlName="markAsPurchaseCity" [(ngModel)]="locationObj.markAsPurchaseCity"
+                                    type="checkbox" id="checkbox1" class="material-inputs filled-in" />
+                                <label for="checkbox1"> Mark as purchase city </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSaveStateCity()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        {{pagination.statusForModal === 'Add' ? 'Save' : 'Update'}}</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="locationDeleteModal" tabindex="-1"
+    aria-labelledby="countrydeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <!-- <p>You want to Delete <b>{{locationObj.name}}</b> country.</p> -->
+                        <p *ngIf="selectedTab === enumForTab.COUNTRY">
+                            You want to Delete <b>{{locationObj?.name}}</b> country.
+                        </p>
+
+                        <p *ngIf="selectedTab === enumForTab.STATE">
+                            You want to Delete <b>{{locationObj?.name}}</b> state.
+                        </p>
+
+                        <p *ngIf="selectedTab === enumForTab.CITY">
+                            You want to Delete <b>{{locationObj?.name}}</b> city.
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="deleteLocation()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

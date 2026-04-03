@@ -1,0 +1,334 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input type="text" class="form-control" placeholder="Search by item">
+            </div>
+        </div>
+    </div>
+    <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+            <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Export
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+
+    </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered  table-sticky">
+                <thead class="border-less">
+                    <tr>
+                        <th class="d-flex align-items-center gap-2">
+                            <div class=" checkbox checkbox-primary checkbox-small">
+                                <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                                <label for="tbl-checkbox"></label>
+                            </div>
+                            Item Details
+                        </th>
+                        <th>Breach Alert</th>
+                        <th>Total Stock(All Branches)</th>
+                        <th>Our Stock (All Warehouse)</th>
+                        <th class="text-center">Warehouse 1</th>
+                        <th class="text-center">Valamji Warehouse 2</th>
+                        <th class="text-center">Warehouse 3</th>
+                        <th>Yogichowk</th>
+                        <th>Branch 4</th>
+                        <th>Sales Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of [1,2,3,4,5]">
+                        <td class="tbl-user ">
+                            <div class="tbl-user-checkbox-srno">
+                                <div class="checkbox checkbox-primary checkbox-small">
+                                    <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in" />
+                                    <label for="tbl-checkbox2"></label>
+                                </div>
+                                <div class="tbl-user-wrapper">
+                                    <div class="tbl-user-image">
+                                        <img src="assets/images/avatar.jpg" alt="valamji">
+                                    </div>
+                                    <div class="tbl-user-text-action">
+                                        <div class="tbl-user-text">
+                                            <p>Ink Pen</p>
+                                            <span>SKU #58545854585</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>150</td>
+                        <td>5000</td>
+                        <td>3700</td>
+                        <td>
+                            <div class="dropdown dropdown-with-tables">
+                                <button class="btn btn-link text-primary mx-auto" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside"
+                                    data-bs-popper-config='{"strategy":"fixed"}'>
+                                    1000
+                                </button>
+                                <div class="dropdown-menu">
+                                    <div class="table-responsive">
+                                        <table class="table-theme table-hover table table-bordered table-sticky ">
+                                            <thead class="border-less">
+                                                <tr>
+                                                    <th class="text-center">Marka</th>
+                                                    <th>Carton Qty</th>
+                                                    <th>Item/Carton</th>
+                                                    <th>Total C. Qty</th>
+                                                    <th>Loose Qty</th>
+                                                    <th>Total Qty</th>
+                                                    <th>Location</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of [1,2,3,4,5]">
+                                                    <td class="tbl-user">
+                                                        <div class="tbl-user-checkbox-srno">
+                                                            <div class="tbl-user-wrapper">
+                                                                <div class="tbl-user-image">
+                                                                    <img src="assets/images/avatar.jpg" alt="valamji">
+                                                                </div>
+                                                                <div class="tbl-user-text">
+                                                                    <p>ZA-50-585-12</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>5</td>
+                                                    <td>50</td>
+                                                    <td>250</td>
+                                                    <td>250</td>
+                                                    <td>250</td>
+                                                    <td>Z11</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="tbl-total tbl-bg-gray">
+                                                    <td>Grand Total</td>
+                                                    <td>20</td>
+                                                    <td>-</td>
+                                                    <td>1000</td>
+                                                    <td>1000</td>
+                                                    <td>1000</td>
+                                                    <td>-</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dropdown dropdown-with-tables ">
+                                <button class="btn btn-link text-primary mx-auto" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside"
+                                    data-bs-popper-config='{"strategy":"fixed"}'>
+                                    700
+                                </button>
+                                <div class="dropdown-menu">
+                                    <div class="table-responsive">
+                                        <table class="table-theme table-hover table table-bordered table-sticky ">
+                                            <thead class="border-less">
+                                                <tr>
+                                                    <th class="text-center">Marka</th>
+                                                    <th>Carton Qty</th>
+                                                    <th>Item/Carton</th>
+                                                    <th>Total C. Qty</th>
+                                                    <th>Loose Qty</th>
+                                                    <th>Total Qty</th>
+                                                    <th>Location</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of [1,2,3,4,5]">
+                                                    <td class="tbl-user">
+                                                        <div class="tbl-user-checkbox-srno">
+                                                            <div class="tbl-user-wrapper">
+                                                                <div class="tbl-user-image">
+                                                                    <img src="assets/images/avatar.jpg" alt="valamji">
+                                                                </div>
+                                                                <div class="tbl-user-text">
+                                                                    <p>ZA-50-585-12</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>5</td>
+                                                    <td>50</td>
+                                                    <td>250</td>
+                                                    <td>250</td>
+                                                    <td>250</td>
+                                                    <td>Z11</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="tbl-total tbl-bg-gray">
+                                                    <td>Grand Total</td>
+                                                    <td>20</td>
+                                                    <td>-</td>
+                                                    <td>1000</td>
+                                                    <td>1000</td>
+                                                    <td>1000</td>
+                                                    <td>-</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dropdown dropdown-with-tables ">
+                                <button class="btn btn-link text-primary mx-auto" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside"
+                                    data-bs-popper-config='{"strategy":"fixed"}'>
+                                    2000
+                                </button>
+                                <div class="dropdown-menu">
+                                    <div class="table-responsive">
+                                        <table class="table-theme table-hover table table-bordered table-sticky ">
+                                            <thead class="border-less">
+                                                <tr>
+                                                    <th class="text-center">Marka</th>
+                                                    <th>Carton Qty</th>
+                                                    <th>Item/Carton</th>
+                                                    <th>Total C. Qty</th>
+                                                    <th>Loose Qty</th>
+                                                    <th>Total Qty</th>
+                                                    <th>Location</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of [1,2,3,4,5]">
+                                                    <td class="tbl-user">
+                                                        <div class="tbl-user-checkbox-srno">
+                                                            <div class="tbl-user-wrapper">
+                                                                <div class="tbl-user-image">
+                                                                    <img src="assets/images/avatar.jpg" alt="valamji">
+                                                                </div>
+                                                                <div class="tbl-user-text">
+                                                                    <p>ZA-50-585-12</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>5</td>
+                                                    <td>50</td>
+                                                    <td>250</td>
+                                                    <td>250</td>
+                                                    <td>250</td>
+                                                    <td>Z11</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="tbl-total tbl-bg-gray">
+                                                    <td>Grand Total</td>
+                                                    <td>20</td>
+                                                    <td>-</td>
+                                                    <td>1000</td>
+                                                    <td>1000</td>
+                                                    <td>1000</td>
+                                                    <td>-</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="d-block w-100">Ava.: 50-10 = 40</span>
+                            <span class="d-block w-100">W. Pickup: 25</span>
+                            <span class="d-block w-100">Hold: 10</span>
+                            <span class="d-block w-100">Breach: 50</span>
+
+                            <div class="dropdown dropdown-with-tables">
+                                <button class="btn btn-link text-primary" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false" data-bs-auto-close="outside"
+                                    data-bs-popper-config='{"strategy":"fixed"}'>
+                                    View More
+                                </button>
+                                <div class="dropdown-menu">
+                                    <div class="table-responsive">
+                                        <table class="table-theme table-hover table table-bordered table-sticky ">
+                                            <thead class="border-less">
+                                                <tr>
+                                                    <th>Warehouse</th>
+                                                    <th>Location</th>
+                                                    <th>Carton</th>
+                                                    <th>PCS/Carton</th>
+                                                    <th>Total C. Qty</th>
+                                                    <th>Loose Qty</th>
+                                                    <th>Total Qty</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of [1,2,3,4,5]">
+                                                    <td class="tbl-bold">
+                                                        Warehouse 1
+                                                    </td>
+                                                    <td>
+                                                        <span class="d-block w-100">Z11</span>
+                                                        <span class="d-block w-100">Z11</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="d-block w-100">50</span>
+                                                        <span class="d-block w-100">50</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="d-block w-100">20</span>
+                                                        <span class="d-block w-100">20</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="d-block w-100">500</span>
+                                                        <span class="d-block w-100">500</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="d-block w-100">100</span>
+                                                        <span class="d-block w-100">100</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="d-block w-100">600</span>
+                                                        <span class="d-block w-100">600</span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="d-block w-100">Ava.: 50-10 = 40</span>
+                            <span class="d-block w-100">W. Pickup: 25</span>
+                            <span class="d-block w-100">Hold: 10</span>
+                            <span class="d-block w-100">Breach: 50</span>
+                        </td>
+                        <td>
+                            <b>₹ 800</b>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="paginationbox pagination-fixed">
+    <app-pagination></app-pagination>
+</div>

@@ -1,0 +1,11 @@
+.new-ng-width {
+    min-width: 300px;
+}
+
+.unit-width {
+    min-width: 80px;
+}
+
+::ng-deep .unit-width-ng-no-arrow .ng-arrow-wrapper {
+  display: none !important;
+}

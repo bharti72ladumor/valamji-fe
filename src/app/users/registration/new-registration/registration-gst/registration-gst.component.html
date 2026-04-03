@@ -1,0 +1,168 @@
+<div class="row" [formGroup]="regForm">
+  <div class="col-md-10" formArrayName="gst">
+    <div class="gst-card mb-3" *ngFor="let gstGroup of gst.controls; let gstIndex = index" [formGroupName]="gstIndex">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="form-group form-group-sm  form-group-inline-control mb-0"
+            [ngClass]="{'form-error': gstGroup.get('gstNo').invalid && gstGroup.get('gstNo').touched}">
+            <label class="form-label">GST No </label>
+            <div class="form-control-wrapper">
+              <input placeholder="Enter GST No" [maxlength]="utilsService.validationService.MAX_15" type="text"
+                class="form-control" formControlName="gstNo" [(ngModel)]="gstList[gstIndex].gstNo">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="form-group form-group-sm  form-group-inline-control mb-0 align-items-center h-100">
+            <label class="form-label">Status </label>
+            <div class="form-control-wrapper">
+              <div class="switch-box">
+                <label class="switch" htmlFor="switchMain-{{gstIndex}}">
+                  <input type="checkbox" id="switchMain-{{gstIndex}}" formControlName="isActive"
+                    (change)="onChangeToDisable(gstIndex)" [(ngModel)]="gstList[gstIndex].isActive" />
+                  <div class="slider round"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-group form-group-sm  form-group-inline-control mb-0" *ngIf="gstList[gstIndex].id"
+            [ngClass]="{'form-error': gstGroup.get('reason').invalid && gstGroup.get('reason').touched}">
+            <label class="form-label">Reason </label>
+            <div class="form-control-wrapper">
+              <input placeholder="Enter Reason" [maxlength]="utilsService.validationService.MAX_50" type="text"
+                class="form-control" formControlName="reason" [(ngModel)]="gstList[gstIndex].reason">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="tbl-action-group">
+            <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Remove GST" placement="bottom"
+              container="body" triggers="hover" (click)="openRemoveModal(gstIndex)">
+              <i class="th th-outline-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inner-title-wrapper my-2">
+        <div class="inner-title-left">
+          <div class="inner-title-text-small">
+            <h6 class="">Billing Address</h6>
+          </div>
+        </div>
+        <div class="inner-title-right"></div>
+      </div>
+
+      <table class="table-theme table-hover table table-bordered">
+        <thead class="border-less">
+          <tr>
+            <th>Address Line</th>
+            <th>Country</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Zip Code</th>
+            <th class="text-center">Default</th>
+            <th class="tbl-status">Status</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody formArrayName="gstDetails">
+          <tr *ngFor="let contact of getGstDetails(gstIndex).controls; let detailIndex = index"
+            [formGroupName]="detailIndex">
+            <ng-container>
+              <td>
+                <div class="form-group form-group-sm"
+                  [ngClass]="{'form-error': contact.get('addressLineName').invalid && contact.get('addressLineName').touched}">
+                  <textarea autosize [minRows]="3" [maxRows]="7" [maxlength]="utilsService.validationService.MAX_500"
+                    formControlName="addressLineName" class="form-control" placeholder="Address Line"
+                    [(ngModel)]="gstList[gstIndex].gstDetails[detailIndex].addressLineName" rows="3">
+                  </textarea>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-border-less theme-ngselect ">
+                  <ng-select (change)="onCountryChange(detailIndex, gstIndex)"
+                    [ngClass]="{'required': contact.get('countryId').invalid && contact.get('countryId').touched}"
+                    placeholder="Select Country" [multiple]="false" [clearable]="false"
+                    [items]="gstList[gstIndex].gstDetails[detailIndex].countryDropdown" [multiple]="false"
+                    bindLabel="name" bindValue="id" appendTo="body" formControlName="countryId"
+                    [(ngModel)]="gstList[gstIndex].gstDetails[detailIndex].countryId" appendTo=".theme-ngselect">
+                  </ng-select>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-border-less theme-ngselect ">
+                  <ng-select (change)="onStateChange(detailIndex, gstIndex)"
+                    [ngClass]="{'required': contact.get('stateId').invalid && contact.get('stateId').touched}"
+                    placeholder="Select State" [multiple]="false" [clearable]="false"
+                    [items]="gstList[gstIndex].gstDetails[detailIndex].stateDropdown" [multiple]="false"
+                    bindLabel="name" bindValue="id" appendTo="body" formControlName="stateId"
+                    [(ngModel)]="gstList[gstIndex].gstDetails[detailIndex].stateId" appendTo=".theme-ngselect">
+                  </ng-select>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-border-less theme-ngselect ">
+                  <ng-select [ngClass]="{'required': contact.get('cityId').invalid && contact.get('cityId').touched}"
+                    placeholder="Select City" [multiple]="false" [clearable]="false"
+                    [items]="gstList[gstIndex].gstDetails[detailIndex].cityDropdown" [multiple]="false" bindLabel="name"
+                    bindValue="id" appendTo="body" formControlName="cityId"
+                    [(ngModel)]="gstList[gstIndex].gstDetails[detailIndex].cityId" appendTo=".theme-ngselect">
+                  </ng-select>
+                </div>
+              </td>
+              <td>
+                <div class="form-group form-group-sm"
+                  [ngClass]="{'form-error': contact.get('zipCode').invalid && contact.get('zipCode').touched}">
+                  <input [maxlength]="utilsService.validationService.MAX_10" formControlName="zipCode"
+                    class="form-control" placeholder="Zip Code"
+                    [(ngModel)]="gstList[gstIndex].gstDetails[detailIndex].zipCode">
+                </div>
+              </td>
+              <td class="tbl-radio-wt-text text-center">
+                <div class="radio radio-primary form-check-inline">
+                  <input formControlName="isDefault" type="radio" (change)="onDefaultChange(gstIndex, detailIndex)"
+                    [(ngModel)]="gstList[gstIndex].gstDetails[detailIndex].isDefault"
+                    id="gstDefault-{{gstIndex}}-{{detailIndex}}" [value]="true" />
+                  <label for="gstDefault-{{gstIndex}}-{{detailIndex}}"></label>
+                </div>
+              </td>
+              <td class="tbl-switch">
+                <div class="switch-box">
+                  <label class="switch" htmlFor="switch-{{gstIndex}}-{{detailIndex}}">
+                    <input type="checkbox" formControlName="isActive" id='switch-{{gstIndex}}-{{detailIndex}}'
+                      [attr.disabled]="!gstList[gstIndex].isActive ? '' : null"
+                      [(ngModel)]="gstList[gstIndex].gstDetails[detailIndex].isActive" />
+                    <div class="slider round"></div>
+                  </label>
+                </div>
+              </td>
+              <td class="tbl-action">
+                <div class="tbl-action-group">
+                  <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Remove GST Detail" placement="bottom"
+                    container="body" triggers="hover" (click)="openRemoveDetailModal(gstIndex, detailIndex)">
+                    <i class="th th-outline-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="tbl-add-new">
+            <td colspan="100">
+              <button class="btn btn-sm btn-link btn-icon-text text-primary" (click)="addGSTDetail(gstIndex)">
+                <i class="th-bold-add-circle"></i> Add New Row
+              </button>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button (click)="addGSTItem()" type="button" class="btn btn-primary btn-icon-text btn-sm">
+      Add GST
+    </button>
+  </div>
+</div>

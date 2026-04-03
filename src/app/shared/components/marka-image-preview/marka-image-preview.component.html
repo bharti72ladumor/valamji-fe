@@ -1,0 +1,26 @@
+<div class="main-content-image-preview">
+  <div class="page-content">
+    <div class="page-title">
+      <h4>{{ displayName }}</h4>
+      <p>SKU: <strong>{{ skuId }}</strong></p>
+    </div>
+
+    <div class="page-content-info">
+
+      <div class="row item-grid-view">
+        @for (item of imageList; track $index) {
+
+        <div class=" col-lg-4">
+          <div class="product-card card grid-card-marka">
+            <div class="card-image">
+              <img [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : ''" alt="valamji" />
+            </div>
+          </div>
+        </div>
+
+        }
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<div class="card card-theme card-forms">
+    <div class="card-body p-0">
+        <div class="row" [formGroup]="packetInfoFG">
+            <div class="col-xl-10">
+                <div class="inner-title-wrapper">
+                    <div class="inner-title-left">
+                        <div class="inner-title-text">
+                            <h6 class="">Packing Information</h6>
+                        </div>
+                    </div>
+                    <div class="inner-title-rigth">
+                    </div>
+                </div>
+                <div class="table-responsive" formArrayName="packetInfo">
+                    <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                            <tr>
+                                <th>Name</th>
+                                <th>Packing Type</th>
+                                <th>Qty Range From </th>
+                                <th>Qty Range To </th>
+                                <th class="text-center">Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- <tr *ngFor="let item of [1,2,3,4]">
+                                <td>12 x 15 Ni Theli</td>
+                                <td class="tbl-form-group-borderless">
+                                    <div class="form-group theme-ngselect ">
+                                        <ng-select class="" placeholder="Plastic" [multiple]="false" [clearable]="false"
+                                            [items]="Option" bindLabel="name" bindValue="id"
+                                            [(ngModel)]="selectedOption" appendTo="body">
+                                        </ng-select>
+                                    </div>
+                                </td>
+                                <td>50</td>
+                                <td>100</td>
+                                <td class="tbl-action">
+                                    <div class="tbl-action-group">
+                                        <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                                            data-bs-target="#PackingdeleteModal" ngbTooltip="Delete" placement="bottom"
+                                            container="body" triggers="hover">
+                                            <i class="th th-outline-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr> -->
+                            <tr class="tbl-add-row" *ngFor="let contact of packetInfo.controls; index as i"
+                                [formGroupName]="i">
+                                <td class="">
+                                    <div class="form-group"
+                                        [ngClass]="{'form-error': contact.get('name').invalid && contact.get('name').touched}">
+                                        <input [maxlength]="utilsService.validationService.MAX_50"
+                                            formControlName="name" type="text" class="form-control"
+                                            [(ngModel)]="packingInfoList[i].name" placeholder="Enter Name">
+                                    </div>
+                                </td>
+                                <td class="">
+                                    <div class="form-group theme-ngselect form-border-less">
+                                        <ng-select
+                                            [ngClass]="{'required': contact.get('packingTypeId').invalid && contact.get('packingTypeId').touched}"
+                                            class="" placeholder="Select Packing Type" [multiple]="false"
+                                            [clearable]="false" [items]="packingInfoList[i].packingDropdown"
+                                            bindLabel="label" bindValue="value" formControlName="packingTypeId"
+                                            appendTo=".theme-ngselect" [(ngModel)]="packingInfoList[i].packingTypeId">
+                                        </ng-select>
+                                    </div>
+                                </td>
+                                <td class="">
+                                    <div class="form-group"
+                                        [ngClass]="{'form-error': (contact.get('qtyRangeFrom').invalid && contact.get('qtyRangeFrom').touched) || (contact.hasError('packing') && (contact.get('qtyRangeTo').touched || contact.get('qtyRangeFrom').touched))}">
+                                        <input [(ngModel)]="packingInfoList[i].qtyRangeFrom" formControlName="qtyRangeFrom" mask="0*"
+                                            [maxlength]="utilsService.validationService.MAX_20" type="text" class="form-control" placeholder="From">
+                                    </div>
+                                </td>
+                                <td class="">
+                                    <div class="form-group"
+                                        [ngClass]="{'form-error': (contact.get('qtyRangeTo').invalid && contact.get('qtyRangeTo').touched) || (contact.hasError('packing') && (contact.get('qtyRangeTo').touched || contact.get('qtyRangeFrom').touched))}">
+                                        <input formControlName="qtyRangeTo" mask="0*" [(ngModel)]="packingInfoList[i].qtyRangeTo"
+                                            [maxlength]="utilsService.validationService.MAX_20" type="text" class="form-control" placeholder="To">
+                                    </div>
+                                </td>
+                                <td class="tbl-action">
+                                    <div class="tbl-action-group">
+                                        <button class="btn btn-xs btn-light-danger btn-icon"
+                                            (click)="openRemoveModal(i)" ngbTooltip="Remove Packing" placement="bottom"
+                                            container="body" triggers="hover">
+                                            <i class="th th-outline-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(packingInfoList)">
+                                <td colspan="20" class="text-center">
+                                    <span
+                                        class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="tbl-add-new">
+                                <td colspan="100">
+                                    <button (click)="addPacketInfo.emit()"
+                                        class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                                            class="th-bold-add-circle"></i>
+                                        Add New Row
+                                    </button>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

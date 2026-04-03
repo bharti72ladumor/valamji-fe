@@ -1,0 +1,16 @@
+<div class="row" [formGroup]="regForm">
+  <div class="col-md-8">
+    <div class="form-group  form-group-inline-control">
+      <label class="form-label">Remarks (For Internal Use)</label>
+      <div class="form-control-wrapper ">
+        <textarea [maxlength]="utilsService.validationService.MAX_2000" formControlName="remarks"
+          [(ngModel)]="regObj.remarks" placeholder="Enter Remarks" class="form-control" autosize [minRows]="3" [maxRows]="7">
+        </textarea>
+        <div class="message error-message"
+          *ngIf="!regForm.controls['remarks'].hasError('required') && !regForm.controls['remarks'].valid && regForm.controls['remarks'].touched">
+          {{utilsService.validationService.REMARKS_INVALID}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

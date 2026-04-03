@@ -1,0 +1,449 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Add New Credit Note</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/credit-note']"
+        ngbTooltip="Close" placement="left" container="body" triggers="hover">
+        <i class="th th-close"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Return Date</label>
+              <div class="form-control-wrapper">
+                <div class="form-group-icon-end">
+                  <i class="th th-outline-calendar"></i>
+                  <input type="text" class="form-control" placeholder="Select Date">
+                </div>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Supplier</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Supplier" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                  bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control">
+              <label class="form-label">Bill No</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Bill No" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                  bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <label class="form-label">Credit Note</label>
+              <div class="form-control-wrapper">
+                <input type="text" class="form-control" placeholder="Credit Note" value="#CN-58545845" disabled>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control">
+              <label class="form-label">Status</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Status" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                  bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <label class="form-label">Note</label>
+              <div class="form-control-wrapper">
+                <textarea class="form-control" placeholder="Enter Note"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="attachments-wrapper">
+              <div class='attachments-container h-100'>
+                <div class='attachments-content'>
+                  <button class='btn btn-attachments'><i class="bi bi-upload"></i></button>
+                  <p>Drag and Drop file here or <span class='text-primary'>Choose file</span></p>
+                </div>
+                <input type="file" ref={imageRef} multiple />
+              </div>
+              <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                <div class='attachments-upload-row'>
+                  <div class='attachments-upload-col'>
+                    <div class='card-attachments-upload'>
+                      <div class='attachments-image'>
+                        <img src="assets/images/avatar.jpg" alt="valamji" />
+                      </div>
+                      <div class="attachments-text">
+                        <h6 class="file-name">Filename.jpg</h6>
+                        <p class="file-size">Size: 5mb</p>
+                      </div>
+                      <button class="btn-close" variant="close"><i class='th th-close'></i></button>
+                    </div>
+                    <div class="radio radio-primary">
+                      <input type="radio" id="thumb" name="thumb" checked="">
+                      <label for="thumb">Mark default</label>
+                    </div>
+                  </div>
+                  <div class='attachments-upload-col'>
+                    <div class='card-attachments-upload'>
+                      <div class='attachments-image'>
+                        <img src="assets/images/avatar.jpg" alt="valamji" />
+                      </div>
+                      <div class="attachments-text">
+                        <h6 class="file-name">Filename.jpg</h6>
+                        <p class="file-size">Size: 5mb</p>
+                      </div>
+                      <button class="btn-close" variant="close"><i class='th th-close'></i></button>
+                    </div>
+                    <div class="radio radio-primary">
+                      <input type="radio" id="thumb2" name="thumb" checked="">
+                      <label for="thumb2">Mark default</label>
+                    </div>
+                  </div>
+                  <div class='attachments-upload-col'>
+                    <div class='attachments-container attachments-container2'>
+                      <div class='attachments-content'>
+                        <button class='btn btn-primary btn-icon btn-sm btn-round'><i
+                            class="th th-outline-add"></i></button>
+                      </div>
+                      <input type="file" ref={imageRef} multiple />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="inner-title-wrapper">
+              <div class="inner-title-left">
+                <div class="inner-title-text">
+                  <h6>Associate Bill Items <span class="text-danger">*</span></h6>
+                </div>
+              </div>
+              <div class="inner-title-rigth"></div>
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="table-responsive">
+              <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                  <tr>
+                    <th>Item Details</th>
+                    <th>Order Unit</th>
+                    <th>Marka</th>
+                    <th>Quantity</th>
+                    <th>PCS/Carton</th>
+                    <th>Total Quantity</th>
+                    <th>Rate</th>
+                    <th>Total Amount</th>
+                    <th>HSN Code</th>
+                    <th>GST Rate</th>
+                    <th>GST (%)</th>
+                    <th>GST Amount</th>
+                    <th>Total Amount <br />(With GST)</th>
+                    <th>Discount (%)</th>
+                    <th>Discount <br />Amount</th>
+                    <th>Final Amount</th>
+                    <th>Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of [1,2,3,4,5]">
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <span class="tbl-user-srno">01</span>
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image">
+                            <img src="assets/images/dummy-product.png" alt="valamji">
+                          </div>
+                          <div class="tbl-user-text">
+                            <p>V0 5858</p>
+                            <span>Water Bottle</span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Loose</td>
+                    <td>
+                      <div class="dropdown dropdown-with-tabs-tables">
+                        <button class="btn btn-link text-primary" type="button" data-bs-toggle="dropdown"
+                          aria-expanded="false" data-bs-auto-close="outside"
+                          data-bs-popper-config='{"strategy":"fixed"}'>
+                          Z0-585-58-A
+                        </button>
+                        <div class="dropdown-menu">
+                          <div class="card-dropdown-with-tabs-tables">
+                            <div class="card-header">
+                              <div class='nav-tabs-outer nav-tabs-style2'>
+                                <nav>
+                                  <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                    <button class="nav-link active" id="nav-dropdowntab1-tab" data-bs-toggle="tab"
+                                      data-bs-target="#nav-dropdowntab1" type="button" role="tab"
+                                      aria-controls="nav-dropdowntab1" aria-selected="true">
+                                      <i class="th th-outline-house-2"></i>Valam ji</button>
+                                    <button class="nav-link" id="nav-dropdowntab2-tab" data-bs-toggle="tab"
+                                      data-bs-target="#nav-dropdowntab2" type="button" role="tab"
+                                      aria-controls="nav-dropdowntab2" aria-selected="false"><i
+                                        class="th th-outline-building"></i>Yogichowk</button>
+                                    <div class="dropdown-with-tabs-tables-close ms-auto">
+                                      <button class="btn btn-transparent btn-icon">
+                                        <i class="th th-close m-0"></i>
+                                      </button>
+                                    </div>
+                                  </div>
+                                </nav>
+                              </div>
+                            </div>
+                            <div class="card-body">
+                              <div class='nav-tabs-outer nav-tabs-style2'>
+                                <div class="tab-content" id="nav-tabContent">
+                                  <div class="tab-pane fade show active" id="nav-dropdowntab1" role="tabpanel"
+                                    aria-labelledby="nav-dropdowntab1-tab">
+                                    <div class="table-responsive ">
+                                      <table class="table-theme table-hover table table-bordered table-sticky">
+                                        <thead class="border-less">
+                                          <tr>
+                                            <th>Marka</th>
+                                            <th>C x Qty = Total</th>
+                                            <th>Warehouse </th>
+                                            <th>Loose</th>
+                                            <th>Carton</th>
+                                            <th>Location</th>
+                                            <th>Link</th>
+                                            <th>Enter Qty</th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          <tr *ngFor="let item of [1,2,3,4,5]">
+                                            <td class="tbl-user">
+                                              <div class="tbl-user-checkbox-srno">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                  <input type="checkbox" id="tbl-checkbox2"
+                                                    class="material-inputs filled-in" />
+                                                  <label for="tbl-checkbox2"></label>
+                                                </div>
+                                                <div class="tbl-user-wrapper">
+                                                  <div class="tbl-user-image">
+                                                    <img src="assets/images/dummy-product.png" alt="valamji">
+                                                  </div>
+                                                  <div class="tbl-user-text">
+                                                    <p>ZA-50-585-12</p>
+                                                    <span>Age: 56 Days</span>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </td>
+                                            <td>50 X 20 = 1000</td>
+                                            <td>
+                                              <span class="w-100 d-block">WER1</span>
+                                              <span class="w-100 d-block">WER2</span>
+                                              <span class="w-100 d-block">WER3</span>
+                                            </td>
+                                            <td>
+                                              <span class="w-100 d-block">10</span>
+                                              <span class="w-100 d-block">9</span>
+                                              <span class="w-100 d-block">5</span>
+                                            </td>
+                                            <td>
+                                              <span class="w-100 d-block">50 X 20 = 1000</span>
+                                              <span class="w-100 d-block">20x20 = 400</span>
+                                              <span class="w-100 d-block">20x20 = 400</span>
+                                            </td>
+                                            <td>
+                                              <span class="w-100 d-block">Z11</span>
+                                              <span class="w-100 d-block">Z12</span>
+                                              <span class="w-100 d-block">Z13</span>
+                                            </td>
+                                            <td>
+                                              <div class="button-group">
+                                                <button class="btn btn-link text-primary">Link</button>
+                                                <button class="btn btn-xs btn-icon btn-transparent"><i
+                                                    class="bi bi-download"></i>
+                                                </button>
+                                              </div>
+                                            </td>
+                                            <td class="text-primary">
+                                              0
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                        <tfoot>
+                                          <tr class="tbl-total">
+                                            <td>-</td>
+                                            <td>2000</td>
+                                            <td>-</td>
+                                            <td>40</td>
+                                            <td>1940</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>10</td>
+                                          </tr>
+                                        </tfoot>
+                                      </table>
+                                    </div>
+                                  </div>
+                                  <div class="tab-pane fade" id="nav-dropdowntab2" role="tabpanel"
+                                    aria-labelledby="nav-dropdowntab2-tab">
+                                    <div class="table-responsive ">
+                                      <table class="table-theme table-hover table table-bordered table-sticky">
+                                        <thead class="border-less">
+                                          <tr>
+                                            <th>Marka</th>
+                                            <th>C x Qty = Total</th>
+                                            <th>Warehouse </th>
+                                            <th>Loose</th>
+                                            <th>Carton</th>
+                                            <th>Location</th>
+                                            <th>Link</th>
+                                            <th>Enter Qty</th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          <tr *ngFor="let item of [1,2,3,4,5]">
+                                            <td class="tbl-user">
+                                              <div class="tbl-user-checkbox-srno">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                  <input type="checkbox" id="tbl-checkbox2"
+                                                    class="material-inputs filled-in" />
+                                                  <label for="tbl-checkbox2"></label>
+                                                </div>
+                                                <div class="tbl-user-wrapper">
+                                                  <div class="tbl-user-image">
+                                                    <img src="assets/images/dummy-product.png" alt="valamji">
+                                                  </div>
+                                                  <div class="tbl-user-text">
+                                                    <p>ZA-50-585-12</p>
+                                                    <span>Age: 56 Days</span>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </td>
+                                            <td>50 X 20 = 1000</td>
+                                            <td>
+                                              <span class="w-100 d-block">WER1</span>
+                                              <span class="w-100 d-block">WER2</span>
+                                              <span class="w-100 d-block">WER3</span>
+                                            </td>
+                                            <td>
+                                              <span class="w-100 d-block">10</span>
+                                              <span class="w-100 d-block">9</span>
+                                              <span class="w-100 d-block">5</span>
+                                            </td>
+                                            <td>
+                                              <span class="w-100 d-block">50 X 20 = 1000</span>
+                                              <span class="w-100 d-block">20x20 = 400</span>
+                                              <span class="w-100 d-block">20x20 = 400</span>
+                                            </td>
+                                            <td>
+                                              <span class="w-100 d-block">Z11</span>
+                                              <span class="w-100 d-block">Z12</span>
+                                              <span class="w-100 d-block">Z13</span>
+                                            </td>
+                                            <td>
+                                              <div class="button-group">
+                                                <button class="btn btn-link text-primary">Link</button>
+                                                <button class="btn btn-xs btn-icon btn-transparent"><i
+                                                    class="bi bi-download"></i>
+                                                </button>
+                                              </div>
+                                            </td>
+                                            <td class="text-primary">
+                                              0
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                        <tfoot>
+                                          <tr class="tbl-total">
+                                            <td>-</td>
+                                            <td>2000</td>
+                                            <td>-</td>
+                                            <td>40</td>
+                                            <td>1940</td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                            <td>10</td>
+                                          </tr>
+                                        </tfoot>
+                                      </table>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="card-footer">
+                              <div class="button-group">
+                                <button type="button" class="btn btn-sm btn-primary btn-icon-text">
+                                  <i class="th th-outline-tick-circle"></i>
+                                  Save</button>
+                                <button type="button" class="btn btn-sm btn-outline-white btn-icon-text"><i
+                                    class="th th-outline-close-circle"></i>Cancel</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>50</td>
+                    <td>5</td>
+                    <td>250</td>
+                    <td>15</td>
+                    <td>3750</td>
+                    <td>4512</td>
+                    <td>17</td>
+                    <td>10%</td>
+                    <td>200</td>
+                    <td>1100</td>
+                    <td>3950</td>
+                    <td>100</td>
+                    <td>1000</td>
+                    <td>jhjkfdgk jkdf</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="tbl-total-row">
+                    <th></th>
+                    <th>-</th>
+                    <th>-</th>
+                    <th>-</th>
+                    <th>-</th>
+                    <th>750</th>
+                    <th>-</th>
+                    <th>13,750</th>
+                    <th>-</th>
+                    <th>-</th>
+                    <th>-</th>
+                    <th>650</th>
+                    <th>14,400</th>
+                    <th>-</th>
+                    <th>-</th>
+                    <th>-</th>
+                    <th>-</th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>
+            Save</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

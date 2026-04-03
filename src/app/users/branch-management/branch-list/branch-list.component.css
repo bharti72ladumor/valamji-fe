@@ -1,0 +1,7 @@
+.custom-placeholder {
+    background: #ccc;
+    border: dashed 3px #c0c0c0;
+    min-height: 300px;
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  

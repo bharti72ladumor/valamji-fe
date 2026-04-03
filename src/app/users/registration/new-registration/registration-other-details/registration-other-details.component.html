@@ -1,0 +1,86 @@
+<div class="row" [formGroup]="regForm">
+  <div class="col-md-4">
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">PAN
+        <i class="th th-outline-info-circle ms-1" ngbTooltip="PAN" placement="bottom" container="body"
+          triggers="hover"></i>
+      </label>
+      <div class="form-control-wrapper">
+        <input [(ngModel)]="obj.panNo" formControlName="panNo" type="text" placeholder="Enter PAN"
+          class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['panNo'].hasError('required') && !regForm.controls['panNo'].valid && regForm.controls['panNo'].touched">
+          {{utilsService.validationService.PAN_INVALID}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Business Register No </label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" [(ngModel)]="obj.businessRegNo"
+          formControlName="businessRegNo" type="text" placeholder="Enter Business Register No" class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['businessRegNo'].hasError('required') && !regForm.controls['businessRegNo'].valid && regForm.controls['businessRegNo'].touched">
+          {{utilsService.validationService.PAN_INVALID}}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group theme-ngselect  form-group-inline-control ">
+      <label class="form-label">Payment Terms</label>
+      <div class="form-control-wrapper ">
+        <ng-select (clear)="onClearPaymentTerms()" placeholder="Select Payment Terms" [multiple]="false" [clearable]="true"
+          [items]="dropdown?.PaymentTerms" bindLabel="label" bindValue="value" [(ngModel)]="obj.paymentTermId"
+          formControlName="paymentTermId">
+        </ng-select>
+      </div>
+    </div>
+
+  </div>
+  <div class="col-md-4">
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Website URL </label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_500" [(ngModel)]="obj.websiteUrl"
+          formControlName="websiteUrl" type="text" placeholder="Enter Website URL" class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['websiteUrl'].hasError('required') && !regForm.controls['websiteUrl'].valid && regForm.controls['websiteUrl'].touched">
+          {{utilsService.validationService.WEBSITE_URL_INVALID}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Facebook </label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_500" [(ngModel)]="obj.facebook"
+          formControlName="facebook" type="text" class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['facebook'].hasError('required') && !regForm.controls['facebook'].valid && regForm.controls['facebook'].touched">
+          {{utilsService.validationService.FB_INVALID}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Instagram </label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_500" [(ngModel)]="obj.instagram"
+          formControlName="instagram" type="text" class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['instagram'].hasError('required') && !regForm.controls['instagram'].valid && regForm.controls['instagram'].touched">
+          {{utilsService.validationService.INSTAGRAM_INVALID}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Twitter </label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_500" [(ngModel)]="obj.twitter"
+          formControlName="twitter" type="text" class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['twitter'].hasError('required') && !regForm.controls['twitter'].valid && regForm.controls['twitter'].touched">
+          {{utilsService.validationService.TWITTER_INVALID}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

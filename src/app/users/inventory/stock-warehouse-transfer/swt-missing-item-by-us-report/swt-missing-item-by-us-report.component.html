@@ -1,0 +1,667 @@
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input type="text" class="form-control" placeholder="Search by name">
+            </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+            <div class="form-group-icon-end">
+                <i class="th th-outline-calendar"></i>
+                <input type="text" placeholder="Last 30 days" class="form-control">
+            </div>
+        </div>
+
+    </div>
+    <div class="page-filters-right">
+        <app-table-column-filter-dropdown />
+    </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered tbl-collapse">
+                <thead class="border-less">
+                    <tr>
+                        <th>Transfer Id</th>
+                        <th>Request Date</th>
+                        <th>Requested To</th>
+                        <th>Requested By</th>
+                        <th>Request Status</th>
+                        <th>Reason</th>
+                        <th>Remarks</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <ng-container *ngFor="let item of [1,2]">
+                        <tr>
+                            <td class="tbl-bold">
+                                #545458
+                            </td>
+                            <td>02/08/2024</td>
+                            <td>Yogichok</td>
+                            <td>Alpeshbhai</td>
+                            <td class="text-warning">Accepted</td>
+                            <td>Need Stock</td>
+                            <td>dfg dfg dfg dfgdfg</td>
+                            <td class="tbl-action">
+                                <div class="tbl-action-group">
+
+                                    <button class="btn btn-xs text-color btn-icon btn-link collapse-arrow collapsed"
+                                        data-bs-toggle="collapse" (click)="toggleExpand()"
+                                        [attr.aria-expanded]="isExpanded" href="#table-collapse-child-1" role="button"
+                                        aria-expanded="false" aria-controls="table-collapse-child-1">
+                                        <i class="th th-outline-arrow-right-3"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="collapse" id="table-collapse-child-1">
+                            <td colspan="30">
+                                <div class="table-responsive">
+                                    <table class="table-theme table-hover table table-bordered ">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th class="">
+                                                    Item Details
+                                                </th>
+                                                <th>Location</th>
+                                                <th>Requested Qty</th>
+                                                <th>Approved Qty</th>
+                                                <th>Received Qty</th>
+                                                <th>Difference </th>
+                                                <th>Mismatch Status</th>
+                                                <th>Action</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of [1,2,3]">
+                                                <td class="tbl-user">
+                                                    <div class="tbl-user-checkbox-srno">
+
+                                                        <span>01.</span>
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image"><img
+                                                                    src="assets/images/dummy-product.png" alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text-action">
+                                                                <div class="tbl-user-text">
+                                                                    <p>Ink Pen</p>
+                                                                    <span>SKU #58545854585</span>
+                                                                </div>
+                                                                <div class="user-action">
+                                                                    <button class="btn-user-action">
+                                                                        <i class="th th-outline-close-circle"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Z11</td>
+                                                <td>500</td>
+                                                <td>450</td>
+                                                <td>400</td>
+                                                <td>50</td>
+                                                <td class="text-warning">Pending</td>
+
+                                                <td class="tbl-action">
+                                                    <div class="tbl-action-group">
+                                                        <button class="btn btn-xs btn-light-primary btn-icon"
+                                                            ngbTooltip="Tooltip" placement="bottom" container="body"
+                                                            triggers="hover">
+                                                            <i class="th th-outline-tick-circle"></i>
+                                                        </button>
+                                                        <button class="btn btn-xs btn-light-danger btn-icon"
+                                                            data-bs-toggle="modal" data-bs-target="#warningModal_3"
+                                                            ngbTooltip="Delete" placement="left" container="body"
+                                                            triggers="hover">
+                                                            <i class="th th-outline-slash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+
+                                            </tr>
+                                            <tr class="tbl-add-row">
+                                                <td class="tbl-user ">
+                                                    <div class="tbl-user-wrapper" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-auto-close="outside"
+                                                        data-bs-popper-config='{"strategy":"fixed"}'>
+                                                        <div class="tbl-user-image"><img
+                                                                src="assets/images/dummy-product.png" alt="valamji">
+                                                        </div>
+                                                        <div class="tbl-user-text tbl-form-group-borderless">
+                                                            <span class="text-color">Click to select item</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <ul class="dropdown-menu p-1 overflow-hidden"
+                                                        style="max-width: 340px; width: 100%;"
+                                                        aria-labelledby="tbl-dropdown">
+                                                        <div class="tbl-user tbl-user-item"
+                                                            *ngFor="let item of [1,2,3,4]">
+                                                            <div class="tbl-user-checkbox-srno">
+                                                                <div class="tbl-user-wrapper">
+                                                                    <div class="tbl-user-image"><img
+                                                                            src="assets/images/dummy-product.png"
+                                                                            alt="valamji">
+                                                                    </div>
+                                                                    <div class="tbl-user-text">
+                                                                        <p>Ink Pen</p>
+                                                                        <span>SKU #58545854585</span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="tbl-user-wrapper">
+
+                                                                    <div class="tbl-user-text">
+                                                                        <span class="d-block text-end">Stock On
+                                                                            Hand</span>
+                                                                        <p class=" text-end">12 C / 1500 P</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </ul>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group theme-ngselect">
+                                                        <ng-select class="" placeholder="Tables" [multiple]="false"
+                                                            [clearable]="false" [items]="demo2" bindLabel="name"
+                                                            bindValue="id" [(ngModel)]="selectedDemo2" appendTo="body">
+                                                        </ng-select>
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-action">
+                                                    <div class="tbl-action-group">
+
+                                                        <button class="btn btn-xs btn-light-success btn-icon"> <i
+                                                                class="th th-outline-tick-circle" ngbTooltip="Tooltip"
+                                                                placement="bottom" container="body"
+                                                                triggers="hover"></i>
+                                                        </button>
+                                                        <button class="btn btn-xs btn-light-danger btn-icon"
+                                                            ngbTooltip="Delete" placement="left" container="body"
+                                                            triggers="hover"> <i class="th th-outline-close-circle"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="tbl-add-new">
+                                                <td colspan="100">
+                                                    <button class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                                                            class="th-bold-add-circle"></i>
+                                                        Add New Row
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-container>
+                    <ng-container *ngFor="let item of [1,2]">
+                        <tr>
+                            <td class="tbl-bold">
+                                #545458
+                            </td>
+                            <td>02/08/2024</td>
+                            <td>Yogichok</td>
+                            <td>Alpeshbhai</td>
+                            <td class="text-primary">Inprogress</td>
+                            <td>Need Stock</td>
+                            <td>dfg dfg dfg dfgdfg</td>
+                            <td class="tbl-action">
+                                <div class="tbl-action-group">
+
+                                    <button class="btn btn-xs text-color btn-icon btn-link collapse-arrow collapsed"
+                                        data-bs-toggle="collapse" (click)="toggleExpand()"
+                                        [attr.aria-expanded]="isExpanded" href="#table-collapse-child-1" role="button"
+                                        aria-expanded="false" aria-controls="table-collapse-child-1">
+                                        <i class="th th-outline-arrow-right-3"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="collapse" id="table-collapse-child-1">
+                            <td colspan="30">
+                                <div class="table-responsive">
+                                    <table class="table-theme table-hover table table-bordered ">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th class="">
+                                                    Item Details
+                                                </th>
+                                                <th>Location</th>
+                                                <th>Requested Qty</th>
+                                                <th>Approved Qty</th>
+                                                <th>Received Qty</th>
+                                                <th>Difference </th>
+                                                <th>Mismatch Status</th>
+                                                <th>Action</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of [1,2,3]">
+                                                <td class="tbl-user">
+                                                    <div class="tbl-user-checkbox-srno">
+
+                                                        <span>01.</span>
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image"><img
+                                                                    src="assets/images/dummy-product.png" alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text-action">
+                                                                <div class="tbl-user-text">
+                                                                    <p>Ink Pen</p>
+                                                                    <span>SKU #58545854585</span>
+                                                                </div>
+                                                                <div class="user-action">
+                                                                    <button class="btn-user-action">
+                                                                        <i class="th th-outline-close-circle"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Z11</td>
+                                                <td>500</td>
+                                                <td>450</td>
+                                                <td>400</td>
+                                                <td>50</td>
+                                                <td class="text-warning">Pending</td>
+
+                                                <td class="tbl-action">
+                                                    <div class="tbl-action-group">
+                                                        <button class="btn btn-xs btn-light-primary btn-icon"
+                                                            ngbTooltip="Tooltip" placement="bottom" container="body"
+                                                            triggers="hover">
+                                                            <i class="th th-outline-tick-circle"></i>
+                                                        </button>
+                                                        <button class="btn btn-xs btn-light-danger btn-icon"
+                                                            data-bs-toggle="modal" data-bs-target="#warningModal_3"
+                                                            ngbTooltip="Delete" placement="left" container="body"
+                                                            triggers="hover">
+                                                            <i class="th th-outline-slash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+
+                                            </tr>
+                                            <tr class="tbl-add-row">
+                                                <td class="tbl-user ">
+                                                    <div class="tbl-user-wrapper" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-auto-close="outside"
+                                                        data-bs-popper-config='{"strategy":"fixed"}'>
+                                                        <div class="tbl-user-image"><img
+                                                                src="assets/images/dummy-product.png" alt="valamji">
+                                                        </div>
+                                                        <div class="tbl-user-text tbl-form-group-borderless">
+                                                            <span class="text-color">Click to select item</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <ul class="dropdown-menu p-1 overflow-hidden"
+                                                        style="max-width: 340px; width: 100%;"
+                                                        aria-labelledby="tbl-dropdown">
+                                                        <div class="tbl-user tbl-user-item"
+                                                            *ngFor="let item of [1,2,3,4]">
+                                                            <div class="tbl-user-checkbox-srno">
+                                                                <div class="tbl-user-wrapper">
+                                                                    <div class="tbl-user-image"><img
+                                                                            src="assets/images/dummy-product.png"
+                                                                            alt="valamji">
+                                                                    </div>
+                                                                    <div class="tbl-user-text">
+                                                                        <p>Ink Pen</p>
+                                                                        <span>SKU #58545854585</span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="tbl-user-wrapper">
+
+                                                                    <div class="tbl-user-text">
+                                                                        <span class="d-block text-end">Stock On
+                                                                            Hand</span>
+                                                                        <p class=" text-end">12 C / 1500 P</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </ul>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group theme-ngselect">
+                                                        <ng-select class="" placeholder="Tables" [multiple]="false"
+                                                            [clearable]="false" [items]="demo2" bindLabel="name"
+                                                            bindValue="id" [(ngModel)]="selectedDemo2" appendTo="body">
+                                                        </ng-select>
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-action">
+                                                    <div class="tbl-action-group">
+
+                                                        <button class="btn btn-xs btn-light-success btn-icon"
+                                                            ngbTooltip="Tooltip" placement="bottom" container="body"
+                                                            triggers="hover"> <i class="th th-outline-tick-circle"></i>
+                                                        </button>
+                                                        <button class="btn btn-xs btn-light-danger btn-icon"
+                                                            ngbTooltip="Delete" placement="left" container="body"
+                                                            triggers="hover"> <i class="th th-outline-close-circle"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="tbl-add-new">
+                                                <td colspan="100">
+                                                    <button class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                                                            class="th-bold-add-circle"></i>
+                                                        Add New Row
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-container>
+                    <ng-container *ngFor="let item of [1,2]">
+                        <tr>
+                            <td class="tbl-bold">
+                                #545458
+                            </td>
+                            <td>02/08/2024</td>
+                            <td>Yogichok</td>
+                            <td>Alpeshbhai</td>
+                            <td class="text-success">Received</td>
+                            <td>Need Stock</td>
+                            <td>dfg dfg dfg dfgdfg</td>
+                            <td class="tbl-action">
+                                <div class="tbl-action-group">
+
+                                    <button class="btn btn-xs text-color btn-icon btn-link collapse-arrow collapsed"
+                                        data-bs-toggle="collapse" (click)="toggleExpand()"
+                                        [attr.aria-expanded]="isExpanded" href="#table-collapse-child-1" role="button"
+                                        aria-expanded="false" aria-controls="table-collapse-child-1">
+                                        <i class="th th-outline-arrow-right-3"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="collapse" id="table-collapse-child-1">
+                            <td colspan="30">
+                                <div class="table-responsive">
+                                    <table class="table-theme table-hover table table-bordered ">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th class="">
+                                                    Item Details
+                                                </th>
+                                                <th>Location</th>
+                                                <th>Requested Qty</th>
+                                                <th>Approved Qty</th>
+                                                <th>Received Qty</th>
+                                                <th>Difference </th>
+                                                <th>Mismatch Status</th>
+                                                <th>Action</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of [1,2,3]">
+                                                <td class="tbl-user">
+                                                    <div class="tbl-user-checkbox-srno">
+
+                                                        <span>01.</span>
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image"><img
+                                                                    src="assets/images/dummy-product.png" alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text-action">
+                                                                <div class="tbl-user-text">
+                                                                    <p>Ink Pen</p>
+                                                                    <span>SKU #58545854585</span>
+                                                                </div>
+                                                                <div class="user-action">
+                                                                    <button class="btn-user-action">
+                                                                        <i class="th th-outline-close-circle"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Z11</td>
+                                                <td>500</td>
+                                                <td>450</td>
+                                                <td>400</td>
+                                                <td>50</td>
+                                                <td class="text-warning">Pending</td>
+
+                                                <td class="tbl-action">
+                                                    <div class="tbl-action-group">
+                                                        <button class="btn btn-xs btn-light-primary btn-icon"
+                                                            ngbTooltip="Tooltip" placement="bottom" container="body"
+                                                            triggers="hover">
+                                                            <i class="th th-outline-tick-circle"></i>
+                                                        </button>
+                                                        <button class="btn btn-xs btn-light-danger btn-icon"
+                                                            data-bs-toggle="modal" data-bs-target="#warningModal_3"
+                                                            ngbTooltip="Delete" placement="left" container="body"
+                                                            triggers="hover">
+                                                            <i class="th th-outline-slash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+
+                                            </tr>
+                                            <tr class="tbl-add-row">
+                                                <td class="tbl-user ">
+                                                    <div class="tbl-user-wrapper" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-auto-close="outside"
+                                                        data-bs-popper-config='{"strategy":"fixed"}'>
+                                                        <div class="tbl-user-image"><img
+                                                                src="assets/images/dummy-product.png" alt="valamji">
+                                                        </div>
+                                                        <div class="tbl-user-text tbl-form-group-borderless">
+                                                            <span class="text-color">Click to select item</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <ul class="dropdown-menu p-1 overflow-hidden"
+                                                        style="max-width: 340px; width: 100%;"
+                                                        aria-labelledby="tbl-dropdown">
+                                                        <div class="tbl-user tbl-user-item"
+                                                            *ngFor="let item of [1,2,3,4]">
+                                                            <div class="tbl-user-checkbox-srno">
+                                                                <div class="tbl-user-wrapper">
+                                                                    <div class="tbl-user-image"><img
+                                                                            src="assets/images/dummy-product.png"
+                                                                            alt="valamji">
+                                                                    </div>
+                                                                    <div class="tbl-user-text">
+                                                                        <p>Ink Pen</p>
+                                                                        <span>SKU #58545854585</span>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="tbl-user-wrapper">
+
+                                                                    <div class="tbl-user-text">
+                                                                        <span class="d-block text-end">Stock On
+                                                                            Hand</span>
+                                                                        <p class=" text-end">12 C / 1500 P</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </ul>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-form-group-borderless">
+                                                    <div class="form-group theme-ngselect">
+                                                        <ng-select class="" placeholder="Tables" [multiple]="false"
+                                                            [clearable]="false" [items]="demo2" bindLabel="name"
+                                                            bindValue="id" [(ngModel)]="selectedDemo2" appendTo="body">
+                                                        </ng-select>
+                                                    </div>
+                                                </td>
+                                                <td class="tbl-action">
+                                                    <div class="tbl-action-group">
+
+                                                        <button class="btn btn-xs btn-light-success btn-icon"
+                                                            ngbTooltip="Tooltip" placement="bottom" container="body"
+                                                            triggers="hover"> <i class="th th-outline-tick-circle"></i>
+                                                        </button>
+                                                        <button class="btn btn-xs btn-light-danger btn-icon"
+                                                            ngbTooltip="Delete" placement="left" container="body"
+                                                            triggers="hover"> <i class="th th-outline-close-circle"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="tbl-add-new">
+                                                <td colspan="100">
+                                                    <button class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                                                            class="th-bold-add-circle"></i>
+                                                        Add New Row
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+    <app-pagination></app-pagination>
+</div>
+
+<!-- ---------------------------- warning Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-warning-two fade" id="warningModal_3" tabindex="-1"
+    aria-labelledby="warningModal_3Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-slash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>Do you want to reject request ?</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">No</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Yes, Reject</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ---------------------------- wanrning Modal ----------------------------- -->

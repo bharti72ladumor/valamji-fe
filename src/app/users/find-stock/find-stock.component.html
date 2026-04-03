@@ -1,0 +1,429 @@
+<div class="page-content">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Find Stock</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+                triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="page-filters">
+            <div class="page-filters-left">
+                <div class="form-group form-group-sm filter-search">
+                    <div class="form-group-icon-start">
+                        <i class="th th-outline-search-normal-1 icon-broder "></i>
+                        <input type="text" class="form-control" placeholder="Container No / Bill No">
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-icon-text btn-sm">
+                    <i class="th th-outline-search-normal"></i>Search
+                </button>
+            </div>
+            <div class="page-filters-right">
+
+                <app-table-column-filter-dropdown />
+            </div>
+        </div>
+
+        <div class="card card-theme card-table-sticky3">
+            <div class="card-body p-0">
+
+                <div class="accordion accordion-group mb-5" id="accordionSingle">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="accordionSingleHeadingOne">
+                            <button class="accordion-button without-arrow" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#accordionSingleCollapseOne" aria-expanded="true"
+                                aria-controls="accordionSingleCollapseOne">
+                                <div class="accordion-header-left">
+                                    <ul class="accordion-header-item  accordion-header-item-normal">
+                                        <li> Container No :<b>54525</b> </li>
+                                        <li> Loaded Date :<b>5/10/2024</b> </li>
+                                        <li> Carton :<b>150</b> </li>
+                                        <li> Total Amount :<b>₹1000</b> </li>
+                                        <li>
+                                            <div class="dropdown dropdown-with-card">
+                                                <button id="tbl-transport-dropdown" class="btn-link text-primary"
+                                                    data-bs-toggle="dropdown" aria-expanded="false"
+                                                    data-bs-auto-close="outside"
+                                                    data-bs-popper-config='{"strategy":"fixed"}'>
+                                                    <i class="th th-outline-truck"></i>
+                                                </button>
+
+                                                <div class="dropdown-menu" aria-labelledby="tbl-transport-dropdown">
+                                                    <div class="card-responsive">
+                                                        <div class="card card-theme4 without-shadow-card-grid">
+                                                            <div class="card-header">
+                                                                <div class="card-header-left">
+                                                                    <div class="card-header-title">
+                                                                        <h2>Transport Details</h2>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="card-header-right">
+                                                                    <button
+                                                                        class="btn btn-xs btn-transparent btn-icon text-black column-filter-dropdown-close"
+                                                                        data-bs-dismiss="dropdown" aria-label="Close">
+                                                                        <i class="th th-close m-0"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-body ">
+                                                                <div class="card-grid-details">
+                                                                    <ul class="inline-list">
+                                                                        <li>
+                                                                            <label>e-Way Bill No</label>
+                                                                            <span
+                                                                                class="text-primary">654654656265</span>
+                                                                        </li>
+                                                                        <li>
+                                                                            <label>e-Way Bill Date</label>
+                                                                            <span>17/09/2024</span>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="accordion-header-right">
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="accordionSingleCollapseOne" class="accordion-collapse collapse show"
+                            aria-labelledby="accordionSingleHeadingOne" data-bs-parent="#accordionSingle">
+                            <div class="accordion-body tbl-accordion-body">
+
+                                <div class="table-responsive">
+                                    <table class="table-theme table-hover table table-bordered table-sticky">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th>Item Details</th>
+                                                <th>Purchase <br />Breach Qty</th>
+                                                <th>Season Date</th>
+                                                <th>Advance PO <br /> Date</th>
+                                                <th>Average Price <br />(Surat)</th>
+                                                <th>Sale Price</th>
+                                                <th>Marka</th>
+                                                <th>Color</th>
+                                                <th>Remarks</th>
+                                                <th>English <br />Comment</th>
+                                                <th>China <br />Comment</th>
+                                                <th>Payment <br />Status</th>
+                                                <th>Item Status</th>
+                                                <th>Order Date</th>
+                                                <th>Expected <br />Delivery Date</th>
+                                                <th>PO Carton</th>
+                                                <th>Received <br />Cartons [CH]</th>
+                                                <th>Receive Id <br />[CH]</th>
+                                                <th>PCS/Carton</th>
+                                                <th>Total Qty</th>
+                                                <th>Pending Qty <br />(Carton)</th>
+                                                <th>Total Pending <br />Qty</th>
+                                                <th>Price /PCS <br />(RMB)</th>
+                                                <th>Total Price <br />(RMB)</th>
+                                                <th>Expected <br />Delivery <br />(RMB)</th>
+                                                <th>Total Price <br />(RMB) + (Ship. Exp.)</th>
+                                                <th>Conv. Rate</th>
+                                                <th>Total Conv. <br />Amount (INR)</th>
+                                                <th>China Final <br />Expected Cost <br />(Padatar)/PCS
+                                                </th>
+                                                <th>Carrying Type</th>
+                                                <th>Item <br />Dimension</th>
+                                                <th>Dimensions <br />Age</th>
+                                                <th class="tbl-bg-secondary">CBM/Carton</th>
+                                                <th class="tbl-bg-secondary">Total CBM</th>
+                                                <th class="tbl-bg-secondary">CBM Price</th>
+                                                <th class="tbl-bg-secondary">Total CBM <br />Expense (₹)
+                                                </th>
+                                                <th class="tbl-bg-secondary">Shipping <br />Expense/PCS
+                                                </th>
+                                                <th>Transportation <br />charges <br />[Mumbai to
+                                                    Surat]/Carton</th>
+                                                <th>Total <br />Transportation <br />charges
+                                                    <br />[Mumbai to Surat]
+                                                </th>
+                                                <th>Transportation <br />charges <br />[Mumbai to Surat]
+                                                    / PCS</th>
+                                                <th>Total <br />Insurance (₹)</th>
+                                                <th>Insurance <br />(₹)/PCS</th>
+                                                <th>GST <br />Amount/PCS</th>
+                                                <th>Crane <br />Expense [Total]</th>
+                                                <th>Crane <br />Expense/PCS</th>
+                                                <th>Total Expense</th>
+                                                <th>China <br />To Surat <br />Final <br />Price
+                                                    <br />(Padatar)
+                                                </th>
+                                                <th class="tbl-bg-secondary-two"> Weight<br />/Carton
+                                                </th>
+                                                <th class="tbl-bg-secondary-two"> Total Weight </th>
+                                                <th class="tbl-bg-secondary-two"> Weight / <br />Kg (Rs)
+                                                </th>
+                                                <th class="tbl-bg-secondary-two"> Total Load. <br />AMT
+                                                    [Weight] (₹) </th>
+                                                <th class="tbl-bg-secondary-two"> Shipping <br />Cost /
+                                                    Piece (₹) </th>
+                                                <th class="tbl-bg-secondary-two"> Total Shipping <br />
+                                                    Expense / Weight </th>
+                                                <th class="tbl-bg-success"> Percentage -<br /> [%]</th>
+                                                <th class="tbl-bg-success"> Total Expense <br />/ Piece
+                                                    (₹) [%]</th>
+                                                <th class="tbl-bg-success"> Total Final<br /> Cost /
+                                                    <br />Piece(₹) [%]
+                                                </th>
+                                                <th class="tbl-bg-danger"> Item Amount <br />(₹) [Fixed]
+                                                </th>
+                                                <th class="tbl-bg-danger"> Total Item <br />Amount
+                                                    (₹)<br /> [Fixed]</th>
+                                                <th class="tbl-bg-primary">Expense/PCS </th>
+                                                <th class="tbl-bg-primary"> Total Item <br />Amount (₹)
+                                                </th>
+                                                <th>Last 3 <br />Purchase <br />[Shop No, Price,<br />
+                                                    Cartons]</th>
+                                                <th>Inquiry Shop<br /> with price</th>
+                                                <th>Inquiry <br />(Cus Count) - <br />[Inquiry
+                                                    <br />(Total
+                                                    inq. Count)]
+                                                </th>
+                                                <th>Container No</th>
+                                                <th>Real Carton<br /> LxWxH cm</th>
+                                                <th>Real CBM/<br /> Carton</th>
+                                                <th>Total Real<br /> CBM</th>
+                                                <th>Real Weight/<br /> Carton (kg)</th>
+                                                <th>GST Invoice <br />Status</th>
+                                                <th>Photo/Video<br /> Upload</th>
+                                                <th>QC Checklist</th>
+                                                <th>CHA - <br />Importer</th>
+                                                <th>Received ID</th>
+                                                <th>GST Amount</th>
+                                                <th>GST TAX <br />Amount</th>
+                                                <th>Extra Expense</th>
+                                                <th>Purchase <br />Ratio</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of [1,2]">
+                                                <td class="tbl-user">
+                                                    <div class="tbl-user-checkbox-srno">
+
+                                                        <span>01.</span>
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image">
+                                                                <img src="assets/images/dummy-product.png"
+                                                                    alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text-action">
+                                                                <div class="tbl-user-text">
+                                                                    <p>VO-58554</p>
+                                                                    <span>Water Bottle</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>300</td>
+                                                <td>10-10 to 25-10</td>
+                                                <td>01-08</td>
+                                                <td>60</td>
+                                                <td>70</td>
+                                                <td>
+                                                    A042 <br />
+                                                    ZO-2354-24-10A<br />
+                                                    100 Pcs. <br />
+                                                    10 x 12 x 15 cm. <br />
+                                                    [CMT-China]
+                                                </td>
+
+                                                <td>Blue</td>
+                                                <td>sadsfsdfsd</td>
+                                                <td>sadsfsdfsd</td>
+                                                <td>sadsfsdfsd</td>
+
+                                                <td>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-warning  fw-400 fs-12 py-1">
+                                                        Pending
+                                                    </button>
+                                                </td>
+
+                                                <td>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-warning  fw-400 fs-12 py-1">
+                                                        RC-China
+                                                    </button>
+                                                </td>
+                                                <td>
+                                                    10/8/2024
+                                                </td>
+                                                <td>10/8/2024</td>
+                                                <td>
+                                                    <span class="d-block w-100">10</span>
+                                                </td>
+                                                <td>
+                                                    <span>10</span>
+                                                </td>
+                                                <td>
+                                                    <span class="d-block w-100">#REC54525</span>
+                                                    <span class="d-block w-100">5/10/2024</span>
+                                                </td>
+                                                <td>100</td>
+                                                <td>1000</td>
+                                                <td>0</td>
+                                                <td>0</td>
+                                                <td>0</td>
+                                                <td>8000</td>
+                                                <td>100</td>
+                                                <td>8100</td>
+                                                <td>12.05</td>
+                                                <td>101250</td>
+                                                <td>101.50</td>
+                                                <td>CBM</td>
+                                                <td>50 x 40 x 35</td>
+                                                <td>254 days</td>
+                                                <td>0.07</td>
+                                                <td>0.7</td>
+                                                <td>12000</td>
+                                                <td>8400</td>
+                                                <td>8.4</td>
+                                                <td>70</td>
+                                                <td>700</td>
+                                                <td>0.7</td>
+                                                <td>1012.5</td>
+                                                <td>1.0125</td>
+                                                <td>5.5</td>
+                                                <td>2000.0</td>
+                                                <td>2.0</td>
+                                                <td>9.2</td>
+                                                <td>118.8</td>
+                                                <td>20</td>
+                                                <td>200</td>
+                                                <td>60</td>
+                                                <td>12000</td>
+                                                <td>12</td>
+                                                <td>122.4</td>
+                                                <td>30.0</td>
+                                                <td>30.4</td>
+                                                <td>140.8</td>
+                                                <td>110.4</td>
+                                                <td>119.6</td>
+                                                <td>50.0</td>
+                                                <td>160.4</td>
+                                                <td>
+                                                    1520, 50, 12C<br />
+                                                    3020, 40, 20C<br />
+                                                    1020, 80, 10C
+                                                </td>
+                                                <td>
+                                                    1520, 50<br />
+                                                    3020, 40<br />
+                                                    1020, 80
+                                                </td>
+                                                <td>
+                                                    10 [50]
+                                                </td>
+                                                <td>#585452</td>
+                                                <td>20 x 20 x 12 cm</td>
+                                                <td>0.7</td>
+                                                <td>7.0</td>
+                                                <td>10</td>
+                                                <td>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-warning  fw-400 fs-12 py-1">
+                                                        Pending
+                                                    </button>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-xs btn-light-white btn-icon-text"
+                                                        ngbTooltip="Tooltip" placement="bottom" container="body"
+                                                        triggers="hover">
+                                                        <i class="th th-outline-attach-circle"></i> 2
+                                                    </button>
+                                                    <button
+                                                        class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12 py-1"><i
+                                                            class="th-outline-add-circle"></i>Add
+                                                        Photos
+                                                    </button>
+                                                </td>
+                                                <td>
+                                                    <div
+                                                        class="dropdown dropdown-multiple-category multiple-category-layer1">
+                                                        <button
+                                                            class="btn btn-sm btn-link btn-icon-text text-primary fw-400 fs-12 py-1"
+                                                            type="button" data-bs-toggle="dropdown"
+                                                            aria-expanded="false" data-bs-auto-close="outside"
+                                                            data-bs-popper-config='{"strategy":"fixed"}'>
+                                                            <i class="th-outline-add-circle"></i>Add
+                                                        </button>
+                                                        <div class="dropdown-menu dropdown-menu-wrapper">
+                                                            <div class="card-dropdown-menu">
+                                                                <div class="card-dropdown-menu-header">
+                                                                    <div class="dropdown-menu-header-filter">
+                                                                        <div
+                                                                            class="dropdown-menu-header-filter-left w-100">
+                                                                            <div class="form-group form-group-sm mb-0 ">
+                                                                                <div class="form-group-icon-start">
+                                                                                    <i
+                                                                                        class="th th-outline-search-normal-1 icon-broder"></i>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        placeholder="Search ">
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <hr class="mb-0">
+                                                                </div>
+                                                                <div class="card-dropdown-menu-body pt-0">
+                                                                    <ul class="mb-0">
+                                                                        <li><a class="dropdown-item">Electric
+                                                                                item</a></li>
+                                                                        <li><a class="dropdown-item active">Electric
+                                                                                item</a>
+                                                                        </li>
+                                                                        <li><a class="dropdown-item">Electric
+                                                                                item</a></li>
+                                                                        <li><a class="dropdown-item">Electric
+                                                                                item</a></li>
+                                                                        <li><a class="dropdown-item">Electric
+                                                                                item</a></li>
+                                                                        <li><a class="dropdown-item">Electric
+                                                                                item</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td>10.5</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="paginationbox pagination-fixed">
+            <app-pagination></app-pagination>
+        </div>
+    </div>
+</div>

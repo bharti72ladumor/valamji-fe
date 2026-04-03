@@ -1,0 +1,596 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Carton Mapping</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-primary">Raise Audit Request</button>
+      <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/po-local']">
+        <i class="th th-close"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="text" class="form-control" placeholder="Search by Marka">
+          </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+          <ng-select placeholder="Container" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+            bindValue="id" [(ngModel)]="selectedDemo1">
+          </ng-select>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+          <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Export
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+      </div>
+    </div>
+    <div class="card card-theme card-table-sticky3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered ">
+            <thead class="border-less">
+              <tr>
+                <th>Item Details</th>
+                <th>Marka</th>
+                <th>CONT No</th>
+                <th>Arrive CTN</th>
+                <th>Customer Order</th>
+                <th>Pending</th>
+                <th>YC</th>
+                <th>MV</th>
+                <th>Valamji</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of [1,2,3,4,5]">
+                <td class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <span>01.</span>
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image">
+                        <img src="assets/images/avatar.jpg" alt="valamji">
+                      </div>
+                      <div class="tbl-user-text-action">
+                        <div class="tbl-user-text">
+                          <p>Ink Pen</p>
+                          <span>SKU #58545854585</span>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>LOC-85858</td>
+                <td>54555, 545585</td>
+                <td>50</td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter Customer Order">
+                  </div>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="Customer Order" [multiple]="false" [clearable]="false" [items]="demo"
+                      bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>20</td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter YC">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="YC" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                      bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter MV">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="MV" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                      bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="Valamji" [multiple]="false" [clearable]="false" [items]="demo"
+                      bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+              class="th th-outline-tick-circle"></i>Save</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Carton Mapping (Warehouse Allocation)</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-primary">Raise Audit Request</button>
+      <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/po-local']">
+        <i class="th th-close"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="text" class="form-control" placeholder="Search by Marka">
+          </div>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+          <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Export
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+      </div>
+    </div>
+    <div class="card card-theme card-table-sticky3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered ">
+            <thead class="border-less">
+              <tr>
+                <th rowspan="2">Item Details</th>
+                <th rowspan="2">Marka</th>
+                <th rowspan="2">Carton <br />(In Transit)</th>
+                <th colspan="2" class="text-center">Valamji</th>
+                <th rowspan="2">Tulsi Chowk</th>
+                <th rowspan="2">Atodara</th>
+              </tr>
+              <tr>
+                <th class="text-center border-0 w180">Available</th>
+                <th class="text-center border-0 w180">Mapped Qty</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of [1,2,3,4,5]">
+                <td class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <span>01.</span>
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image">
+                        <img src="assets/images/avatar.jpg" alt="valamji">
+                      </div>
+                      <div class="tbl-user-text-action">
+                        <div class="tbl-user-text">
+                          <p>Ink Pen</p>
+                          <span>SKU #58545854585</span>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <p class="mb-0">ZO-5455-42-9A</p>
+                  <p class="mb-0">500 PCS</p>
+                  <p class="mb-0">20x20x20 cm</p>
+                  <p class="mb-0">Black</p>
+                  <p class="mb-0">[ENG] Comment</p>
+                </td>
+                <td>13</td>
+                <td colspan="2">
+                  <div class="tbl-form-group-inline mb-2">
+                    <span>Z11</span>
+                    <div class="form-group form-group-sm">
+                      <div class="form-group-icon-end">
+                        <i class="th th-outline-tick-circle text-primary"></i>
+                        <input type="text" class="form-control" placeholder="Available">
+                      </div>
+                    </div>
+                    <div class="form-group form-group-sm">
+                      <input type="text" class="form-control" placeholder="Mapped Qty">
+                    </div>
+                  </div>
+                  <div class="button-group mb-2">
+                    <button class="btn btn-sm btn-icon-text btn-link fw-400 text-primary">
+                      <i class="th th-outline-add-circle"></i>Add New
+                    </button>
+                    <button class="btn btn-sm btn-icon-text btn-link fw-400 text-warning">
+                      <i class="th th-outline-box"></i>Stock Transfer
+                    </button>
+                  </div>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="Option" [multiple]="false" [clearable]="false" [items]="demo"
+                      bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="Option" [multiple]="false" [clearable]="false" [items]="demo"
+                      bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="Option" [multiple]="false" [clearable]="false" [items]="demo"
+                      bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+              class="th th-outline-tick-circle"></i>Save</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Carton Mapping (Location Allocation)</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-primary">Raise Audit Request</button>
+      <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/po-local']">
+        <i class="th th-close"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="text" class="form-control" placeholder="Search by Marka">
+          </div>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+          <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Export
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+      </div>
+    </div>
+    <div class="card card-theme card-table-sticky3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered ">
+            <thead class="border-less">
+              <tr>
+                <th rowspan="2">Item Details</th>
+                <th rowspan="2">Marka</th>
+                <th rowspan="2">Carton <br />(In Transit)</th>
+                <th colspan="2" class="text-center">Valamji</th>
+              </tr>
+              <tr>
+                <th class="text-center border-0 w180">Available</th>
+                <th class="text-center border-0 w180">Mapped Qty</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of [1,2,3,4,5]">
+                <td class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <span>01.</span>
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image">
+                        <img src="assets/images/avatar.jpg" alt="valamji">
+                      </div>
+                      <div class="tbl-user-text-action">
+                        <div class="tbl-user-text">
+                          <p>Ink Pen</p>
+                          <span>SKU #58545854585</span>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <p class="mb-0">ZO-5455-42-9A</p>
+                  <p class="mb-0">500 PCS</p>
+                  <p class="mb-0">20x20x20 cm</p>
+                  <p class="mb-0">Black</p>
+                  <p class="mb-0">[ENG] Comment</p>
+                </td>
+                <td>13</td>
+                <td colspan="2">
+                  <div class="tbl-form-group-inline mb-2">
+                    <span>Z11</span>
+                    <div class="form-group form-group-sm">
+                      <div class="form-group-icon-end">
+                        <i class="th th-outline-tick-circle text-primary"></i>
+                        <input type="text" class="form-control" placeholder="Available">
+                      </div>
+                    </div>
+                    <div class="form-group form-group-sm">
+                      <input type="text" class="form-control" placeholder="Mapped Qty">
+                    </div>
+                  </div>
+                  <div class="tbl-form-group-inline mb-2">
+                    <span>A12</span>
+                    <div class="form-group form-group-sm">
+                      <div class="form-group-icon-end">
+                        <i class="th th-outline-tick-circle text-primary"></i>
+                        <input type="text" class="form-control" placeholder="Available">
+                      </div>
+                    </div>
+                    <div class="form-group form-group-sm">
+                      <input type="text" class="form-control" placeholder="Mapped Qty">
+                    </div>
+                  </div>
+                  <div class="button-group mb-2">
+                    <button class="btn btn-sm btn-icon-text btn-link fw-400 text-primary">
+                      <i class="th th-outline-add-circle"></i>Add New
+                    </button>
+                    <button class="btn btn-sm btn-icon-text btn-link fw-400 text-warning">
+                      <i class="th th-outline-box"></i>Stock Transfer
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+              class="th th-outline-tick-circle"></i>Save</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Carton Mapping (Branch Allocation)</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-primary">Raise Audit Request</button>
+      <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/po-local']">
+        <i class="th th-close"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="page-filters">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input type="text" class="form-control" placeholder="Search by Marka">
+          </div>
+        </div>
+        <div class="form-group theme-ngselect form-group-sm">
+          <ng-select placeholder="Container" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+            bindValue="id" [(ngModel)]="selectedDemo1">
+          </ng-select>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <div class="dropdown export-dropdown">
+          <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Export
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <app-table-column-filter-dropdown />
+      </div>
+    </div>
+    <div class="card card-theme card-table-sticky3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table-theme table-hover table table-bordered ">
+            <thead class="border-less">
+              <tr>
+                <th>Item Details</th>
+                <th>Marka</th>
+                <th>Container No</th>
+                <th>Carton<br />(In Transit)</th>
+                <th>Customer Order</th>
+                <th>Pending</th>
+                <th>YC</th>
+                <th>MV</th>
+                <th>Valamji</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of [1,2,3,4,5]">
+                <td class="tbl-user">
+                  <div class="tbl-user-checkbox-srno">
+                    <span>01.</span>
+                    <div class="tbl-user-wrapper">
+                      <div class="tbl-user-image">
+                        <img src="assets/images/avatar.jpg" alt="valamji">
+                      </div>
+                      <div class="tbl-user-text-action">
+                        <div class="tbl-user-text">
+                          <p>Ink Pen</p>
+                          <span>SKU #58545854585</span>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <p class="mb-0">ZO-5455-42-9A</p>
+                  <p class="mb-0">500 PCS</p>
+                  <p class="mb-0">20x20x20 cm</p>
+                  <p class="mb-0">Black</p>
+                  <p class="mb-0">[ENG] Comment</p>
+                </td>
+                <td>54555, 545585</td>
+                <td>50</td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter Customer Order">
+                  </div>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="Customer Order" [multiple]="false" [clearable]="false" [items]="demo"
+                      bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>20</td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter YC">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="YC" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                      bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter MV">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="MV" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                      bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+                <td>
+                  <div class="form-group mb-2">
+                    <input type="text" class="form-control" placeholder="Enter">
+                  </div>
+                  <p class="mb-1">Avl. Qty: 50</p>
+                  <p class="mb-1">Breach : 500</p>
+                  <div class="form-group theme-ngselect form-border-less">
+                    <ng-select placeholder="Valamji" [multiple]="false" [clearable]="false" [items]="demo"
+                      bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                    </ng-select>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+              class="th th-outline-tick-circle"></i>Save</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

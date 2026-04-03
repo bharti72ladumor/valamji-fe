@@ -1,0 +1,295 @@
+<div class="card card-theme ">
+  <div class="card-body pt-0">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card card-theme4 ">
+          <div class="card-header">
+            <div class="card-header-left">
+              <div class="card-header-title">
+                <h2>Company Details</h2>
+              </div>
+            </div>
+            <div class="card-header-right"></div>
+          </div>
+          <div class="card-body p-0">
+            <div class="reg-overview-company-details card-body-wrapper">
+              <div class="reg-overview-company-image">
+                <img
+                  [src]="regObjDetail.formattedName ? (utilsService.imgPath + regObjDetail.formattedName) : 'assets/images/avatar-default.svg'"
+                  alt="Valamji">
+              </div>
+              <div class="reg-overview-company-content">
+                <div class="reg-overview-company-title">
+                  <h6>{{regObjDetail?.firstName}} {{regObjDetail?.middleName}} {{regObjDetail?.lastName}}</h6>
+                  <p><span>{{regObjDetail?.email}}</span><span>{{regObjDetail?.countryMaster?.countryExtension}}
+                      {{regObjDetail?.phone}}</span></p>
+                </div>
+                <div class="reg-overview-company-genral-details">
+                  <p><label>Company Name</label> <span>{{regObjDetail?.companyName ? regObjDetail.companyName :
+                      '-'}}</span></p>
+                  <p><label>Display Name</label> <span>{{regObjDetail?.displayName ? regObjDetail.displayName :
+                      '-'}}</span></p>
+                  <p><label>PAN Number</label> <span>{{regObjDetail?.otherDetail?.panNo ?
+                      regObjDetail?.otherDetail?.panNo :
+                      '-'}}</span></p>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0">
+            <div class="reg-overview-contact-person card-body-wrapper"
+              *ngIf="!utilsService.isEmptyObjectOrNullUndefined(regObjDetail.contactPersonList)">
+              <div class="reg-overview-contact-person-title">
+                <div class="reg-overview-contact-person-title-left">
+                  <h6>Contact Person</h6>
+                </div>
+                <div class="reg-overview-contact-person-title-right"></div>
+              </div>
+              <div class="reg-overview-contact-person-card"
+                *ngFor="let item of regObjDetail.contactPersonList; index as i">
+                <div class="reg-overview-contact-image">
+                  <i class="th th-outline-user"></i>
+                </div>
+                <div class="reg-overview-contact-content">
+                  <div class="reg-overview-contact-title">
+                    <h6>{{item.firstName ? item.firstName : '-'}} {{item.lastName ? item.lastName : '-'}}</h6>
+                  </div>
+                  <div class="reg-overview-contact-genral-details">
+                    <p><label>Email</label><span>{{item.email || '-'}}</span></p>
+                    <p><label>Phone</label><span>{{item.country?.countryExtension}} {{item.phoneNo}}</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0">
+
+            <div class="reg-overview-contact-person card-body-wrapper">
+              <div class="reg-overview-contact-person-title">
+                <div class="reg-overview-contact-person-title-left">
+                  <h6>Bank Account Details</h6>
+                </div>
+                <div class="reg-overview-contact-person-title-right"></div>
+              </div>
+              <div class="reg-overview-contact-person-card">
+                <div class="reg-overview-contact-image">
+                  <i class="th th-outline-bank"></i>
+                </div>
+                <div class="reg-overview-contact-content">
+
+                  <div class="reg-overview-contact-title">
+                    <h6>{{regObjDetail.bankDetail?.bankName ? regObjDetail.bankDetail?.bankName : '-'}}</h6>
+                    <p><span>Acc. No: {{regObjDetail.bankDetail?.accountNo ? regObjDetail.bankDetail?.accountNo :
+                        '-'}}</span></p>
+                  </div>
+
+                  <div class="reg-overview-contact-genral-details">
+                    <p>
+                      <label>IFSC</label>
+                      <span>{{regObjDetail.bankDetail?.ifsc ? regObjDetail.bankDetail?.ifsc : '-'}}</span>
+                    </p>
+                    <p>
+                      <label>Account Holder</label>
+                      <span>{{regObjDetail.bankDetail?.holderName ? regObjDetail.bankDetail?.holderName : '-'}}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="m-0">
+
+            <!-- <div class="reg-overview-contact-person card-body-wrapper">
+              <div class="reg-overview-contact-person-title">
+                <div class="reg-overview-contact-person-title-left">
+                  <h6>Address</h6>
+                </div>
+                <div class="reg-overview-contact-person-title-right"></div>
+              </div>
+              <div class="reg-overview-contact-person-card">
+                <div class="reg-overview-contact-image">
+                  <i class="th th-outline-location"></i>
+                </div>
+                <div class="reg-overview-contact-content">
+                  <div class="reg-overview-contact-title">
+                    <h6>15, yogichok near savaliya circle </h6>
+                  </div>
+
+                  <div class="reg-overview-contact-genral-details">
+                    <p><label>City</label> <span>Surat</span></p>
+                    <p><label>State</label> <span>Gujrat</span></p>
+                    <p><label>Country</label> <span>India</span></p>
+                    <p><label>Pin Code</label> <span>3641110</span></p>
+                  </div>
+                </div>
+              </div>
+
+            </div> -->
+
+            <hr class="m-0">
+
+            <div class="reg-overview-contact-person card-body-wrapper">
+              <div class="reg-overview-contact-content">
+                <div class="reg-overview-contact-title">
+                  <h6>Remarks</h6>
+                  <p>{{regObjDetail.remarks ? regObjDetail.remarks : '-'}}</p>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0">
+
+            <div class="reg-overview-contact-person card-body-wrapper" [pageAccess]="{page: utilsService.enumForPage.REG, action: utilsService.enumForPage.EDIT_REG}">
+              <div class="form-group form-group-inline mb-0">
+                <div class="form-label">Status</div>
+                <div class="form-control-wrapper">
+                  <div class="switch-box">
+                    <label htmlfor="switch-details" class="switch">
+                      <input
+                        (change)="changeMainStatus('status')" type="checkbox" id="switch-details"
+                        [(ngModel)]="regObjDetail.isActive">
+                      <div class="slider round">
+
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="counter">
+          <div class="counter-wrapper">
+            <div class="counter-card">
+              <div class="counter-card-text">
+                <h3>-</h3>
+                <p>Total Payments</p>
+              </div>
+            </div>
+            <div class="counter-card">
+              <div class="counter-card-text">
+                <h3>-</h3>
+                <p>Supplier Credit</p>
+              </div>
+            </div>
+            <div class="counter-card">
+              <div class="counter-card-text">
+                <h3>{{regObjDetail.associateItems ? regObjDetail.associateItems : 0}}</h3>
+                <p>Associate Items</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-theme4 mb-3">
+          <div class="card-body p-0" *ngFor="let item of regObjDetail.gstList; index as i">
+            <div class="reg-overview-contact-person card-body-wrapper">
+              <div class="reg-overview-contact-content">
+                <div class="reg-overview-contact-title reg-overview-contact-title-inline">
+                  <h6>{{item.gstNo}}</h6>
+                  <div *ngIf="item.isActive" class="badge badge-primary-light">
+                    <i class="th th-bold-tick-circle"></i>
+                    Active
+                  </div>
+                  <div *ngIf="!item.isActive" class="badge badge-white-light">
+                    <i class="th th th-outline-slash"></i>
+                    Inactive
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0">
+
+            <div class="reg-overview-contact-person card-body-wrapper">
+              <div class="reg-overview-contact-person-title">
+                <div class="reg-overview-contact-person-title-left">
+                  <h6>Billing Addresses</h6>
+                </div>
+                <div class="reg-overview-contact-person-title-right"></div>
+              </div>
+              <div class="reg-overview-contact-person-card" *ngFor="let child of item.gstDetails; index as j">
+                <div class="reg-overview-contact-image">
+                  <i class="th th-outline-location"></i>
+                </div>
+                <div class="reg-overview-contact-content w-100">
+                  <div class="reg-overview-contact-title">
+                    <h6>{{child.addressLine?.addressName}}</h6>
+                  </div>
+                  <div class="reg-overview-contact-genral-details">
+                    <p><label>City</label> <span>{{child.city?.name}}</span></p>
+                    <p><label>State</label> <span>{{child.state?.name}}</span></p>
+                    <p><label>Country</label> <span>{{child.country?.name}}</span></p>
+                    <p><label>Pin Code</label> <span>{{child.zipCode}}</span></p>
+                  </div>
+                </div>
+                <div class="form-group mb-0" *ngIf="!child.isDefault; else default">
+                  <div class="switch-box" [pageAccess]="{page: utilsService.enumForPage.REG, action: utilsService.enumForPage.EDIT_REG}">
+                    <label htmlFor="switchGST-{{i}}-{{j}}" class="switch">
+                      <input
+                        [disabled]="!item.isActive" type="checkbox" id="switchGST-{{i}}-{{j}}"
+                        [(ngModel)]="child.isActive" (change)="changeGSTStatus('BA', i,j)">
+                      <div class="slider round">
+
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <ng-template #default>
+                  <div class="badge badge-secondary-light">Default</div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-theme4"
+          *ngIf="!utilsService.isEmptyObjectOrNullUndefined(regObjDetail.shippingAddressList)">
+          <div class="card-body p-0">
+            <div class="reg-overview-contact-person card-body-wrapper">
+              <div class="reg-overview-contact-person-title">
+                <div class="reg-overview-contact-person-title-left">
+                  <h6>Shipping Addresses</h6>
+                </div>
+                <div class="reg-overview-contact-person-title-right"></div>
+              </div>
+              <div class="reg-overview-contact-person-card"
+                *ngFor="let item of regObjDetail.shippingAddressList; index as i">
+                <div class="reg-overview-contact-image">
+                  <i class="th th-outline-location"></i>
+                </div>
+                <div class="reg-overview-contact-content w-100">
+                  <div class="reg-overview-contact-title">
+                    <h6>{{item.addressLine?.addressName}} </h6>
+                  </div>
+                  <div class="reg-overview-contact-genral-details">
+                    <p><label>City</label> <span>{{item.city?.name}}</span></p>
+                    <p><label>State</label> <span>{{item.state?.name}}</span></p>
+                    <p><label>Country</label> <span>{{item.country?.name}}</span></p>
+                    <p><label>Pin Code</label> <span>{{item.zipCode}}</span></p>
+                  </div>
+                </div>
+                <div class="form-group mb-0" *ngIf="!item.isDefault; else default">
+                  <div class="switch-box" [pageAccess]="{page: utilsService.enumForPage.REG, action: utilsService.enumForPage.EDIT_REG}">
+                    <label htmlFor="switchSA-{{i}}" class="switch">
+                      <input
+                        type="checkbox" id="switchSA-{{i}}" [(ngModel)]="item.isActive"
+                        (change)="changeSAStatus('SA', i)">
+                      <div class="slider round">
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <ng-template #default>
+                  <div class="badge badge-secondary-light">Default</div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

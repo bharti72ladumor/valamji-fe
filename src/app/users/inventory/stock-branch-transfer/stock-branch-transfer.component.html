@@ -1,0 +1,196 @@
+@let s = sbtService;
+<div class="page-content page-content-with-tabs">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>Stock Branch Transfer</h4>
+    </div>
+    <div class="page-title-right">
+      @if(s.selectedTab() !== s.enumForTabs.BRANCH_STOCK) {
+      <button class="btn btn-sm btn-primary btn-icon-text"
+        [routerLink]="['/users/inventory/stock-branch-transfer/new-requested-by-self']">
+        <i class="th th-outline-add-circle"></i>Add New
+      </button>
+
+      <button class="btn btn-sm btn-primary btn-icon-text"
+        [routerLink]="['/users/inventory/stock-branch-transfer/new-rack-refill']">
+        <i class="th th-outline-add-circle"></i>Rack Refill
+      </button>
+      <button class="btn btn-sm btn-primary btn-icon-text"
+        [routerLink]="['/users/inventory/stock-branch-transfer/new-requested-by-self']">
+        <i class="th th-outline-add-circle"></i>Raise Request
+      </button>
+      <button class="btn btn-sm btn-primary btn-icon" data-bs-toggle="modal" data-bs-target="#newDropOffLocation"
+        ngbTooltip="Tooltip" placement="bottom" container="body" triggers="hover">
+        <i class="th th-outline-ticket-2"></i>
+      </button>
+      }
+      <button (click)="s.onRefresh()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh"
+        placement="left" container="body" triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class='nav-tabs-outer nav-new nav-tabs-style2'>
+      <ul ngbNav #nav="ngbNav" class="nav-tabs" [destroyOnHide]="true" [activeId]="s.selectedTab()"
+        (activeIdChange)="s.onChangeTab($event)">
+        <li [ngbNavItem]="s.enumForTabs.REQUESTED_BY_SELF">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-box-time"></i>Requested By Self
+          </button>
+          <ng-template ngbNavContent>
+            <app-requested-by-self />
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="s.enumForTabs.REQUESTED_TO_US">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-box-time"></i>Requested To Us
+          </button>
+          <ng-template ngbNavContent>
+            <app-requested-to-us/>
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="s.enumForTabs.BRANCH_STOCK">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-box-time"></i>Branch Stock
+          </button>
+          <ng-template ngbNavContent>
+            <app-branch-stock />
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="s.enumForTabs.LOW_STOCK_ON_RACK">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-box-time"></i>Low Stock On Rack
+          </button>
+          <ng-template ngbNavContent>
+            <!-- <app-low-stock-on-rack/> -->
+          </ng-template>
+        </li>
+      </ul>
+      <div [ngbNavOutlet]="nav" class="tab-content pt-0"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                 Add New Recalculation Forms Modal Start                 -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme fade" id="newRecalculationModal" tabindex="-1"
+  aria-labelledby="newRecalculationModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newRecalculationModalLabel">Add New Recalculation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-12">
+            <div class="form-group theme-ngselect required">
+              <label class="form-label">Warehouse</label>
+              <ng-select placeholder="Warehouse" [multiple]="false" [clearable]="false" [items]="[]" bindLabel="name"
+                bindValue="id">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group theme-ngselect required">
+              <label class="form-label">Item</label>
+              <ng-select placeholder="Item" [multiple]="false" [clearable]="false" [items]="[]" bindLabel="name"
+                bindValue="id">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group theme-ngselect">
+              <label class="form-label">Assign User</label>
+              <ng-select placeholder="Assign User" [multiple]="false" [clearable]="false" [items]="[]" bindLabel="name"
+                bindValue="id">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group">
+              <label class="form-label">Note</label>
+              <textarea class="form-control" placeholder="Enter Note"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-group full-width-btn">
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Save</button>
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                  Add New Recalculation Forms Modal End                  -->
+<!-- ----------------------------------------------------------------------- -->
+
+
+
+
+<!-- -------------------------- Add New Warehouse -------------------------- -->
+<div class="color-modal modal modal-theme fade" id="newDropOffLocation" tabindex="-1"
+  aria-labelledby="newDropOffLocationLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Create Audit Ticket</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group theme-ngselect required">
+              <label class="form-label">Ticket Subject</label>
+              <ng-select class="" placeholder="Select Demo" [multiple]="false" [clearable]="false" [items]="[]"
+                bindLabel="name" bindValue="id">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group theme-ngselect">
+              <label class="form-label">Assign to</label>
+              <ng-select class="" placeholder="Select Demo" [multiple]="false" [clearable]="false" [items]="[]"
+                bindLabel="name" bindValue="id">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group required">
+              <label class="form-label">Date</label>
+              <div class="form-group-icon-end">
+                <i class="th th-outline-calendar-1"></i>
+                <input type="text" placeholder="dd/mm/yyyy" class="form-control">
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label class="form-label">Note</label>
+              <textarea class="form-control" placeholder="Enter note"></textarea>
+            </div>
+          </div>
+
+
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-group full-width-btn">
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Save</button>
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- -------------------------- Add New Warehouse -------------------------- -->

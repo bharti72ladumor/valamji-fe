@@ -1,0 +1,396 @@
+<div class="page-content"
+    [pageAccess]="{page: utilsService.enumForPage.MASTER, action: utilsService.enumForPage.VIEW_MASTER, view: true}">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>{{bankGroupId ? 'Edit' : 'Add New'}} Bank Group</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/masters/bank-group']"
+                ngbTooltip="Close" placement="left" container="body" triggers="hover">
+                <i class="th th-close"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class="card card-theme card-forms">
+            <div class="card-body" [formGroup]="bankDetailsForm">
+                <div class="row">
+                    <div class="col-lg-5 col-md-6 col-sm-12">
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label text-color">Name</label>
+                            <div class="form-control-wrapper">
+                                <input id="f" [maxlength]="utilsService.validationService.MAX_50"
+                                    [(ngModel)]="bankGroupObj.bankName" formControlName="name" type="text"
+                                    class="form-control" placeholder="Enter Name">
+                                <div class="message error-message"
+                                    *ngIf="bankDetailsForm.controls['name'].hasError('required') &&  bankDetailsForm.controls['name'].touched">
+                                    {{utilsService.validationService.BANKGROUP_NAME_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!bankDetailsForm.controls['name'].hasError('required') && !bankDetailsForm.controls['name'].valid && bankDetailsForm.controls['name'].touched">
+                                    {{utilsService.validationService.BANKGROUP_NAME_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label text-color">GST No</label>
+                            <div class="form-control-wrapper">
+                                <input [maxlength]="utilsService.validationService.MAX_30"
+                                    [(ngModel)]="bankGroupObj.gstNo" formControlName="gstNo" type="text"
+                                    class="form-control" placeholder="Enter GST No">
+                                <div class="message error-message"
+                                    *ngIf="bankDetailsForm.controls['gstNo'].hasError('required') &&  bankDetailsForm.controls['gstNo'].touched">
+                                    {{utilsService.validationService.GSTNO_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!bankDetailsForm.controls['gstNo'].hasError('required') && !bankDetailsForm.controls['gstNo'].valid && bankDetailsForm.controls['gstNo'].touched">
+                                    {{utilsService.validationService.GSTNO_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control ">
+                            <label class="form-label text-color">Opening Balance</label>
+                            <div class="form-control-wrapper">
+                                <input mask="separator.5" thousandSeparator="" separatorLimit="9999999999"
+                                    [(ngModel)]="bankGroupObj.openingBalance" formControlName="openingBalance"
+                                    type="text" class="form-control" placeholder="Enter Opening Balance">
+                                <div class="message error-message"
+                                    *ngIf="bankDetailsForm.controls['openingBalance'].hasError('required') &&  bankDetailsForm.controls['openingBalance'].touched">
+                                    {{utilsService.validationService.OPENING_BALANCE_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!bankDetailsForm.controls['openingBalance'].hasError('required') && !bankDetailsForm.controls['openingBalance'].valid && bankDetailsForm.controls['openingBalance'].touched">
+                                    {{utilsService.validationService.OPENING_BALANCE_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label text-color">Date</label>
+                            <div class="form-control-wrapper">
+                                <div class="form-group-icon-end">
+                                    <i (click)="e.toggle()" class="th th-outline-calendar-1"></i>
+                                    <input (click)="e.toggle()" (keydown.space)="e.toggle()"
+                                        [(ngModel)]="bankGroupObj.temp_date" formControlName="date" readonly type="text"
+                                        class="form-control" placeholder="dd/mm/yyyy" ngbDatepicker #e="ngbDatepicker">
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="bankDetailsForm.controls['date'].hasError('required') &&  bankDetailsForm.controls['date'].touched">
+                                    {{utilsService.validationService.DATE_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control ">
+                            <label class="form-label">Note</label>
+                            <div class="form-control-wrapper">
+                                <textarea [maxlength]="utilsService.validationService.MAX_150"
+                                    [(ngModel)]="bankGroupObj.note" formControlName="note" class="form-control"
+                                    placeholder="Enter Note"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required ">
+                            <label class="form-label text-color">Status</label>
+                            <div class="form-control-wrapper">
+                                <div class="switch-box">
+                                    <label class="switch" htmlFor="switch">
+                                        <input [(ngModel)]="bankGroupObj.isActive" formControlName="status"
+                                            type="checkbox" id='switch' />
+                                        <div class="slider round"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="form-group required" formArrayName="accountInfo">
+                    <label class="form-label fw-600">Linked Banks</label>
+                    <div class="table-responsive">
+                        <table class="table-theme table-hover table table-bordered ">
+                            <thead class="border-less">
+                                <tr>
+                                    <th>Bank Name</th>
+                                    <th>Account Holder Name</th>
+                                    <th>Account No</th>
+                                    <th>IFSC Code</th>
+                                    <th class="tbl-upload">Payment QR</th>
+                                    <th class="tbl-upload">Signature</th>
+                                    <th>Term & Conditions</th>
+                                    <th class="tbl-switch">Status</th>
+                                    <th class="tbl-radio-wt-text">Mark As Primary</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let account of accountInfo.controls; index as i" [formGroupName]="i">
+                                    <td class="tbl-user ">
+                                        <div class="tbl-user-wrapper ">
+
+                                            <div class="tbl-user-text-action">
+                                                <div class="tbl-user-text">
+                                                    <div class="form-group"
+                                                        [ngClass]="{'form-error': account.get('bankName').invalid && account.get('bankName').touched}">
+                                                        <input [maxlength]="utilsService.validationService.MAX_100"
+                                                            [(ngModel)]="bankGroupObj.bankLinkRequests[i].bankLinkName"
+                                                            formControlName="bankName" type="text" class="form-control"
+                                                            placeholder="Enter">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group"
+                                            [ngClass]="{'form-error': account.get('accountHolderName').invalid && account.get('accountHolderName').touched}">
+                                            <input formControlName="accountHolderName" type="text" class="form-control"
+                                                [maxlength]="utilsService.validationService.MAX_50" placeholder="Enter"
+                                                [(ngModel)]="bankGroupObj.bankLinkRequests[i].accountHolderName">
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group"
+                                            [ngClass]="{'form-error': account.get('accountNo').invalid && account.get('accountNo').touched}">
+                                            <input mask="0*" formControlName="accountNo" type="text"
+                                                class="form-control" [maxlength]="utilsService.validationService.MAX_30"
+                                                placeholder="Enter"
+                                                [(ngModel)]="bankGroupObj.bankLinkRequests[i].accountNo">
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group"
+                                            [ngClass]="{'form-error': account.get('ifscCode').invalid && account.get('ifscCode').touched}">
+                                            <input formControlName="ifscCode" type="text" class="form-control"
+                                                [maxlength]="utilsService.validationService.MAX_30" placeholder="Enter"
+                                                [(ngModel)]="bankGroupObj.bankLinkRequests[i].ifscCode">
+                                        </div>
+                                    </td>
+                                    <!-- <td>{{ account?.value?.accountHolderName }}</td>
+                                    <td>{{ account?.value?.accountNo }}</td>
+                                    <td>{{ account?.value?.ifscCode }}</td> -->
+                                    <td class="tbl-upload">
+                                        <div class="tbl-upload-wrapper ">
+                                            <div class="tbl-upload-image">
+                                                <img *ngIf="bankGroupObj.bankLinkRequests[i].qrFile || bankGroupObj.bankLinkRequests[i].qrImage"
+                                                    [src]="bankGroupObj.bankLinkRequests[i].qrFile ? bankGroupObj.bankLinkRequests[i].qrImage : utilsService.imgPath + bankGroupObj.bankLinkRequests[i].qrImage"
+                                                    alt="valamji">
+                                            </div>
+                                            <!-- <div class="tbl-upload-text-action">
+                                                <div (click)="openLink(account?.value?.qrImage)" class="tbl-upload-text">
+                                                    <i class="bi bi-upload text-end"></i>
+                                                </div>
+                                            </div> -->
+                                            <div class="tbl-upload-text-action">
+                                                <div class="tbl-upload-text" (click)="qrFileInput.click()">
+                                                    <i class="bi bi-upload text-end"></i>
+                                                </div>
+                                                <input #qrFileInput type="file"
+                                                    (change)="onFileChange($event, i, 'qrImage')" accept="image/*"
+                                                    hidden>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-upload">
+                                        <div class="tbl-upload-wrapper ">
+                                            <div class="tbl-upload-image">
+                                                <img *ngIf="bankGroupObj.bankLinkRequests[i].sigFile || bankGroupObj.bankLinkRequests[i].signatureImage"
+                                                    [src]="bankGroupObj.bankLinkRequests[i].sigFile ? bankGroupObj.bankLinkRequests[i].signatureImage 
+                                                    : utilsService.imgPath + bankGroupObj.bankLinkRequests[i].signatureImage"
+                                                    alt="valamji">
+                                            </div>
+                                            <div class="tbl-upload-text-action">
+                                                <div (click)="sigFileInput.click()" class="tbl-upload-text">
+                                                    <i class="bi bi-upload text-end"></i>
+                                                </div>
+                                                <input #sigFileInput type="file"
+                                                    (change)="onFileChange($event, i, 'signatureImage')"
+                                                    accept="image/*" hidden>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group">
+                                            <textarea formControlName="termsAndConditions" class="form-control" autosize [minRows]="3" [maxRows]="7"
+                                                placeholder="Enter" [maxlength]="utilsService.validationService.MAX_1000"
+                                                [(ngModel)]="bankGroupObj.bankLinkRequests[i].termAndCondition">
+                                            </textarea>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-switch">
+                                        <div class="switch-box ">
+                                            <label class="switch" htmlFor="switch-{{i}}">
+                                                <input formControlName="status" type="checkbox" id='switch-{{i}}'
+                                                    [(ngModel)]="bankGroupObj.bankLinkRequests[i].isActive" />
+                                                <div class="slider round"></div>
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-radio-wt-text">
+                                        <div class="radio radio-primary form-check-inline">
+                                            <input formControlName="markAsPrimary" type="radio"
+                                                id="accountdefault-{{i}}" (change)="onPrimaryChange(i)"
+                                                [(ngModel)]="bankGroupObj.bankLinkRequests[i].isPrimary"
+                                                [value]="true" />
+                                            <label for="accountdefault-{{i}}"></label>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-action">
+                                        <div class="tbl-action-group">
+                                            <button class="btn btn-xs btn-light-danger btn-icon"
+                                                (click)="openRemoveModal(i)" ngbTooltip="Delete" placement="left"
+                                                container="body" triggers="hover">
+                                                <i class="th th-outline-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- ADD NEW ROW -->
+                                <!-- <tr class="tbl-add-row">
+                                    <td class="tbl-user ">
+                                        <div class="tbl-user-wrapper ">
+                                            <div class="tbl-user-text-action">
+                                                <div class="tbl-user-text">
+                                                    <div class="form-group">
+                                                        <input type="text" class="form-control" placeholder="Enter">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" placeholder="Enter">
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" placeholder="Enter">
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" placeholder="Enter">
+                                        </div>
+                                    </td>
+
+                                    <td class="tbl-upload">
+                                        <div class="tbl-upload-wrapper ">
+                                            <div class="tbl-upload-image">
+                                                
+                                            </div>
+                                            <div class="tbl-upload-text-action">
+                                                <div class="tbl-upload-text">
+                                                    <i class="bi bi-upload text-end"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-upload">
+                                        <div class="tbl-upload-wrapper ">
+                                            <div class="tbl-upload-image">
+                                                
+                                            </div>
+                                            <div class="tbl-upload-text-action">
+                                                <div class="tbl-upload-text">
+                                                    <i class="bi bi-upload text-end"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" placeholder="Enter">
+                                        </div>
+                                    </td>
+                                    <td class="tbl-switch" *ngIf="utilsService.checkPageAccess([this.utilsService.enumForPage.EDIT_MASTER])">
+                                        <div class="switch-box ">
+                                            <label class="switch" htmlFor="switch">
+                                                <input type="checkbox" id='switch' checked />
+                                                <div class="slider round"></div>
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-radio-wt-text">
+                                        <div class="radio radio-primary form-check-inline">
+                                            <input type="radio" id="accountdefault" name='accounttype' checked />
+                                            <label for="accountdefault"></label>
+                                        </div>
+                                    </td>
+                                    <td class="tbl-action">
+                                        <div class="tbl-action-group">
+                                            <button class="btn btn-xs btn-light-danger btn-icon" [pageAccess]="{page: this.utilsService.enumForPage.MASTER, action: this.utilsService.enumForPage.DELETE_MASTER}" data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal">
+                                                <i class="th th-outline-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr> -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="tbl-add-new">
+                                    <td colspan="100">
+                                        <button (click)="addAccount()"
+                                            class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                                                class="th-bold-add-circle"></i>
+                                            Add New Row
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    <button (click)="onSaveLinkedBankGroup()" type="button"
+                        class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>
+                        {{bankGroupId ? 'Update' : 'Save'}}</button>
+                    <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"
+                        [routerLink]="['/users/masters/bank-group']">
+                        <i class="th th-outline-close-circle"></i>Cancel</button>
+                </div>
+                <div class='bottombar-right'>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteLinkedBank" tabindex="-1"
+    aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to remove the linked bank.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="removeAccount()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

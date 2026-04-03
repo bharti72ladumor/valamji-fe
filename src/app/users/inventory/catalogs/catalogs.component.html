@@ -1,0 +1,42 @@
+<div class="page-content">
+    <div class="page-title-wrapper page-title-with-tab">
+        <div class="page-title-left">
+            <h4>Catalogs</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-primary btn-icon-text" [routerLink]="['/users/inventory/add-new-catalogs']">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <Button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+                triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </Button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class='nav-tabs-outer nav-tabs-style2'>
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="nav-other-tax-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-other-tax" type="button" role="tab" aria-controls="nav-other-tax"
+                        aria-selected="true">
+                        <i class="th th-outline-tick-circle"></i>Catalogs List
+                    </button>
+                    <button class="nav-link " id="nav-gst-slab-tab" data-bs-toggle="tab" data-bs-target="#nav-gst-slab"
+                        type="button" role="tab" aria-controls="nav-gst-slab" aria-selected="false">
+                        <i class="th th-outline-setting-2"></i>Settings
+                    </button>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active pt-0" id="nav-other-tax" role="tabpanel"
+                    aria-labelledby="nav-other-tax-tab">
+                    <app-catalog-list></app-catalog-list>
+                </div>
+                <div class="tab-pane fade  pt-0" id="nav-gst-slab" role="tabpanel" aria-labelledby="nav-gst-slab-tab">
+                    <app-catalog-settings></app-catalog-settings>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

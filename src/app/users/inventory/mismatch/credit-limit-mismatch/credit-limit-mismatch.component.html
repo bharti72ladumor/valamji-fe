@@ -1,0 +1,112 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="search" class="form-control" placeholder="Search by name">
+      </div>
+    </div>
+    <div class="form-group form-group-sm">
+      <div class="form-group-icon-end">
+        <i class="th th-outline-calendar"></i>
+        <input type="text" class="form-control" placeholder="Select Date">
+      </div>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <app-table-column-filter-dropdown />
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky2">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table-theme table-hover table table-bordered table-sticky">
+        <thead class="border-less">
+          <tr>
+            <th>Update Token ID</th>
+            <th>Update Date</th>
+            <th>Last Updated By</th>
+            <th>Customer Name</th>
+            <th>Old Credit Limit</th>
+            <th>New Credit Limit</th>
+            <th>Prev. Updated By</th>
+            <th>Note</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of [1,2,3,4,5]">
+            <td class="tbl-bold">#545458</td>
+            <td>02/08/2024</td>
+            <td>
+              <p class="mb-0">Gayatri</p>
+              <p class="mb-0">29/10/24 11:30 Am</p>
+            </td>
+            <td>Shyambhai</td>
+            <td>50,000</td>
+            <td>70,000</td>
+            <td>
+              <p class="mb-0">Alex, 40,000, 20-11-2024</p>
+              <p class="mb-0">Niraj, 30,000, 20-11-2024</p>
+              <p class="mb-0">Jaya, 25,000, 20-11-2024</p>
+              <p class="mb-0">Nidhi, 20,000, 20-11-2024</p>
+            </td>
+            <td>dfg dfg dfg dfgdfg</td>
+            <td class="tbl-action">
+              <div class="tbl-action-group">
+                <button class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                  container="body" triggers="hover"><i class="th th-outline-tick-circle"></i></button>
+                <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                  container="body" triggers="hover"> <i class="th th-outline-slash"></i></button>
+                <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                  data-bs-target="#deleteCreditLimitModal" ngbTooltip="Delete" placement="left" container="body"
+                  triggers="hover">
+                  <i class="th th-outline-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteCreditLimitModal" tabindex="-1"
+  aria-labelledby="deleteCreditLimitModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{"SelectedRecords"}}</b> Credit Limit.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

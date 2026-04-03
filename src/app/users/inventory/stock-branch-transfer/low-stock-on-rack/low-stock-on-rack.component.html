@@ -1,0 +1,235 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="text" class="form-control" placeholder="Search by name">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <div class="form-group-icon-end">
+        <i class="th th-outline-calendar"></i>
+        <input type="text" placeholder="Last 30 days" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-group theme-ngselect form-group-sm">
+      <div class="form-group theme-ngselect form-group-sm">
+        <ng-select placeholder="Status" [multiple]="false" [clearable]="false" [items]="warehouse" bindLabel="name"
+          bindValue="id" [(ngModel)]="selectedWarehouse">
+        </ng-select>
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <div class="form-group theme-ngselect form-group-sm">
+        <ng-select placeholder="Status" [multiple]="false" [clearable]="false" [items]="Item" bindLabel="name"
+          bindValue="id" [(ngModel)]="selectedItem">
+        </ng-select>
+      </div>
+    </div>
+
+
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+        aria-expanded="false" data-bs-auto-close="outside" data-bs-popper-config='{"strategy":"fixed"}'>
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+        <li>
+          <hr class="dropdown-divider">
+        </li>
+        <li><a class="dropdown-item" href="#">Separated link</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="table-responsive position-static">
+
+      <table class="table-theme table-hover table table-bordered tbl-collapse">
+        <thead class="border-less">
+          <tr>
+            <th>
+              <div class="d-flex align-items-center gap-1">
+                <div class=" checkbox checkbox-primary checkbox-small">
+                  <input type="checkbox" id="tbl-checkbox3" class="material-inputs filled-in" />
+                  <label for="tbl-checkbox3"></label>
+                </div>
+                Item Details
+              </div>
+            </th>
+            <th>Stock Status</th>
+            <th>Aisle</th>
+            <th>Rack</th>
+            <th>Assign Person</th>
+            <th>Rack Qty <br> (On Record)</th>
+            <th>Rack Qty <br> (Actual Qty)</th>
+            <th>Rack Breach <br> Qty</th>
+            <th>Rack Refill <br> Qty</th>
+            <th>Warehouse <br>Qty</th>
+            <th>Warehouse</th>
+            <th>Rack Qty <br>
+              (Added/Date)</th>
+            <th>Action</th>
+
+          </tr>
+
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tbl-user">
+              <div class="tbl-user-checkbox-srno">
+
+                <div class="checkbox checkbox-primary checkbox-small">
+                  <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in">
+                  <label for="tbl-checkbox">
+                  </label>
+                </div>
+
+                <span>01.</span>
+                <div class="tbl-user-wrapper">
+                  <div class="tbl-user-image"><img src="assets/images/dummy-product.png" alt="valamji"></div>
+                  <div class="tbl-user-text-action">
+                    <div class="tbl-user-text">
+                      <p>Ink Pen</p>
+                      <span>SKU #58545854585</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="text-warning">Low Stock</td>
+            <td>A</td>
+            <td>11</td>
+            <td>Alpeshbhai</td>
+            <td>50</td>
+            <td>30</td>
+            <td>50</td>
+            <td>100</td>
+            <td>50</td>
+            <td>Katargam</td>
+            <td class="tbl-level">
+              <span>12</span>
+              <span>31/12/2024</span>
+            </td>
+
+
+            <td class="tbl-action">
+              <div class="tbl-action-group">
+                <button class="btn btn-xs btn-light-white btn-icon" ngbTooltip="Edit" placement="bottom"
+                  container="body" triggers="hover">
+                  <i class="th th-outline-edit"></i>
+                </button>
+                <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                  data-bs-target="#deleteModal" ngbTooltip="Delete" placement="left" container="body" triggers="hover">
+                  <i class="th th-outline-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="tbl-user">
+              <div class="tbl-user-checkbox-srno">
+
+                <div class="checkbox checkbox-primary checkbox-small">
+                  <input type="checkbox" id="tbl-checkbox" class="material-inputs filled-in">
+                  <label for="tbl-checkbox">
+                  </label>
+                </div>
+
+                <span>01.</span>
+                <div class="tbl-user-wrapper">
+                  <div class="tbl-user-image"><img src="assets/images/dummy-product.png" alt="valamji"></div>
+                  <div class="tbl-user-text-action">
+                    <div class="tbl-user-text">
+                      <p>Ink Pen</p>
+                      <span>SKU #58545854585</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="text-warning">Low Stock</td>
+            <td>A</td>
+            <td>11</td>
+            <td class="text-danger">Alpeshbhai</td>
+            <td>50</td>
+            <td>30</td>
+            <td>50</td>
+            <td>100</td>
+            <td>50</td>
+            <td>Katargam</td>
+            <td class="tbl-level">
+              <span>12</span>
+              <span>31/12/2024</span>
+            </td>
+
+
+            <td class="tbl-action">
+              <div class="tbl-action-group">
+                <button class="btn btn-xs btn-light-white btn-icon" ngbTooltip="Edit" placement="bottom"
+                  container="body" triggers="hover">
+                  <i class="th th-outline-edit"></i>
+                </button>
+                <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                  data-bs-target="#deleteModal" ngbTooltip="Delete" placement="left" container="body" triggers="hover">
+                  <i class="th th-outline-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>
+
+
+
+<!-- ---------------------------- Delete Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteModal" tabindex="-1"
+  aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{"SelectedRecords"}}</b> Item.</p>
+          </div>
+        </div>
+
+
+
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ---------------------------- Delete Modal ----------------------------- -->

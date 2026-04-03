@@ -1,0 +1,120 @@
+<div class="row" [formGroup]="regForm">
+  <div class="col-md-10">
+    <table class="table-theme table-hover table table-bordered " formArrayName="shippingAddress">
+      <thead class="border-less">
+        <tr>
+          <th>Address Line</th>
+          <th>Country</th>
+          <th>State </th>
+          <th>City</th>
+          <th>Zip Code</th>
+          <th>Link</th>
+          <th class="text-center">Default</th>
+          <th class="tbl-status">Status</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tbl-add-row" *ngFor="let contact of shippingAddress.controls; index as i" [formGroupName]="i">
+
+          <td>
+            <div class="form-group form-group-sm theme-ngselect theme-ngselect-multi"
+              [ngClass]="{'form-error': contact.get('addressLineName').invalid && contact.get('addressLineName').touched}">
+              <input [(ngModel)]="shippingAddressRequestList[i].addressLineName" formControlName="addressLineName"
+                [maxlength]="utilsService.validationService.MAX_50" type="text" class="form-control"
+                placeholder="Enter Address">
+            </div>
+          </td>
+
+          <td class="">
+            <div class="form-group theme-ngselect form-border-less">
+              <ng-select [ngClass]="{'required': contact.get('countryId').invalid && contact.get('countryId').touched}"
+                (change)="onCountryChange(i)" formControlName="countryId"
+                [(ngModel)]="shippingAddressRequestList[i].countryId" class="" placeholder="Select Country"
+                [multiple]="false" [clearable]="false" [items]="shippingAddressRequestList[i].countryList"
+                bindLabel="name" bindValue="id" appendTo="body">
+              </ng-select>
+            </div>
+          </td>
+
+          <td class="">
+            <div class="form-group theme-ngselect form-border-less">
+              <ng-select [ngClass]="{'required': contact.get('stateId').invalid && contact.get('stateId').touched}"
+                (change)="onStateChange(i)" formControlName="stateId" class="" placeholder="Select State"
+                [multiple]="false" [clearable]="false" [items]="shippingAddressRequestList[i]?.stateList"
+                [multiple]="false" bindLabel="name" bindValue="id" [(ngModel)]="shippingAddressRequestList[i].stateId"
+                appendTo="body">
+              </ng-select>
+            </div>
+          </td>
+
+          <td class="">
+            <div class="form-group theme-ngselect form-border-less">
+              <ng-select [ngClass]="{'required': contact.get('cityId').invalid && contact.get('cityId').touched}"
+                formControlName="cityId" class="" placeholder="Select City" [clearable]="false"
+                [items]="shippingAddressRequestList[i]?.cityList" [multiple]="false" bindLabel="name" bindValue="id"
+                [(ngModel)]="shippingAddressRequestList[i].cityId" appendTo="body">
+              </ng-select>
+            </div>
+          </td>
+
+          <td>
+            <div class="form-group form-group-sm theme-ngselect theme-ngselect-multi"
+              [ngClass]="{'form-error': contact.get('zipCode').invalid && contact.get('zipCode').touched}">
+              <input [(ngModel)]="shippingAddressRequestList[i].zipCode" formControlName="zipCode"
+                [maxlength]="utilsService.validationService.MAX_10" type="text" class="form-control"
+                placeholder="Enter ZIP">
+            </div>
+          </td>
+
+          <td>
+            <div class="form-group form-group-sm theme-ngselect theme-ngselect-multi"
+              [ngClass]="{'form-error': contact.get('link').invalid && contact.get('link').touched}">
+              <input [(ngModel)]="shippingAddressRequestList[i].link" formControlName="link"
+                [maxlength]="utilsService.validationService.MAX_500" type="text" class="form-control"
+                placeholder="Enter Link">
+            </div>
+          </td>
+
+          <td>
+            <div class="radio radio-primary d-flex align-items-center justify-content-center">
+              <input formControlName="isDefault" type="radio" id="radioGroupOne-{{i}}" [value]="true"
+                [(ngModel)]="shippingAddressRequestList[i].isDefault" (change)="onPrimaryChange(i)">
+              <label for="radioGroupOne-{{i}}"></label>
+            </div>
+          </td>
+
+          <td class="tbl-switch">
+            <div class="switch-box">
+              <label class="switch" htmlFor="switch-{{i}}">
+                <input type="checkbox" id='switch-{{i}}' [(ngModel)]="shippingAddressRequestList[i].isActive"
+                  formControlName="isActive" />
+                <div class="slider round"></div>
+              </label>
+            </div>
+          </td>
+
+          <td class="tbl-action">
+            <div class="tbl-action-group">
+              <button (click)="openRemoveModal(i)" class="btn btn-xs btn-light-danger btn-icon"
+                ngbTooltip="Remove Address" placement="bottom" container="body" triggers="hover"> <i
+                  class="th th-outline-trash"></i>
+              </button>
+            </div>
+          </td>
+
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="tbl-add-new">
+          <td colspan="100">
+            <button (click)="addShippingAddress.emit()" class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                class="th-bold-add-circle"></i>
+              Add New Row
+            </button>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

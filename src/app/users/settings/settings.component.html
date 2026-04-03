@@ -1,0 +1,58 @@
+<div class="page-content page-content-with-tabs" [pageAccess]="{page: utilsService.enumForPage.SETTINGS, action: utilsService.enumForPage.VIEW_SETTING, view: true}">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>Settings</h4>
+    </div>
+    <div class="page-title-right">
+      <button *ngIf="selectedTab === enumForTab.COINS" class="btn btn-sm btn-primary btn-icon-text" data-bs-toggle="modal"
+        data-bs-target="#coinsSettingsModal">
+        <i class="th th-outline-add-circle"></i>Add New
+      </button>
+      <button *ngIf="selectedTab === enumForTab.ALERT" class="btn btn-sm btn-primary btn-icon-text" data-bs-toggle="modal"
+        data-bs-target="#alertsAndRemindersModal">
+        <i class="th th-outline-add-circle"></i>Add New Alert
+      </button>
+      <button (click)="onRefresh()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="nav-tabs-outer nav-tabs-style2">
+      <ul ngbNav #nav="ngbNav" class="nav-tabs" [destroyOnHide]="true" [(activeId)]="selectedTab"
+        (activeIdChange)="onChangeTab($event)">
+        <li [ngbNavItem]="enumForTab.GENERAL">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-user"></i>General
+          </button>
+          <ng-template ngbNavContent>
+            <app-general [settingsForm]="settingsForm" [obj]="settingsObj" [fyDropdown]="fyDropdown"
+              (onSaveSettings)="onSaveSettings()" />
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="enumForTab.SYSTEM">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-user"></i>System
+          </button>
+          <ng-template ngbNavContent>
+            <app-system [settingsForm]="settingsForm" [obj]="settingsObj" (onSaveSettings)="onSaveSettings()" />
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="enumForTab.ALERT" *ngIf="false">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-user"></i>Alerts & Reminders
+          </button>
+          <ng-template ngbNavContent>
+            <app-alerts-reminders></app-alerts-reminders>
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="enumForTab.COINS" *ngIf="false">
+          <button ngbNavLink class="nav-link" type="button"> <i class="th th-outline-user"></i>Coins Settings
+          </button>
+          <ng-template ngbNavContent>
+            <app-coins-settings></app-coins-settings>
+          </ng-template>
+        </li>
+      </ul>
+      <div [ngbNavOutlet]="nav" class="tab-content pt-0"></div>
+    </div>
+  </div>
+</div>

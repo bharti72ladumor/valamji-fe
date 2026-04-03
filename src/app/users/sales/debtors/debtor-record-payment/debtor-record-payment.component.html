@@ -1,0 +1,211 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Record Payment</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/sales/debtors']" ngbTooltip="Close"
+        placement="left" container="body" triggers="hover">
+        <i class="th th-close"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Payment Date</label>
+              <div class="form-control-wrapper">
+                <div class="form-group-icon-end">
+                  <i class="th th-outline-calendar"></i>
+                  <input type="text" class="form-control" placeholder="Select Date">
+                </div>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Customer</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Customer" [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name"
+                  bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <label class="form-label">Amount Due</label>
+              <div class="form-control-wrapper">
+                <div class="input-group">
+                  <span class="input-group-text">Rs</span>
+                  <input type="text" class="form-control" placeholder="Enter Amount Due" aria-label="Amount Due"
+                    aria-describedby="button-addon1" value="500" disabled>
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Amount Received</label>
+              <div class="form-control-wrapper">
+                <div class="input-group">
+                  <span class="input-group-text">Rs</span>
+                  <input type="text" class="form-control" placeholder="Enter Amount Received"
+                    aria-label="Amount Received" aria-describedby="button-addon1" value="500">
+                </div>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Received By</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Received By" [multiple]="false" [clearable]="false" [items]="demo"
+                  bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Payment Mode</label>
+              <div class="form-control-wrapper">
+                <ng-select placeholder="Payment Mode" [multiple]="false" [clearable]="false" [items]="demo"
+                  bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo1" appendTo="body">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <label class="form-label">Note</label>
+              <div class="form-control-wrapper">
+                <textarea class="form-control" placeholder="Enter Note"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="attachments-wrapper">
+              <div class='attachments-container h-100'>
+                <div class='attachments-content'>
+                  <button class='btn btn-attachments'><i class="bi bi-upload"></i></button>
+                  <p>Drag and Drop file here or <span class='text-primary'>Choose file</span></p>
+                </div>
+                <input type="file" ref={imageRef} multiple />
+              </div>
+              <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                <div class='attachments-upload-row'>
+                  <div class='attachments-upload-col'>
+                    <div class='card-attachments-upload'>
+                      <div class='attachments-image'>
+                        <img src="assets/images/avatar.jpg" alt="valamji" />
+                      </div>
+                      <div class="attachments-text">
+                        <h6 class="file-name">Filename.jpg</h6>
+                        <p class="file-size">Size: 5mb</p>
+                      </div>
+                      <button class="btn-close" variant="close"><i class='th th-close'></i></button>
+                    </div>
+                    <div class="radio radio-primary">
+                      <input type="radio" id="thumb" name="thumb" checked="">
+                      <label for="thumb">Mark default</label>
+                    </div>
+                  </div>
+                  <div class='attachments-upload-col'>
+                    <div class='card-attachments-upload'>
+                      <div class='attachments-image'>
+                        <img src="assets/images/avatar.jpg" alt="valamji" />
+                      </div>
+                      <div class="attachments-text">
+                        <h6 class="file-name">Filename.jpg</h6>
+                        <p class="file-size">Size: 5mb</p>
+                      </div>
+                      <button class="btn-close" variant="close"><i class='th th-close'></i></button>
+                    </div>
+                    <div class="radio radio-primary">
+                      <input type="radio" id="thumb2" name="thumb" checked="">
+                      <label for="thumb2">Mark default</label>
+                    </div>
+                  </div>
+                  <div class='attachments-upload-col'>
+                    <div class='attachments-container attachments-container2'>
+                      <div class='attachments-content'>
+                        <button class='btn btn-primary btn-icon btn-sm btn-round'><i
+                            class="th th-outline-add"></i></button>
+                      </div>
+                      <input type="file" ref={imageRef} multiple />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="inner-title-wrapper">
+              <div class="inner-title-left">
+                <div class="inner-title-text">
+                  <h6>Associate Bills <span class="text-danger">*</span></h6>
+                </div>
+              </div>
+              <div class="inner-title-rigth"></div>
+            </div>
+          </div>
+          <div class="col-lg-8 col-md-12 col-sm-12">
+            <div class="table-responsive">
+              <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                  <tr>
+                    <th>Bill Date</th>
+                    <th>Bill No</th>
+                    <th>SO No</th>
+                    <th>Bill Amount</th>
+                    <th>Amount Received</th>
+                    <th>Amount Due</th>
+                    <th>Amount <br />Receivable</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of [1,2,3,4,5]">
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-text">
+                            <p>13/08/2024</p>
+                            <span>Due Date: 13/08/2024</span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>4565654</td>
+                    <td>SO-52525</td>
+                    <td>₹ 500</td>
+                    <td>₹ 250</td>
+                    <td>₹ 250</td>
+                    <td>
+                      <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Return PCS/Carton" value="200">
+                      </div>
+                      <button class="btn btn-link btn-xs text-primary mt-1">Full Amount</button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="tbl-total-row">
+                    <th colspan="6" class="text-end">Total</th>
+                    <th>400</th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>
+            Save</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

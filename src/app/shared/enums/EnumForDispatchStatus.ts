@@ -1,0 +1,7 @@
+export const EnumForDispatchStatus = {
+    LR_APPROVED: 'LR_APPROVED',
+    WAITING_FOR_LR_APPROVAL: 'WAITING_FOR_LR_APPROVAL',
+    DELIVERED: 'DELIVERED',
+    DRAFT: 'DRAFT'
+}
+    

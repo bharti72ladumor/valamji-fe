@@ -1,0 +1,343 @@
+<div class="page-content" [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.VIEW_ITEM, view: true}">
+    <div class="content-area details-content-area">
+        <div class="details-page">
+            <div class="details-page-left">
+                <div class="details-page-left-header">
+                    <div class="details-page-header-left">
+                        <div class="form-group form-group-sm theme-ngselect form-border-less">
+                            <ng-select (change)="onChangeActiveDetail()" class="" placeholder="Status" [multiple]="false" [clearable]="true"
+                                [items]="activeInactiveStatus" bindLabel="label" bindValue="value" [(ngModel)]="activeFlagDetail"
+                                [hideSelected]="false">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="details-page-header-right">
+                        <button [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.ADD_ITEM}"
+                            class="btn btn-icon-text btn-primary btn-sm" [routerLink]="'/users/inventory/items/new-item'"> <i
+                                class="th th-outline-add-circle"></i>
+                            Add New
+                        </button>
+
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-icon btn-outline-white" data-bs-toggle="dropdown"
+                                aria-expanded="false" data-bs-popper-config='{"strategy":"fixed"}'
+                                ngbTooltip="More Option" placement="bottom" container="body" triggers="hover">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.ADD_ITEM}">
+                                    <a class="dropdown-item" [routerLink]="'/users/inventory/items/import-items'">
+                                        <i class="bi bi-upload text-color"></i>
+                                        Import Items
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" (click)="exportReport(true)">
+                                        <i class="bi bi-download text-color"></i>
+                                        Export Items
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" (click)="this.getListFlag = false;getItemDetails(this.selectedItemIndex, this.itemId);">
+                                        <i class="th th-outline-refresh-2 text-color"></i>
+                                        Refresh List
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="details-page-left-header-body items-details-list">
+                    <div class="page-filter">
+                        <div class="form-group form-group-sm filter-search2">
+                            <div class="form-group-icon-start">
+                                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                                <input (change)="onSearchDetail($event)" [(ngModel)]="searchDetail" type="search" class="form-control"
+                                    placeholder="Search by name & SKU">
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="items-details-list-wrapper">
+                        <cdk-virtual-scroll-viewport class="item-viewport" [itemSize]="48">
+                            <li class="items-details-list-item" [ngClass]="{'active': selectedItemIndex === i}"
+                                *cdkVirtualFor="let item of itemDetailsList; index as i; trackBy: trackByItemList"
+                                (click)="selectedItemIndex !== i ? changeItem(i, item.id) : null">
+                                <div class="details-list-item-icon">
+                                    <img loading="lazy" *ngIf="item.image" [src]="utilsService.imgPath + item.image" alt="Valamji" />
+                                    <ng-container *ngIf="!item.image">
+                                        {{ item.displayName?.charAt(0).toUpperCase() }}
+                                    </ng-container>
+                                </div>
+                                <div class="details-list-item-content">
+                                    <h6 [title]="item.displayName || ''" class="item-h6"><span>{{item.displayName}}</span></h6>
+                                    <p>Stock on hand: {{item?.totalQty || '-'}}</p>
+                                </div>
+                                <div class="details-list-item-status" *ngIf="item.isSaveAsDraft">
+                                    <!-- <p>₹ 250.00</p> -->
+                                    <p class="text-danger fw-600">Draft</p>
+                                </div>
+                            </li>
+                        </cdk-virtual-scroll-viewport>
+                    </ul>
+                </div>
+            </div>
+            <div class="details-page-right" *ngIf="!utilsService.isEmptyObjectOrNullUndefined(itemObjDetail)">
+                <div class="items-details-content-wrapper">
+                    <div class="page-title-wrapper page-title-with-tab">
+                        <div class="page-title-left">
+                            <h4 class="item-header">{{itemObjDetail.displayName}}</h4>
+                        </div>
+                        <div class="page-title-right">
+                            <button [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.EDIT_ITEM}"
+                                (click)="utilsService.redirectTo('users/inventory/items/edit-item/' + itemId)"
+                                class="btn btn-sm btn-outline-white btn-icon-text">
+                                <i class="th th-outline-edit"></i>Edit
+                            </button>
+                            <button *ngIf="false" class="btn btn-sm btn-primary btn-icon-text">
+                                <i class="th th-outline-box-time"></i>Adjust Stock
+                            </button>
+
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-icon btn-outline-white " data-bs-toggle="dropdown"
+                                    aria-expanded="false" data-bs-popper-config='{"strategy":"fixed"}'
+                                    ngbTooltip="More Option" placement="bottom" container="body" triggers="hover">
+                                    <i class="bi bi-three-dots"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+
+                                    <li [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.EDIT_ITEM}">
+                                        <a (click)="changeActiveInactive()" class="dropdown-item">
+                                            <i [ngClass]="{'th th-outline-slash text-color': itemObjDetail.isActive, 'th th-outline-tick-circle': !itemObjDetail.isActive}"
+                                                class="th th-outline-slash text-color"></i>
+                                            {{itemObjDetail.isActive ? 'Mark as Inactive' : 'Mark as Active'}}
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" 
+                                            [routerLink]="['/users/inventory/items/customers-enquires']">
+                                            <i class="th th-outline-profile-2user text-color"></i>
+                                            Customers / Enquiry
+                                        </a>
+                                    </li>
+                                    <ng-container>
+                                        <li [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.DELETE_ITEM}">
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li [pageAccess]="{page: utilsService.enumForPage.ITEM, action: utilsService.enumForPage.DELETE_ITEM}">
+                                            <a (click)="openDeleteDetailsItem(itemObjDetail)" class="dropdown-item text-danger">
+                                                <i class="th th-outline-trash text-danger"></i>
+                                                Delete
+                                            </a>
+                                        </li>
+                                    </ng-container>
+                                </ul>
+                            </div>
+
+                            <button class="btn btn-sm btn-icon btn-outline-white"
+                                [routerLink]="['/users/inventory/items/']" ngbTooltip="Close" placement="bottom"
+                                container="body" triggers="hover">
+                                <i class="th th-close"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="details-page-right-body details-page-with-tab">
+                        <div class='nav-tabs-outer nav-tabs-style2'>
+                            <nav>
+                                <div class="nav nav-tabs " id="nav-tab" role="tablist">
+                                    <button [ngClass]="{'active': selectedTab === enumForTab.OVERVIEW}" (click)="changeItemDetailsTab(enumForTab.OVERVIEW)"
+                                        id="nav-overview-tab" class="nav-link" data-bs-toggle="tab" data-bs-target="#nav-overview" type="button" role="tab"
+                                        aria-controls="nav-overview" aria-selected="false"> Overview
+                                    </button>
+                                    <button [ngClass]="{'active': selectedTab === enumForTab.PURCHASE_HISTORY}"
+                                        (click)="changeItemDetailsTab(enumForTab.PURCHASE_HISTORY)" class="nav-link " id="nav-purchase-tab"
+                                        data-bs-toggle="tab" data-bs-target="#nav-purchase" type="button" role="tab" aria-controls="nav-purchase"
+                                        aria-selected="true">Purchase History
+                                    </button>
+                                    
+                                    <button [ngClass]="{'active': selectedTab === enumForTab.SALES_HISTORY}"
+                                        (click)="changeItemDetailsTab(enumForTab.SALES_HISTORY)" class="nav-link" id="nav-sales-tab" data-bs-toggle="tab"
+                                        data-bs-target="#nav-sales" type="button" role="tab" aria-controls="nav-sales" aria-selected="false">Sales History
+                                    </button>
+                                    
+                                    <button [ngClass]="{'active': selectedTab === enumForTab.STOCK_DETAILS}"
+                                        (click)="changeItemDetailsTab(enumForTab.STOCK_DETAILS)" class="nav-link " id="nav-stock-tab" data-bs-toggle="tab"
+                                        data-bs-target="#nav-stock" type="button" role="tab" aria-controls="nav-stock" aria-selected="false">Stock Details
+                                    </button>
+                                    
+                                    <button [ngClass]="{'active': selectedTab === enumForTab.SUPPLIERS}"
+                                        (click)="changeItemDetailsTab(enumForTab.SUPPLIERS)" class="nav-link" id="nav-suppliers-tab" data-bs-toggle="tab"
+                                        data-bs-target="#nav-suppliers" type="button" role="tab" aria-controls="nav-suppliers"
+                                        aria-selected="false">Suppliers
+                                    </button>
+                                </div>
+                            </nav>
+
+                            <div class="tab-content " id="nav-tabContent">
+                                <div class="tab-pane fade pb-0" id="nav-overview" role="tabpanel"
+                                    [ngClass]="{'show active': selectedTab === enumForTab.OVERVIEW}" aria-labelledby="nav-overview-tab">
+                                    <app-item-details-overview [itemObjDetail]="itemObjDetail" [selectedTab]="selectedTab"></app-item-details-overview>
+                                </div>
+                                <div class="tab-pane fade pt-0 " id="nav-purchase" role="tabpanel"
+                                    [ngClass]="{'show active': selectedTab === enumForTab.PURCHASE_HISTORY}" aria-labelledby="nav-purchase-tab">
+                                    <app-item-details-purchase-history [itemId]="itemId"></app-item-details-purchase-history>
+                                </div>
+                                <div class="tab-pane fade pt-0" id="nav-sales" role="tabpanel"
+                                    [ngClass]="{'show active': selectedTab === enumForTab.SALES_HISTORY}" aria-labelledby="nav-sales-tab">
+                                    <app-item-details-sales-history [itemId]="itemId"></app-item-details-sales-history>
+                                </div>
+                                <div class="tab-pane fade pt-0 " id="nav-stock" role="tabpanel"
+                                    [ngClass]="{'show active': selectedTab === enumForTab.STOCK_DETAILS}" aria-labelledby="nav-stock-tab">
+                                    <app-item-details-stock-details [itemId]="itemId" [selectedItemIndex]="selectedItemIndex"
+                                        [itemObjDetail]="itemObjDetail" [selectedTab]="selectedTab"
+                                        (getItemDetails)="getItemDetails($event.selectedItemIndex, $event.itemId)"
+                                        (openStockDetailEditModal)="openStockDetailEditModal($event)" [isExpandedIDs]="isExpandedIDs" 
+                                        [searchText]="searchText" (onSearchMarka)="onSearchMarka($event)"/>
+                                </div>
+                                <div class="tab-pane fade pt-0" id="nav-suppliers" role="tabpanel"
+                                    [ngClass]="{'show active': selectedTab === enumForTab.SUPPLIERS}" aria-labelledby="nav-suppliers-tab">
+                                    <app-item-details-suppliers [itemObjDetail]="itemObjDetail" [supplierFilterFlag]="supplierFilter"
+                                        [searchDetailSupplier]="searchDetailSupplier" (onSearchSupplier)="onSearchSupplier($event)"
+                                        [activeInactiveStatus]="activeInactiveStatus" [itemId]="itemId" [selectedItemIndex]="selectedItemIndex"
+                                        (getItemDetails)="getItemDetails($event.index, $event.itemId)"
+                                        (onChangeSupplierActive)="onChangeSupplierActive($event)" (onClear)="onClear()">
+                                    </app-item-details-suppliers>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="details-page-right" *ngIf="utilsService.isEmptyObjectOrNullUndefined(itemObjDetail)">
+                <app-no-record />
+              </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ---------------------------- Item Delete Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteItemModalDetails" tabindex="-1"
+    aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete Item <br/> <b>{{itemObj.displayName}}</b></p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="deleteItemDetails()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ---------------------------- Item Delete Modal ----------------------------- -->
+
+<!-- -------------------------- Add New details start -------------------------- -->
+<div class=" modal modal-theme fade" id="markaDetailsStock" tabindex="-1" aria-labelledby="markaDetailsStockLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Marka Details ({{stockDetailObj.marka}})</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group ">
+                            <label class="form-label">Weight</label>
+                            <h6>{{stockDetailObj.weight}} {{stockDetailObj.weightShortCode}}</h6>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label class="form-label">Dimension</label>
+                            <h6>{{stockDetailObj.length}} x {{stockDetailObj.width}} x {{stockDetailObj.height}}
+                                {{stockDetailObj.uniteShortCode}}</h6>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 col-md-12" (dragover)="onSelectAttachments($event);doc.value = ''"
+                        (drop)="onSelectAttachments($event);doc.value = ''" (paste)="onSelectAttachments($event);doc.value = ''">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class='attachments-container h-100'>
+                                    <div class='attachments-content'>
+                                        <button class='btn btn-attachments'><i class="bi bi-upload"></i></button>
+                                        <p>Drag and Drop Images & Videos here or <span class='text-primary'>Choose file</span></p>
+                                    </div>
+                                    <input #doc type="file" ref={imageRef} multiple
+                                        accept="image/x-png,image/jpeg,image/jpg,image/webp, image/jfif"
+                                        (paste)="onSelectAttachments($event); doc.value = ''"
+                                        (change)="onSelectAttachments($event); doc.value = ''" />
+                                </div>
+                            </div>
+                    
+                            <div class="col-12">
+                                <div class="attachments-wrapper">
+                                    <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                                        <div class='attachments-upload-row'>
+                                            <div class='attachments-upload-col' *ngFor="let item of itemImagesList; index as i">
+                                                <div class='card-attachments-upload'>
+                                                    <div class='attachments-image'>
+                                                        <ng-container *ngIf="!item.file else uploadFile">
+                                                            <img (click)="openLink(item.formattedName, null)"
+                                                                [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : null" alt="valamji" />
+                                                        </ng-container>
+                                                        <ng-template #uploadFile>
+                                                            <img (click)="openLink(null, item.formattedName)" [src]="item.formattedName ? (item.formattedName) : null"
+                                                                alt="valamji" />
+                                                        </ng-template>
+                                                    </div>
+                                                    <div class="attachments-text">
+                                                        <h6 class="file-name" [ngbTooltip]="item.originalName" placement="bottom"
+                                                            container="body" triggers="hover">
+                                                            {{item.originalName}}</h6>
+                                                    </div>
+                                                    <button (click)="removeAttachment(i, item)" class="btn-close" variant="close"><i
+                                                            class='th th-close'></i></button>
+                                                </div>
+                                                <div class="checkbox checkbox-primary checkbox-small" *ngIf="!item.file">
+                                                    <input type="checkbox" id="checkbox-{{i}}" class="material-inputs filled-in"
+                                                        [(ngModel)]="item.isLink" />
+                                                    <label for="checkbox-{{i}}"> Add to link </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSaveCreateLink()" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Save</button>
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- -------------------------- Add New details end -------------------------- -->

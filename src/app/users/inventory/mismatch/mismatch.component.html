@@ -1,0 +1,36 @@
+@let s = mismatchService;
+<div class="page-content page-content-with-tabs">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>Mismatch</h4>
+    </div>
+    <div class="page-title-right">
+      <Button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover" (click)="s.onRefresh()">
+        <i class="th th-outline-refresh-2"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class='nav-tabs-outer nav-new nav-tabs-style2'>
+      <ul ngbNav #nav="ngbNav" class="nav-tabs" [destroyOnHide]="true" [activeId]="s.selectedTab()"
+        (activeIdChange)="s.onChangeTab($event)">
+        <li [ngbNavItem]="s.enumForTabs.SALE_PRICE_MISMATCH">
+          <button ngbNavLink class="nav-link" type="button"><i class="th th-outline-box"></i>Sale Price Mismatch
+          </button>
+          <ng-template ngbNavContent>
+            <app-mismatch-list />
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="s.enumForTabs.CREDIT_LIMIT">
+          <button ngbNavLink class="nav-link" type="button"><i class="th th-outline-dollar-circle"></i>Credit Limit
+          </button>
+          <ng-template ngbNavContent>
+            <app-mismatch-list />
+          </ng-template>
+        </li>
+      </ul>
+      <div [ngbNavOutlet]="nav" class="tab-content pt-0"></div>
+    </div>
+  </div>
+</div>

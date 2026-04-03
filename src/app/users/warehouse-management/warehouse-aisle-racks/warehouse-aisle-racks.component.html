@@ -1,0 +1,155 @@
+<div class="card card-theme ">
+  <div class="card-body pt-0 p">
+    <div class="page-filters p-0">
+      <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+          <div class="form-group-icon-start">
+            <i class="th th-outline-search-normal-1 icon-broder "></i>
+            <input [(ngModel)]="aisleRackName" (input)="onSearch($event)" type="search" class="form-control"
+              placeholder="Search by Aisle, Rack">
+          </div>
+        </div>
+        <!-- <div class="form-group theme-ngselect form-group-sm">
+          <ng-select (change)="onChangeActive()" class="" placeholder="Status" [multiple]="false" [clearable]="true"
+            [items]="activeInactiveStatus" bindLabel="label" bindValue="value" [(ngModel)]="aisleStatus" [hideSelected]="false">
+          </ng-select>
+        </div> -->
+        <div class="form-group theme-ngselect form-group-sm" *ngIf="false">
+          <ng-select (change)="onChangeItem()" class="" placeholder="Search By Item" [multiple]="true"
+            [clearable]="true" [items]="itemDropdown" bindLabel="label" bindValue="value" [(ngModel)]="selectedItem">
+          </ng-select>
+        </div>
+      </div>
+      <div class="page-filters-right">
+        <!-- <div class="form-group theme-ngselect form-group-sm form-group-export">
+          <ng-select class="" placeholder="Export All" [multiple]="false" [clearable]="false" [items]="Option"
+            bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+          </ng-select>
+        </div> -->
+        <button [disabled]="utilsService.isEmptyObjectOrNullUndefined(aiscleList)" (click)="onPrintAisle(null)"
+          class="btn btn-outline-white btn-sm btn-icon-text">All Aisle QR Code <i class="bi bi-download"></i></button>
+        <button [disabled]="utilsService.isEmptyObjectOrNullUndefined(aiscleList)" (click)="onPrintRack(null)"
+          class="btn btn-outline-white btn-sm btn-icon-text">All Racks QR Code <i class="bi bi-download"></i></button>
+        <button [disabled]="utilsService.isEmptyObjectOrNullUndefined(aiscleList)" (click)="onExpandAll()" class="btn btn-outline-white btn-sm" aria-expanded="true">
+          <i [ngClass]="{'th th-outline-arrow-down-1': flagForExpandAllRacks, 'th th-outline-arrow-right-3': !flagForExpandAllRacks}"
+            class=""></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body p-0" *ngIf="!utilsService.isEmptyObjectOrNullUndefined(aiscleList)">
+    <div class="accordion accordion-theme2 accordion-group mb-5" id="accordionSingle" cdkDropList
+      [cdkDropListData]="aiscleList" (cdkDropListDropped)="drop($event)">
+      <div class="accordion-item" *ngFor="let item of aiscleList; index as i" cdkDrag cdkDragLockAxis="y"
+        cdkDragPreviewContainer="parent">
+        <h2 class="accordion-header" id="accordionSingleHeadingOne">
+          <div class="accordion-button">
+            <div class="accordion-header-left">
+              <div class="accordion-header-drag-icon text-color" cdkDragHandle>
+                <img src="assets/images/drag.svg" alt="">
+              </div>
+              <button (click)="onCollapse(i)" class="btn btn-outline-white btn-sm" type="button"
+                [ngClass]="{'accordion-collapse-arrow': item.isExpand}" data-bs-toggle="collapse"
+                [attr.data.target]="'#accordionSingleCollapseOne'+ i" aria-expanded="true"
+                [attr.aria-controls]="'accordionSingleCollapseOne'+ i"> <i class="th th-outline-arrow-right-3"></i>
+              </button>
+              <!-- <button (click)="onCollapse(i)" [ngClass]="{'collapsed': !item.isExpand}" class="btn btn-outline-white btn-sm"
+                type="button" data-bs-toggle="collapse" [attr.data.target]="'#accordionSingleCollapseOne'+ i"
+                [attr.aria-controls]="'accordionSingleCollapseOne'+ i" aria-expanded="false"> <i
+                  class="th th-outline-arrow-down-1"></i>
+              </button> -->
+              <h6>{{item.aisleName}}</h6>
+              <div *ngIf="item.isMarkAsSalesAisle" class="accordion-header-icon text-primary">
+                <i class="th th-bold-flag-2"></i>
+              </div>
+            </div>
+            <div class="accordion-header-right align-items-center">
+              <button (click)="onPrintAisle(item)"
+                class="btn btn-sm btn-outline-white btn-icon-text"> <i class="bi bi-download"></i> Download QR
+                Code
+              </button>
+              <button [pageAccess]="{page: this.utilsService.enumForPage.WAREHOUSE, action: this.utilsService.enumForPage.ADD_RACK}"
+                (click)="redirectFromDetails.emit()"
+                [routerLink]="['/users/warehouse-management/warehouse-details/' + warehouseId + '/aisle/' + item.id + '/new-rack']"
+                class="btn btn-sm btn-outline-white btn-icon-text text-primary"> <i class="th th-outline-add-circle"></i> Add
+                Rack
+              </button>
+              <button [pageAccess]="{page: this.utilsService.enumForPage.WAREHOUSE, action: this.utilsService.enumForPage.EDIT_AISLE}"
+                ngbTooltip="Edit Aisle" placement="bottom" container="body" triggers="hover" (click)="redirectFromDetails.emit()"
+                [routerLink]="['/users/warehouse-management/warehouse-details/' + warehouseId + '/edit-aisle/' + item.id]"
+                class="btn btn-xs btn-light-primary btn-icon"> <i class="th th-outline-edit"></i>
+              </button>
+              <button
+                [pageAccess]="{page: this.utilsService.enumForPage.WAREHOUSE, action: this.utilsService.enumForPage.DELETE_AISLE}"
+                ngbTooltip="Delete Aisle" placement="left" container="body" triggers="hover"
+                class="btn btn-xs btn-light-danger btn-icon" (click)="openAisleDelete(item)"> <i class="th th-outline-trash"></i>
+              </button>
+            </div>
+          </div>
+        </h2>
+        <div [id]="'accordionSingleCollapseOne' + i" class="accordion-collapse collapse"
+          [ngClass]="{'show': item.isExpand}" aria-labelledby="accordionSingleHeadingOne"
+          data-bs-parent="#accordionSingle">
+          <div class="accordion-body tbl-accordion-body pt-0">
+            <div class="table-responsive">
+              <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                  <tr>
+                    <th class="w-25">Rack Name</th>
+                    <th class="w-25">QR Code No</th>
+                    <th class="w-25">Additional Name</th>
+                    <th class="w-25">Linked Items</th>
+                    <!-- <th>Stock Status</th> -->
+                    <th class="text-center w-25">Action</th>
+                  </tr>
+                </thead>
+                <tbody cdkDropList [cdkDropListData]="aiscleList" (cdkDropListDropped)="dropRack($event, i)">
+                  <tr *ngFor="let rack of item.racks; index as j" cdkDrag cdkDragLockAxis="y"
+                    cdkDragPreviewContainer="parent">
+                    <td class="text-black w-25">
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="drag-icon" cdkDragHandle>
+                          <img src="assets/images/drag.svg" alt="">
+                        </div>
+                        <b>{{rack.rackName}}</b>
+                      </div>
+                    </td>
+                    <td class="w-25">{{rack.qrCodeNo}}</td>
+                    <td class="w-25">{{rack.additionalName}}</td>
+                    <td class="text-primary w-25">{{rack.itemCount}}</td>
+                    <!-- <td class="text-success"> Available </td> -->
+                    <td class="tbl-action w-25">
+                      <div class="tbl-action-group">
+                        <button (click)="onPrintRack(rack)" ngbTooltip="Print" placement="bottom" container="body" triggers="hover"
+                          class="btn btn-xs btn-light-primary btn-icon"> <i class="th th-outline-printer"></i>
+                        </button>
+                        <button [pageAccess]="{page: this.utilsService.enumForPage.WAREHOUSE, action: this.utilsService.enumForPage.EDIT_RACK}"
+                          (click)="redirectFromDetails.emit()" ngbTooltip="Edit Rack" placement="bottom" container="body" triggers="hover"
+                          [routerLink]="['/users/warehouse-management/warehouse-details/' + warehouseId + '/aisle/' + item.id + '/edit-rack/' + rack.id]"
+                          class="btn btn-xs btn-light-primary btn-icon"> <i class="th th-outline-edit"></i>
+                        </button>
+                        <button
+                          [pageAccess]="{page: this.utilsService.enumForPage.WAREHOUSE, action: this.utilsService.enumForPage.DELETE_RACK}"
+                          ngbTooltip="Delete Rack" placement="left" container="body" triggers="hover" (click)="openRackDelete(rack)"
+                          class="btn btn-xs btn-light-danger btn-icon"> <i class="th th-outline-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(item.racks)">
+                    <td colspan="20" class="text-center">
+                      <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="utilsService.isEmptyObjectOrNullUndefined(aiscleList)">
+  <app-no-record />
+</div>

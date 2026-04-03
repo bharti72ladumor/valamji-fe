@@ -1,0 +1,383 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Add New Catalog </h4>
+    </div>
+    <div class="page-title-right">
+      <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/inventory/catalogs']">
+        <i class="th th-close"></i>
+      </Button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-4 col-md-4 col-sm-12">
+            <div class="form-group  form-group-inline-control required">
+              <label class="form-label">Catalog Name</label>
+              <div class="form-control-wrapper ">
+                <input type="text" class="form-control" placeholder="Enter Name">
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <div class="form-label">Company (Bank)</div>
+              <div class="form-control-wrapper">
+                <ng-select class="" placeholder="Select Demo" [multiple]="false" [clearable]="false" [items]="demo"
+                  bindLabel="name" bindValue="id" [(ngModel)]="selectedDemo">
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control">
+              <div class="form-label">Category</div>
+              <div class="form-control-wrapper">
+                <!-- multiple-category-layer4 -->
+                <div class="dropdown dropdown-multiple-category multiple-category-layer4 ">
+                  <button class="btn btn-multiple-category dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false" data-bs-auto-close="outside" data-bs-popper-config='{"strategy":"fixed"}'>
+                    Select
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-wrapper">
+                    <div class="card-dropdown-menu">
+                      <div class="card-dropdown-menu-header">
+                        <div class="dropdown-menu-header-filter">
+                          <div class="dropdown-menu-header-filter-left">
+                            <div class="form-group form-group-sm mb-0 form-search">
+                              <label class="form-label">Search Category</label>
+                              <div class="form-group-icon-start"><i
+                                  class="th th-outline-search-normal-1 icon-broder"></i>
+                                <input type="text" class="form-control" placeholder="Search for category">
+                              </div>
+                            </div>
+                          </div>
+                          <div class="dropdown-menu-header-filter-right">
+                            <button type="button" class="btn-close" aria-label="Close">
+                              <i class='th th-close'></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="card-dropdown-menu-body">
+                        <ul class=" dropdown-menu-list">
+                          <ng-container *ngFor="let item of menuItems">
+                            <li>
+                              <a *ngIf="!item.subMenu; else hasSubmenu" [href]="item.link" class="dropdown-item">
+                                {{ item.label }} 1
+                              </a>
+
+                              <ng-template #hasSubmenu>
+                                <a class="dropdown-item dropdown-toggle" href="#">
+                                  {{ item.label }}2
+                                </a>
+                                <ul class="dropdown-menu">
+                                  <ng-container *ngFor="let subItem of item.subMenu">
+                                    <li class="">
+                                      <a *ngIf="!subItem.subMenu; else subHasSubmenu" class="dropdown-item "
+                                        [href]="subItem.link">
+                                        {{ subItem.label }}3
+                                      </a>
+
+                                      <ng-template #subHasSubmenu>
+                                        <a class="dropdown-item dropdown-toggle">
+                                          {{ subItem.label }} NEW
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                          <ng-container *ngFor="let subSubItem of subItem.subMenu">
+                                            <li class="">
+                                              <a *ngIf="!subSubItem.subMenu; else subSubHasSubmenu"
+                                                class="dropdown-item" [href]="subSubItem.link">
+                                                {{ subSubItem.label
+                                                }}
+                                              </a>
+
+                                              <ng-template #subSubHasSubmenu>
+                                                <a class="dropdown-item dropdown-toggle">
+                                                  {{
+                                                  subSubItem.label
+                                                  }}
+                                                </a>
+                                                <ul class="dropdown-menu">
+                                                  <ng-container *ngFor="let subSubSubItem of subSubItem.subMenu">
+                                                    <li>
+                                                      <a class="dropdown-item" [href]="subSubSubItem.link">
+                                                        {{
+                                                        subSubSubItem.label
+                                                        }}
+                                                      </a>
+                                                    </li>
+                                                  </ng-container>
+                                                </ul>
+                                              </ng-template>
+                                            </li>
+                                          </ng-container>
+                                        </ul>
+                                      </ng-template>
+                                    </li>
+                                  </ng-container>
+                                </ul>
+                              </ng-template>
+                            </li>
+                          </ng-container>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="form-group  form-group-inline-control">
+              <label class="form-label">Price Range</label>
+              <div class="form-control-wrapper d-flex gap-2">
+                <input type="text" class="form-control" placeholder="From">
+                <input type="text" class="form-control" placeholder="To">
+              </div>
+            </div>
+            <div class="form-group  form-group-inline-control">
+              <label class="form-label">Item Age Range</label>
+              <div class="form-control-wrapper d-flex gap-2">
+                <input type="text" class="form-control" placeholder="From">
+                <input type="text" class="form-control" placeholder="To">
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Front Page</label>
+              <div class="form-control-wrapper">
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="Include" name="FrontPage" checked="">
+                  <label for="Include">Include</label>
+                </div>
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" i="NotInclude" name="FrontPage">
+                  <label for="NotInclude">Not Include</label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Catalog Usage</label>
+              <div class="form-control-wrapper">
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="ForSale" name="usage" checked="">
+                  <label for="ForSale">For Sale</label>
+                </div>
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="ForOtherSupplier" name="usage">
+                  <label for="ForOtherSupplier">For Other Supplier </label>
+                </div>
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="ForINDIAMART" name="usage">
+                  <label for="ForINDIAMART">For INDIAMART </label>
+                </div>
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="ForBroker" name="usage">
+                  <label for="ForBroker">For Broker </label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Price Settings</label>
+              <div class="form-control-wrapper">
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="WithoutPrice" name="settings" checked="">
+                  <label for="WithoutPrice">Without Price</label>
+                </div>
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="WithPrice" name="settings">
+                  <label for="WithPrice">With Price </label>
+                </div>
+                <div class="radio radio-primary form-check-inline">
+                  <input type="radio" id="SomePriceIncluded" name="settings">
+                  <label for="SomePriceIncluded">Some Price Included </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-4 col-sm-12">
+            <div class="form-group form-group-inline-control">
+              <div class="form-label">Outsider Price</div>
+              <div class="form-control-wrapper ">
+                <div class="input-group">
+                  <input type="text" aria-label="Text input with segmented dropdown button"
+                    placeholder="Increases price by" class="form-control">
+                  <button type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                    class="btn dropdown-toggle dropdown-toggle-split"> %<span class="visually-hidden">Toggle
+                      Dropdown</span></button>
+                  <ul class="dropdown-menu">
+                    <li><a href="#" class="dropdown-item">+2</a></li>
+                    <li><a href="#" class="dropdown-item">+99</a></li>
+                    <li><a href="#" class="dropdown-item">+7</a></li>
+                    <li>
+                      <hr class="dropdown-divider">
+                    </li>
+                    <li><a href="#" class="dropdown-item">Separated link</a></li>
+                  </ul>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Items</label>
+              <div class="checkbox-card-wrapper">
+                <div class="checkbox-card checked">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>All Items</h6>
+                    <p>Include only all items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>Available in stock</h6>
+                    <p>Include only available items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>Add Manually</h6>
+                    <p>Include only selected items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>Out Of Stock</h6>
+                    <p>Include only out of stock items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>Stock In</h6>
+                    <p>Include only stock in items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>Stock Out</h6>
+                    <p>Include only stock out items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>Upcoming Stock</h6>
+                    <p>Include only upcoming items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>New Arrival</h6>
+                    <p>Include only new arrival items</p>
+                  </div>
+                </div>
+                <div class="checkbox-card">
+                  <div class="check-icon">
+                    <i class="th th-bold-tick-circle"></i>
+                  </div>
+                  <div class="check-text">
+                    <h6>Price Changed</h6>
+                    <p>Include only price changed items</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-4 col-sm-12">
+            <div class="form-group  form-group-inline-control">
+              <label class="form-label">Date Range</label>
+              <div class="form-control-wrapper d-flex gap-2 flex-wrap">
+                <div class="form-group-icon-end">
+                  <i class="th th-outline-calendar-1"></i>
+                  <input type="text" class="form-control" placeholder="Date from">
+                </div>
+                <div class="form-group-icon-end">
+                  <i class="th th-outline-calendar-1"></i>
+                  <input type="text" class="form-control" placeholder="Date to">
+                </div>
+              </div>
+            </div>
+            <div class="form-group  form-group-inline-control">
+              <label class="form-label">Available Qty</label>
+              <div class="form-control-wrapper d-flex gap-2">
+                <input type="text" class="form-control" placeholder="From">
+                <input type="text" class="form-control" placeholder="To">
+              </div>
+            </div>
+            <div class="form-group  form-group-inline-control">
+              <label class="form-label">Available Carton </label>
+              <div class="form-control-wrapper d-flex gap-2">
+                <input type="text" class="form-control" placeholder="From">
+                <input type="text" class="form-control" placeholder="To">
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <div class="form-label">Status</div>
+              <div class="form-control-wrapper ">
+                <div class="switch-box">
+                  <label class="switch" htmlFor="switch">
+                    <input type="checkbox" id='switch' checked />
+                    <div class="slider round"></div>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group  form-group-inline-control">
+              <label class="form-label">Notes</label>
+              <div class="form-control-wrapper ">
+                <textarea class="form-control" placeholder="Enter notes"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm">
+            <i class="th th-outline-tick-circle"></i>Save
+          </button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm">
+            <i class="th th-outline-document-text"></i>Save and Share
+          </button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm">
+            <i class="bi bi-download"></i>Save and Download
+          </button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm">
+            <i class="th th-outline-close-circle"></i>Cancel
+          </button>
+        </div>
+        <div class='bottombar-right'>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

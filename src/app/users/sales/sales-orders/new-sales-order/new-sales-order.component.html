@@ -1,0 +1,1384 @@
+<div class="page-content">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            @if(salesOrderId()){
+                @if(tabIsDraft()) {
+                    <h4>Edit Draft</h4>
+                } @else {
+                    <h4>Edit Sales Order</h4>
+                }
+            } @else {
+              <h4>Add New Sales Order</h4>
+            }
+        </div>
+        <div class="page-title-right">
+            <Button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/sales/sales-orders']"
+                ngbTooltip="Close" placement="left" container="body" triggers="hover">
+                <i class="th th-close"></i>
+            </Button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class="card card-theme card-forms" [formGroup]="form">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-5 col-md-6 col-sm-12">
+                        <div class="form-group theme-ngselect form-group-inline-control required theme-ngselect-group-list">
+                            <label class="form-label">Select Customer</label>
+                            <div class="form-control-wrapper">
+                                <div class="form-group-button">
+                                    <ng-select (change)="onChangeCustomer()" class="lead-dropdown" placeholder="Select Customer" [multiple]="false"
+                                        [clearable]="false" [items]="allSalesOrderDropdowns.customers" bindLabel="displayName" bindValue="id"
+                                        formControlName="customerId">
+                                        <ng-template ng-option-tmp let-item="item">
+                                            <div class="tbl-user">
+                                                <div class="tbl-user-checkbox-srno">
+                                                    <div class="tbl-user-wrapper">
+                                                        <div class="tbl-user-text-action">
+                                                            <div class="tbl-user-text wrap-ng-options">
+                                                                <p [title]="item.displayName">{{ item.displayName }} </p>
+                                                                <span>{{ item.phone ? (item.phone | asterick: 8) :'' }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </ng-select>
+                                    <div class="dropdown dropdown-with-card w-auto">
+                                        <button id="tbl-transport-dropdown" class="btn btn-icon btn-transparent text-danger" data-bs-toggle="dropdown"
+                                            aria-expanded="false" data-bs-auto-close="outside" data-bs-popper-config='{"strategy":"fixed"}'>
+                                            <i class="th th-outline-info-circle "></i>
+                                        </button>
+                                    
+                                        <div class="dropdown-menu" aria-labelledby="tbl-transport-dropdown">
+                                            <div class="card-responsive">
+                                                <div class="card card-theme4 without-shadow-card-grid">
+                                                    <div class="card-header">
+                                                        <div class="card-header-left">
+                                                            <div class="card-header-title">
+                                                                <h2>Customer Credit Details</h2>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card-header-right">
+                                                            
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-body ">
+                                                        <div class="card-grid-details">
+                                                            <ul class="inline-list">
+                                                                <li>
+                                                                    <label>Customer Name</label>
+                                                                    <span class="text-primary">{{customerDetails.get()?.fullName ?? "-"}}</span>
+                                                                </li>
+                                                                <li>
+                                                                    <label>Credit Limit</label>
+                                                                    <span>-</span>
+                                                                </li>
+                                                                <li>
+                                                                    <label>Current Credit</label>
+                                                                    <span>-</span>
+                                                                </li>
+                                                                <li>
+                                                                    <label>Due Payment</label>
+                                                                    <span>-</span>
+                                                                </li>
+                                                                <li>
+                                                                    <label>Current Days</label>
+                                                                    <span>-</span>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['customerId'].hasError('required') && form.controls['customerId'].touched">
+                                    {{utilsService.validationService.CUS_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required theme-ngselect">
+                            <label class="form-label">Mobile No</label>
+                            <div class="form-control-wrapper">
+                                <div class="input-group input-group-select">
+                                    <ng-select placeholder="Ph." [multiple]="false" [clearable]="false"
+                                        [items]="allSalesOrderDropdowns.countryExtensions" bindLabel="label" bindValue="value"
+                                        formControlName="countryId">
+                                    </ng-select>
+                                    <input formControlName="mobileNo" type="text" placeholder="Enter Mobile No." class="form-control">
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['countryId'].hasError('required') && form.controls['countryId'].touched">
+                                    {{utilsService.validationService.MOBILE_COUNTRY_EXTENSION_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['mobileNo'].hasError('required') && form.controls['mobileNo'].touched && form.controls['countryId'].valid">
+                                    {{utilsService.validationService.MOBILE_NUMBER_REQUIRED}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!form.controls['mobileNo'].hasError('required') && !form.controls['mobileNo'].valid && form.controls['mobileNo'].touched && form.controls['countryId'].valid">
+                                    {{utilsService.validationService.MOBILE_NUMBER_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Bill ID#</label>
+                            <div class="form-control-wrapper">
+                                <div class="form-group-button">
+                                    <input type="text" class="form-control" placeholder="Bill ID"
+                                        disabled>
+                                    <div class="dropdown dropdown-with-card2 w-auto">
+                                        <button id="tbl-bills-dropdown" class="btn btn-icon btn-transparent text-black"
+                                            data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside"
+                                            data-bs-popper-config='{"strategy":"fixed"}'>
+                                            <i class="th th-outline-setting-2 "></i>
+                                        </button>
+                                        <div class="dropdown-menu" aria-labelledby="tbl-bills-dropdown">
+                                            <div class="card-responsive">
+                                                <div class="card card-theme4 without-shadow-card-grid">
+                                                    <div class="card-header">
+                                                        <div class="card-header-left">
+                                                            <div class="card-header-title">
+                                                                <h2>Select Old Bills</h2>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card-header-right">
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-body ">
+                                                        <div class="card-grid-details">
+                                                            <ul class="inline-list">
+                                                                <li>
+                                                                    <label>#Bill236</label>
+                                                                    <span>Created on: 12/12/2024 11:30AM</span>
+                                                                </li>
+                                                                <li class="active">
+                                                                    <label class="text-primary">#Bill236</label>
+                                                                    <span>Created on: 12/12/2024 11:30AM</span>
+                                                                </li>
+                                                                <li>
+                                                                    <label>#Bill236</label>
+                                                                    <span>Created on: 12/12/2024 11:30AM</span>
+                                                                </li>
+                                                                <li>
+                                                                    <label>#Bill236</label>
+                                                                    <span>Created on: 12/12/2024 11:30AM</span>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Date & Time</label>
+                            <div class="form-control-wrapper">
+                                <div class="form-control-wrapper">
+                                    <app-date-time-picker [timer]="true" timeFormat="12-hour" outputFormat="moment"
+                                        displayFormat="DD/MM/YYYY hh:mm A" placeholder="Select date and time"
+                                        formControlName="dateTime">
+                                    </app-date-time-picker>
+                                </div>
+                            </div>
+                        </div>
+                        @let notAllowPastDate = moment().startOf('day').format('DD-MM-YYYY HH:mm');
+                        <div class="form-group theme-ngselect form-group-inline-control ">
+                            <label class="form-label">Exp, Del. Date & Time</label>
+                            <div class="form-control-wrapper">
+                                <app-date-time-picker [showClearButton]="true" [timer]="true" timeFormat="12-hour" outputFormat="moment" displayFormat="DD/MM/YYYY hh:mm A"
+                                    placeholder="Select date and time" formControlName="expectedDeliveryDate" [minDate]="notAllowPastDate">
+                                </app-date-time-picker>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group theme-ngselect form-group-inline-control">
+                            <label class="form-label">Sale Type</label>
+                            <div class="form-control-wrapper">
+                                <ng-select (change)="onChangeSaleType()" placeholder="Select Sale Type" [multiple]="false" [clearable]="true"
+                                    [items]="allSalesOrderDropdowns.supplierTypes" bindLabel="label" bindValue="value" formControlName="supplierType">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['supplierType'].hasError('required') && form.controls['supplierType'].touched">
+                                    {{utilsService.validationService.SALE_TYPE_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Delivery Address</label>
+                            <div class="form-control-wrapper">
+                                <ng-select class="custom-ng-select" placeholder="Select Delivery Address" [multiple]="false" [clearable]="false"
+                                    [items]="allSalesOrderDropdowns.shippingAddress" bindLabel="displayText" bindValue="id" formControlName="shippingAddressId">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['shippingAddressId'].hasError('required') && form.controls['shippingAddressId'].touched">
+                                    {{utilsService.validationService.DELIVERY_ADDRESS_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        @let deliveryType = formValue.deliveryType;
+                        <div class="form-group theme-ngselect form-group-inline-control required">
+                            <label class="form-label">Delivery Type</label>
+                            <div class="form-control-wrapper">
+                                <ng-select class="custom-ng-select" placeholder="Select Delivery Type" [multiple]="false" [clearable]="false"
+                                    [items]="allSalesOrderDropdowns.deliveryTypes" bindLabel="label" bindValue="value" formControlName="deliveryType">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['deliveryType'].hasError('required') && form.controls['deliveryType'].touched">
+                                    {{utilsService.validationService.DELIVERY_TYPE_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        @switch (deliveryType) {
+                            @case (enumForDeliveryTypes.CUSTOMER_PICKUP) {
+                                <div class="form-group theme-ngselect form-group-inline-control required">
+                                    <label class="form-label">Warehouse</label>
+                                    <div class="form-control-wrapper">
+                                        <ng-select placeholder="Select Warehouse" [multiple]="false" [clearable]="false"
+                                            [items]="allSalesOrderDropdowns.warehouses" bindLabel="warehouseName" bindValue="id" formControlName="customerPickupWarehouseId">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['customerPickupWarehouseId'].hasError('required') && form.controls['customerPickupWarehouseId'].touched">
+                                            {{utilsService.validationService.WAREHOUSE_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @case (enumForDeliveryTypes.DELIVERY_BY_COMPANY_TEMPO) {
+                                <div class="form-group theme-ngselect form-group-inline-control required">
+                                    <label class="form-label">Deliver Person</label>
+                                    <div class="form-control-wrapper">
+                                        <ng-select placeholder="Select Deliver Person" [multiple]="false" [clearable]="false"
+                                            [items]="allSalesOrderDropdowns.deliveryPerson" bindLabel="name" bindValue="id" formControlName="deliveryPersonId">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['deliveryPersonId'].hasError('required') && form.controls['deliveryPersonId'].touched">
+                                            {{utilsService.validationService.DELIVERY_PERSON_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @case (enumForDeliveryTypes.DELIVERY_BY_OUTSIDE_TEMPO) {
+                                <div class="form-group form-group-inline-control required">
+                                    <label class="form-label">Delivery Person Name</label>
+                                    <div class="form-control-wrapper">
+                                        <input type="text" class="form-control" placeholder="Enter Delivery Person Name" formControlName="deliveryPersonName">
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['deliveryPersonName'].hasError('required') && form.controls['deliveryPersonName'].touched">
+                                            {{utilsService.validationService.DELIVERY_PERSON_NAME_REQ}}
+                                        </div>
+                                        <div class="message error-message"
+                                            *ngIf="!form.controls['deliveryPersonName'].hasError('required') && !form.controls['deliveryPersonName'].valid && form.controls['deliveryPersonName'].touched">
+                                            {{utilsService.validationService.DELIVERY_PERSON_NAME_INVALID}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group-inline-control required">
+                                    <label class="form-label">Delivery Mobile</label>
+                                    <div class="form-control-wrapper">
+                                        <input type="text" class="form-control" placeholder="Enter Mobile No" formControlName="deliveryPersonMobileNo">
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['deliveryPersonMobileNo'].hasError('required') && form.controls['deliveryPersonMobileNo'].touched">
+                                            {{utilsService.validationService.DELIVERY_MOBILE_REQ}}
+                                        </div>
+                                        <div class="message error-message"
+                                            *ngIf="!form.controls['deliveryPersonMobileNo'].hasError('required') && !form.controls['deliveryPersonMobileNo'].valid && form.controls['deliveryPersonMobileNo'].touched">
+                                            {{utilsService.validationService.DELIVERY_MOBILE_INVALID}}
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @case (enumForDeliveryTypes.COURIER) {
+                                <div class="form-group theme-ngselect form-group-inline-control required">
+                                    <label class="form-label">Courier Company</label>
+                                    <div class="form-control-wrapper">
+                                        <ng-select class="custom-ng-select" placeholder="Select Courier Company" [multiple]="false" [clearable]="false"
+                                            [items]="allSalesOrderDropdowns.courierCompany" bindLabel="courierName" bindValue="id"
+                                            formControlName="courierMasterId">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['courierMasterId'].hasError('required') && form.controls['courierMasterId'].touched">
+                                            {{utilsService.validationService.COURIER_COMPANY_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group-inline-control">
+                                    <label class="form-label">Courier Link</label>
+                                    <div class="form-control-wrapper">
+                                        <input type="text" class="form-control" placeholder="Enter Courier Link" formControlName="courierLink"
+                                            [maxLength]="utilsService.validationService.MAX_500">
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['courierLink'].hasError('required') && form.controls['courierLink'].touched">
+                                            {{utilsService.validationService.COURIER_LINK_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @case (enumForDeliveryTypes.TRANSPORT) {
+                                <div class="form-group theme-ngselect form-group-inline-control required">
+                                    <label class="form-label">Transport</label>
+                                    <div class="form-control-wrapper">
+                                        <ng-select class="custom-ng-select" placeholder="Select Transport" [multiple]="false" [clearable]="false"
+                                            [items]="allSalesOrderDropdowns.transporters" bindLabel="transporterName" bindValue="id"
+                                            formControlName="transporterId">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['transporterId'].hasError('required') && form.controls['transporterId'].touched">
+                                            {{utilsService.validationService.TRANSPORT_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group theme-ngselect form-group-inline-control required">
+                                    <label class="form-label">Transport From Branch</label>
+                                    <div class="form-control-wrapper">
+                                        <ng-select class="custom-ng-select" placeholder="Select Transport Branch" [multiple]="false" [clearable]="false"
+                                            [items]="allSalesOrderDropdowns.filteredTransportBranches" bindLabel="displayName" bindValue="id"
+                                            formControlName="fromTransportBranchId">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['fromTransportBranchId'].hasError('required') && form.controls['fromTransportBranchId'].touched">
+                                            {{utilsService.validationService.TRANSPORT_BRANCH_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group theme-ngselect form-group-inline-control required">
+                                    <label class="form-label">Transport To Branch</label>
+                                    <div class="form-control-wrapper">
+                                        <ng-select class="custom-ng-select" placeholder="Select Transport Branch" [multiple]="false" [clearable]="false"
+                                            [items]="allSalesOrderDropdowns.filteredTransportBranches" bindLabel="displayName" bindValue="id"
+                                            formControlName="toTransportBranchId">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['toTransportBranchId'].hasError('required') && form.controls['toTransportBranchId'].touched">
+                                            {{utilsService.validationService.TRANSPORT_BRANCH_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @case (enumForDeliveryTypes.TRAVELLER) {
+                                <div class="form-group theme-ngselect form-group-inline-control required">
+                                    <label class="form-label">Traveller</label>
+                                    <div class="form-control-wrapper">
+                                        <ng-select class="custom-ng-select" placeholder="Select Traveller" [multiple]="false" [clearable]="false"
+                                            [items]="allSalesOrderDropdowns.travellers" bindLabel="travellerName" bindValue="id" formControlName="travellerId">
+                                        </ng-select>
+                                        <div class="message error-message"
+                                            *ngIf="form.controls['travellerId'].hasError('required') && form.controls['travellerId'].touched">
+                                            {{utilsService.validationService.TRAVELLER_REQ}}
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                          }
+                        <div class="form-group form-group-inline-control ">
+                            <label class="form-label">Notes</label>
+                            <div class="form-control-wrapper">
+                                <textarea formControlName="notes" class="form-control" rows="2" placeholder="Enter notes"
+                                    [maxlength]="utilsService.validationService.MAX_500">
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <div class="card-forms-total">
+                            <table class="table table-theme table-hover">
+                                @let isNeedRepacking = form?.value?.isNeedRepacking;
+                                <tbody>
+                                    <tr>
+                                        <td>Sub Final Total</td>
+                                        <th class="text-black">₹ {{sumTotals.totalFinalAmt}}</th>
+                                    </tr>
+                                    @if(isNeedRepacking) {
+                                        <tr>
+                                            <td>Packing Cost</td>
+                                            <th class="text-black">₹ {{form?.value?.repackingAmount || 0}}</th>
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td>Adjustment</td>
+                                        <td>
+                                            <div class="form-group">
+                                                <div class="input-group">
+                                                    <input (input)="onChangeAdjustMent()" mask="separator.2" thousandSeparator="" [allowNegativeNumbers]="true" formControlName="adjustmentAmount"
+                                                        type="text" class="form-control" placeholder="Eg: +10 or -10">
+                                                    <span class="input-group-text">Rs</span>
+                                                </div>
+                                            </div>
+                                        </td>   
+                                    </tr>
+                                    <tr>
+                                        <td>Advance</td>
+                                        <th class="text-black">₹ {{form?.value?.advancePaymentAmount || 0}}</th>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>Grand Total</td>
+                                        <th class="text-black fs-14">₹ {{sumTotals.grandTotal}}</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-8 col-lg-10">
+                        <div class="accordion accordion-group mb-2" id="accordionSingle">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="accordionSingleHeadingOne">
+                                    <button class="accordion-button collapsed active" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#accordionSingleCollapseOne" aria-expanded="false"
+                                        aria-controls="accordionSingleCollapseOne">
+                                        <div class="accordion-header-left">
+                                            <h6>Payment & Other Details</h6>
+                                        </div>
+                                        <div class="accordion-header-right">
+                                        </div>
+                                    </button>
+                                </h2>
+                                <div id="accordionSingleCollapseOne" class="accordion-collapse collapse"
+                                    aria-labelledby="accordionSingleHeadingOne" data-bs-parent="#accordionSingle">
+                                    <div class="accordion-body tbl-accordion-body">
+                
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="form-group form-group-inline-control ">
+                                                    <label class="form-label">GST Include</label>
+                                                    <div class="form-control-wrapper">
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input (change)="onChangeGSTType()" formControlName="isIncludeGST" type="radio" id="gstYes" class="material-inputs filled-in" [value]="true"/>
+                                                            <label for="gstYes"> Yes </label>
+                                                        </div>
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input (change)="onChangeGSTType()" formControlName="isIncludeGST" type="radio" id="gstNo" class="material-inputs filled-in" [value]="false"/>
+                                                            <label for="gstNo"> No </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group theme-ngselect form-group-inline-control">
+                                                    <label class="form-label">Bank Group</label>
+                                                    <div class="form-control-wrapper">
+                                                        <ng-select (clear)="onClearValue('bankGroupId')" class="custom-ng-select" placeholder="Select Bank Group"
+                                                            [multiple]="false" formControlName="bankGroupId" [clearable]="true" [items]="allSalesOrderDropdowns.bankGroups"
+                                                            bindLabel="bankName" bindValue="id">
+                                                        </ng-select>
+                                                        <div class="message error-message"
+                                                            *ngIf="form.controls['bankGroupId'].hasError('required') && form.controls['bankGroupId'].touched">
+                                                            {{utilsService.validationService.BANK_GROUP_REQ}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group theme-ngselect form-group-inline-control">
+                                                    <label class="form-label">Payment Terms</label>
+                                                    <div class="form-control-wrapper">
+                                                        <ng-select (clear)="onClearValue('paymentTermsId')" (change)="onChangePaymentTerms()" placeholder="Select Payment Terms"
+                                                            [multiple]="false" [clearable]="true" [items]="allSalesOrderDropdowns.paymentTerms" bindLabel="paymentTermName"
+                                                            bindValue="id" formControlName="paymentTermsId">
+                                                        </ng-select>
+                                                        <div class="message error-message"
+                                                            *ngIf="form.controls['paymentTermsId'].hasError('required') && form.controls['paymentTermsId'].touched">
+                                                            {{utilsService.validationService.PAYMENT_TERMS_REQ}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group theme-ngselect form-group-inline-control">
+                                                    <label class="form-label">Payment Type</label>
+                                                    <div class="form-control-wrapper">
+                                                        <ng-select (clear)="onClearValue('paymentTypeId')" placeholder="Select Payment Type" [multiple]="false"
+                                                            [clearable]="true" [items]="allSalesOrderDropdowns.paymentTypes" bindLabel="paymentTypeName" bindValue="id"
+                                                            formControlName="paymentTypeId">
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  form-group-inline-control">
+                                                    <label class="form-label">Advance</label>
+                                                    <div class="form-control-wrapper ">
+                                                        <div class="input-group  ">
+                                                            <span class="input-group-text">Rs</span>
+                                                            <input type="text" placeholder="Amt" class="form-control" formControlName="advancePaymentAmount" mask="separator.2" thousandSeparator="" [maxLength]="utilsService.validationService.MAX_15">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  form-group-inline-control">
+                                                    <label class="form-label">Final</label>
+                                                    <div class="form-control-wrapper ">
+                                                        <div class="input-group  ">
+                                                            <span class="input-group-text">Rs</span>
+                                                            <input type="text" placeholder="Amt" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group  form-group-inline-control">
+                                                    <label class="form-label">
+                                                        {{"'<70 /30 Ratio>'"}}
+                                                    </label>
+                                                    <div class="form-control-wrapper ">
+                                                        <div class="input-group  ">
+                                                            <input type="text" placeholder="Enter Ratio" class="form-control">
+                                                            <span class="input-group-text">%</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-group form-group-inline-control theme-ngselect">
+                                                    <label class="form-label">Wait for payment</label>
+                                                    <div class="form-control-wrapper">
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input formControlName="isWaitForPayment" type="radio" id="waitForPaymentYes"
+                                                                class="material-inputs filled-in" [value]="true"/>
+                                                            <label for="waitForPaymentYes"> Yes </label>
+                                                        </div>
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input formControlName="isWaitForPayment" type="radio" id="waitForPaymentNo"
+                                                                class="material-inputs filled-in" [value]="false" />
+                                                            <label for="waitForPaymentNo"> No </label>
+                                                        </div>
+                                                        @if(form.get('isWaitForPayment')?.value) {
+                                                            <ng-select placeholder="Select Payment Option" [multiple]="false" [clearable]="true"
+                                                                [items]="allSalesOrderDropdowns.filteredWaitForPaymentOptions" bindLabel="label" bindValue="value"
+                                                                formControlName="waitForPaymentOption">
+                                                            </ng-select>
+                                                            <div class="message error-message"
+                                                                *ngIf="form.controls['waitForPaymentOption'].hasError('required') && form.controls['waitForPaymentOption'].touched">
+                                                                {{utilsService.validationService.PAYMENT_OPTION_REQ}}
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <div class="form-group theme-ngselect form-group-inline-control">
+                                                    <label class="form-label">Customer GST Acc.</label>
+                                                    <div class="form-control-wrapper">
+                                                        <ng-select placeholder="Select" [multiple]="false" [clearable]="true"
+                                                            [items]="allSalesOrderDropdowns.gstAddress" bindLabel="gstNo" bindValue="id" formControlName="customerGSTId">
+                                                        </ng-select>
+                                                        <div class="message error-message"
+                                                            *ngIf="form.controls['customerGSTId'].hasError('required') && form.controls['customerGSTId'].touched">
+                                                            {{utilsService.validationService.CUSTOMER_GST_REQ}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group theme-ngselect form-group-inline-control">
+                                                    <label class="form-label">Payment Due Date</label>
+                                                    <div class="form-control-wrapper">
+                                                        <app-date-time-picker [showClearButton]="true" [timer]="false" [outputDateFormat]="'YYYY-MM-DD'" displayFormat="DD/MM/YYYY"
+                                                            placeholder="Select date" formControlName="paymentDueDate">
+                                                        </app-date-time-picker>
+                                                    </div>
+                                                </div>
+                                                <!-- <div class="form-group theme-ngselect form-group-inline-control">
+                                                    <label class="form-label">Packing Type</label>
+                                                    <div class="form-control-wrapper">
+                                                        <ng-select (clear)="onClearValue('packingTypeMasterId')" placeholder="Select Packing Type" [multiple]="false"
+                                                            [clearable]="true" [items]="allSalesOrderDropdowns.packingTypes" bindLabel="packingName" bindValue="id"
+                                                            formControlName="packingTypeMasterId">
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group form-group-inline-control ">
+                                                    <label class="form-label">Need Repacking</label>
+                                                    <div class="form-control-wrapper">
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input formControlName="isNeedRepacking" type="radio" id="isNeedRepackingYes"
+                                                                class="material-inputs filled-in" [value]="true"/>
+                                                            <label for="isNeedRepackingYes"> Yes </label>
+                                                        </div>
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input formControlName="isNeedRepacking" type="radio" id="isNeedRepackingNo"
+                                                                class="material-inputs filled-in" [value]="false"/>
+                                                            <label for="isNeedRepackingNo"> No </label>
+                                                        </div>
+                                                        <div class="input-group mt-2" *ngIf="form.controls['isNeedRepacking'].value">
+                                                            <span class="input-group-text">Rs</span>
+                                                            <input type="text" placeholder="Enter amount"
+                                                                class="form-control" formControlName="repackingAmount" mask="separator.2" thousandSeparator=""
+                                                                [maxLength]="utilsService.validationService.MAX_15">
+                                                        </div>
+                                                        <div class="message error-message"
+                                                            *ngIf="form.controls['repackingAmount'].hasError('required') && form.controls['repackingAmount'].touched">
+                                                            {{utilsService.validationService.REPACKING_AMOUNT_REQ}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group form-group-inline-control ">
+                                                    <label class="form-label">Need Shrink Packing</label>
+                                                    <div class="form-control-wrapper">
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input formControlName="isNeedShrinkPacking" type="radio" id="isNeedShrinkPackingYes"
+                                                                class="material-inputs filled-in" [value]="true"/>
+                                                            <label for="isNeedShrinkPackingYes"> Yes </label>
+                                                        </div>
+                                                        <div class="radio radio-primary radio-small form-check-inline">
+                                                            <input formControlName="isNeedShrinkPacking" type="radio" id="isNeedShrinkPackingNo"
+                                                                class="material-inputs filled-in" [value]="false"/>
+                                                            <label for="isNeedShrinkPackingNo"> No </label>
+                                                        </div>
+                                                    </div>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                
+                                    </div>
+                                </div>
+                            </div>
+                
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <hr />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="inner-title-wrapper">
+                            <div class="inner-title-left">
+                                <div class="inner-title-text">
+                                    <h6 class="">Add Items*</h6>
+                                </div>
+                            </div>
+                            <div class="inner-title-rigth">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="table-responsive">
+                            <table class="table-theme table-hover table table-bordered table-sticky" formArrayName="salesOrderItemList">
+                                <thead class="border-less">
+                                    <tr>
+                                        <th>Item Details</th>
+                                        <th>Order Unit</th>
+                                        <th>Marka</th>
+                                        <th>Quantity <br />(Available Qty)</th>
+                                        <th>Upcoming Qty <br />(Import + Local)</th>
+                                        <!-- <th>PCS/Carton</th> -->
+                                        <th>Total Quantity</th>
+                                        <th>Rate</th>
+                                        <th>Total Amount</th>
+                                        <th>Avail. Qty <br />( Rack | GDN )</th>
+                                        <th>Discount (%)</th>
+                                        <th>Discount <br />Amount</th>
+                                        <th>Packing Type</th>
+                                        <th>Need Repacking</th>
+                                        <th>Need Shrink Packing</th>
+                                        <th>Final Amount</th>
+                                        <th>HSN Code</th>
+                                        <th>GST Rate</th>
+                                        <th>GST (%)</th>
+                                        <th>GST Amount</th>
+                                        <th>Total Amount <br />(With GST)</th>
+                                        <th>Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let contact of items.controls; index as i" [formGroupName]="i" class="tbl-add-row tbl-bg-white">
+                                        @let isOutOfStock = !contact.get('outOfStock').value;
+                                        @let itemId = contact.get('itemId')?.value;
+                                        @let isLoose = contact.get('orderUnit')?.value === enumForOrderUnit.LOOSE;
+                                        @let branchMaster = this.items.at(i)?.get('branchMaster')?.value;
+                                        @let isLooseAndSellInCarton = isLoose && contact.get('isSellCarton')?.value;
+                                        <td class="tbl-user tbl-form-group">
+                                            <div class="form-group theme-ngselect theme-ngselect-user-list form-border-less w-100">
+                                                <div class="d-flex align-items-center gap-2 justify-content-space-between">
+                                                    <ng-select (change)="onItemChange($event, i)" id="itemId-{{i}}" class="new-po-select" appendTo=".theme-ngselect" [items]="allSalesOrderDropdowns.item"
+                                                        [ngClass]="{'required': contact.get('itemId').invalid && contact.get('itemId').touched}" formControlName="itemId"
+                                                        bindLabel="name" placeholder="Select Item" bindValue="id" [virtualScroll]="true" [searchFn]="customSearchFn">
+                                                        <ng-template ng-header-tmp>
+                                                            <div class="d-flex fw-bold bg-light border-bottom py-2 px-3">
+                                                                <div class="fs-14">Item</div>
+                                                            </div>
+                                                        </ng-template>
+                                                        <ng-template ng-label-tmp let-item="item">
+                                                            <div class="tbl-user">
+                                                                <div class="tbl-user-checkbox-srno">
+                                                                    <div class="tbl-user-wrapper">
+                                                                        <div class="tbl-user-image">
+                                                                            <img loading="lazy" [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : ''" alt="valamji">
+                                                                        </div>
+                                                                        <div class="tbl-user-text-action">
+                                                                            <div class="tbl-user-text">
+                                                                                <p>{{ item.displayName }} </p>
+                                                                                <span>{{item.skuId}}</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </ng-template>
+                                                        <ng-template ng-option-tmp let-item="item">
+                                                            <div class="d-flex align-items-center border-bottom py-2 px-3">
+                                                                <div>
+                                                                    <div class="tbl-user">
+                                                                        <div class="tbl-user-checkbox-srno">
+                                                                            <div class="tbl-user-wrapper">
+                                                                                <div class="tbl-user-image">
+                                                                                    <img loading="lazy" [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : ''"
+                                                                                        alt="valamji">
+                                                                                </div>
+                                                                                <div class="tbl-user-text-action">
+                                                                                    <div class="tbl-user-text po-description">
+                                                                                        <p [title]="item.displayName">{{ item.displayName }} </p>
+                                                                                        <span>{{ item.skuId }}</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </ng-template>
+                                                        <ng-template ng-notfound-tmp>
+                                                            <div class="d-flex align-items-center border-bottom py-2 px-3 justify-content-center fs-12">
+                                                                <div>No Item Found</div>
+                                                            </div>
+                                                        </ng-template>
+                                                    </ng-select>
+                                                    <div class="dropdown">
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <button class="btn btn-xs btn-light-white btn-icon" id="actionDropDown"
+                                                                data-bs-toggle="dropdown" aria-expanded="false"
+                                                                data-bs-popper-config='{"strategy":"fixed"}'>
+                                                                <i class="th th-outline-more"></i>
+                                                            </button>
+                                                            <ul class="dropdown-menu" aria-labelledby="actionDropDown">
+                                                                <li>
+                                                                    <a (click)="openRemoveSalesItemModal(i, deleteNewSOItem)" class="dropdown-item text-danger"><i
+                                                                            class="th th-outline-trash"></i>Delete
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group">
+                                            <div class="form-group theme-ngselect form-border-less">
+                                                <ng-select [ngClass]="{'required': contact.get('orderUnit').invalid && contact.get('orderUnit').touched}"
+                                                    (change)="onOrderUnitChange(i)" placeholder="Order Unit" [multiple]="false" [clearable]="false"
+                                                    [items]="contact.get('orderUnits')?.value" bindLabel="label" bindValue="value" appendTo=".theme-ngselect"
+                                                    formControlName="orderUnit">
+                                                </ng-select>
+                                                <div class="message error-message fs-11" *ngIf="!isOutOfStock && contact.get('orderUnit').value && itemId">
+                                                    {{utilsService.validationService.OUT_OF_STOCK}}
+                                                </div>
+                                                <div class="message error-message fs-11" *ngIf="isLooseAndSellInCarton">
+                                                    {{utilsService.validationService.SELL_IN_CARTON}}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @if(itemId && isOutOfStock) {
+                                                <app-marka-upcoming-dropdown [allMarkaBranchData]="allMarkaBranchData" [isUpcomingTab]="isUpcomingTab"
+                                                    [filteredMarkaList]="filteredMarkaList" [filteredUpcomingQtyList]="filteredUpcomingQtyList"
+                                                    [searchText]="searchText" [warehouseIdFilter]="warehouseIdFilter" [i]="i" [isSO]="true"
+                                                    (openMarkaPopupEvent)="openMarkaPopup($event.index, $event.isUpcomingTab)"
+                                                    (filterUpcomingQtyEvent)="filterUpcomingQty($event.searchType, $event.searchValue)"
+                                                    (filtersMarkaModalEvent)="filtersMarkaModal($event.searchType, $event.searchValue)"
+                                                    (changeBranchTabEvent)="changeBranchTab($event.index, $event.branch, $event.isUpcomingTab)"
+                                                    [isLoose]="isLoose" (onSaveMarkaQtyEvent)="onSaveMarkaQty()" (onSaveUpcomingQtyEvent)="onSaveUpcomingQty()" [isOnlyUpcoming]="false"
+                                                    [allBranchSumTotalInputMap]="allBranchSumTotalInputMap" [branchMaster]="branchMaster" [markaDataCache]="markaDataCache">
+                                                </app-marka-upcoming-dropdown>
+                                            } @else {
+                                                <span>-</span>
+                                            }
+                                        </td>
+                                        <td class="tbl-bold tbl-user">
+                                            @let isMarkaPresent = this.items.at(i)?.get('isMarkaSelected')?.value;
+                                            @let orderUnit = this.items.at(i)?.get('orderUnit')?.value;
+                                            @let isOrderQtyNullOrZero = contact.get('orderQty')?.value === 0 || contact.get('orderQty')?.value === null || contact.get('orderQty')?.value === '';
+                                            @let isUpcomingPresent = contact.get('upcomingQtyTotal')?.value > 0;
+                                            @let isUpcomingAvailable = this.items.at(i)?.get('isUpcomingAvailable')?.value;
+                                            <div class="tbl-user-wrapper">
+                                                <div class="tbl-user-text-action">
+                                                    <div class="tbl-user-text" style="min-width: 90px;">
+                                                        <div class="form-group form-group-100" [ngClass]="{'form-error': contact.get('orderQty').invalid}">
+                                                            <input (change)="onChangeOrderQty(i)"
+                                                                [disableControl]="isMarkaPresent || (!isOutOfStock && isUpcomingAvailable) || !itemId || !orderUnit" (input)="getTotalMarkaQty(i)"
+                                                                [id]="'orderQty-'+ i" type="text" class="form-control" placeholder="Enter" formControlName="orderQty"
+                                                                [maxlength]="utilsService.validationService.MAX_10" mask="separator.0" thousandSeparator="">
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="itemId && (isOutOfStock || isUpcomingPresent || isRouteFromConvertToSO())"
+                                                        class="dropdown-branch-marka-sm dropdown-with-tabs-tables dropdown-no-arrow" ngbDropdown placement="auto"
+                                                        #dropdown="ngbDropdown" container="body">
+                                                        <div class="user-action">
+                                                            <div ngbDropdownMenu class="dropdown-menu-qty" dropdownClass="dropdown-menu-qty">
+                                                                <app-qty-sales-modal [inputBooleansObj]="{ isMarkaPresent: isMarkaPresent, isLoose: isLoose }"
+                                                                    [dropdown]="dropdown" [activeTabQtyTab]="activeTabQtyTab" [saveResMarkaWise]="saveResMarkaWise"
+                                                                    [isUpcomingTab]="isQtyUpcomingTab" [isListingPage]="false" />
+                                                            </div>
+                                                            <button [disabled]="isOrderQtyNullOrZero && !isUpcomingPresent" (click)="getItemStock(i)" ngbDropdownToggle
+                                                                class="btn-user-action text-primary">
+                                                                <i class="th th-outline-box ms-4 fs-13"></i>
+                                                            </button>
+                                                            <button ngbTooltip="Clear" placement="right" container="body" triggers="hover" [disabled]="isOrderQtyNullOrZero"
+                                                                class="btn-user-action cursor-pointer" (click)="onClearOrderQty(i)">
+                                                                <i class="th th-outline-close-circle"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="tbl-bold tbl-user">
+                                            <div class="tbl-user-wrapper">
+                                                <div class="tbl-user-text-action">
+                                                    @if(itemId) {
+                                                        <div class="tbl-user-text" style="min-width: 90px;">
+                                                            <p>{{contact.get('upcomingQtyTotal')?.value || 0}}</p>
+                                                            <app-marka-upcoming-dropdown [allMarkaBranchData]="allMarkaBranchData" [isUpcomingTab]="isUpcomingTab"
+                                                                [filteredMarkaList]="filteredMarkaList" [filteredUpcomingQtyList]="filteredUpcomingQtyList"
+                                                                [searchText]="searchText" [warehouseIdFilter]="warehouseIdFilter" [i]="i" [isSO]="true"
+                                                                (openMarkaPopupEvent)="openMarkaPopup($event.index, true)"
+                                                                (filterUpcomingQtyEvent)="filterUpcomingQty($event.searchType, $event.searchValue)"
+                                                                (filtersMarkaModalEvent)="filtersMarkaModal($event.searchType, $event.searchValue)"
+                                                                (changeBranchTabEvent)="changeBranchTab($event.index, $event.branch, $event.isUpcomingTab)" [isLoose]="isLoose"
+                                                                [isOnlyUpcoming]="true" (onSaveUpcomingQtyEvent)="onSaveUpcomingQty()" [branchMaster]="branchMaster" [markaDataCache]="markaDataCache">
+                                                            </app-marka-upcoming-dropdown>
+                                                        </div>
+                                                        <div class="user-action mt-2">
+                                                            <button ngbTooltip="Clear" placement="right" container="body" triggers="hover"
+                                                                [disabled]="contact.get('upcomingQtyTotal')?.value === 0" (click)="clearUpcomingQty(itemId, i)"
+                                                                class="btn-user-action cursor-pointer"> <i class="th th-outline-close-circle"></i>
+                                                            </button>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <!-- <td>
+                                            @if(itemId && !isLoose) {
+                                            <div class="form-group form-group-100" [ngClass]="{'form-error': contact.get('piecePerCarton').invalid && contact.get('piecePerCarton').touched}">
+                                                <input [disableControl]="isMarkaPresent" (input)="getTotalMarkaQty(i)" [id]="'piecePerCarton-'+ i" type="text" class="form-control" placeholder="Enter"
+                                                    formControlName="piecePerCarton" [maxlength]="utilsService.validationService.MAX_10" mask="separator.0"
+                                                    thousandSeparator="">
+                                            </div>
+                                            } @else {
+                                            <span>-</span>
+                                            }
+                                        </td> -->
+                                        <td>
+                                            <span>{{contact.get('totalMarkaQty')?.value || 0}}</span>
+                                        </td>
+                                        <td>
+                                            <div class="form-group form-group-100" [ngClass]="{'form-error': contact.get('rate').invalid && contact.get('rate').touched}">
+                                                <input (input)="getTotalMarkaQty(i)" [id]="'rate-'+ i" type="text" class="form-control" placeholder="Enter"
+                                                    formControlName="rate" [maxlength]="utilsService.validationService.MAX_10" mask="separator.2"
+                                                    thousandSeparator="">
+                                            </div>
+                                        </td>
+                                        <td>{{contact.get('totalAmount')?.value || 0}}</td>
+                                        <td>
+                                            
+                                        </td>
+                                        <td>
+                                            <div class="form-group form-group-100" [ngClass]="{'form-error': contact.get('discount').invalid && contact.get('discount').touched}">
+                                                <input (input)="updateItemCalculation(i, 'discount')" [id]="'discount-'+ i" type="text" class="form-control" placeholder="Enter"
+                                                    formControlName="discount" [maxlength]="utilsService.validationService.MAX_10" mask="separator.2"
+                                                    thousandSeparator="">
+                                            </div>
+                                        </td>
+                                        <td>{{contact.get('discountAmount')?.value || 0}}</td>
+                                        <td class="tbl-form-group">
+                                            <div class="form-group theme-ngselect form-border-less">
+                                                <ng-select
+                                                    [id]="'packingTypeId-'+ i"
+                                                    placeholder="Select"
+                                                    [multiple]="false" [clearable]="true"
+                                                    [items]="allSalesOrderDropdowns.packingTypes" bindLabel="packingName"
+                                                    bindValue="id" appendTo=".theme-ngselect"
+                                                    formControlName="packingTypeId">
+                                                </ng-select>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group form-group-200">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                    <input
+                                                        type="checkbox" id="isNeedRepacking-{{i}}" class="material-inputs filled-in" formControlName="isNeedRepacking" />
+                                                    <label for="isNeedRepacking-{{i}}"></label>
+                                                </div>
+                                                <div class="input-group">   
+                                                    <span class="input-group-text">Rs.</span>
+                                                    <input [maxLength]="utilsService.validationService.MAX_15"
+                                                        formControlName="repackingAmount" mask="separator.2" thousandSeparator="" type="text" class="form-control"
+                                                        placeholder="Enter" (input)="updateItemCalculation(i, 'discount')">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group form-group-200">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                    <input 
+                                                        type="checkbox" id="isNeedShrinkPacking-{{i}}" class="material-inputs filled-in" formControlName="isNeedShrinakPacking" />
+                                                    <label for="isNeedShrinkPacking-{{i}}"></label>
+                                                </div>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Rs.</span>
+                                                    <input [maxLength]="utilsService.validationService.MAX_15"
+                                                        formControlName="shrinakPackingAmount" mask="separator.2" thousandSeparator="" type="text" class="form-control"
+                                                        placeholder="Enter" (input)="updateItemCalculation(i, 'discount')">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{contact.get('finalAmount')?.value || 0}}</td>
+                                        <td class="tbl-form-group">
+                                            <div class="form-group theme-ngselect form-border-less">
+                                                <ng-select [ngClass]="{'required': contact.get('hsnCodeId').invalid && contact.get('hsnCodeId').touched}"
+                                                    [id]="'hsnCodeId-'+ i"
+                                                    (change)="onHsnCodeChange(i)" placeholder="Select"
+                                                    [multiple]="false" [clearable]="true"
+                                                    [items]="contact.get('hsnDropdown')?.value" bindLabel="hsnCode"
+                                                    bindValue="id" appendTo=".theme-ngselect"
+                                                    formControlName="hsnCodeId">
+                                                </ng-select>
+                                            </div>
+                                        </td>
+                                        <td>{{contact.get('taxName')?.value || '-'}}</td>
+                                        <td>{{contact.get('gstRate')?.value || 0}}</td>
+                                        <td>{{contact.get('gstAmount')?.value || 0}}</td>
+                                        <td>{{contact.get('totalAmountWithGst')?.value || 0}}</td>
+                                        
+                                        <td>
+                                            <div class="form-group form-group-200">
+                                                <input type="text" class="form-control" placeholder="Enter"
+                                                    formControlName="note"
+                                                    [maxlength]="utilsService.validationService.MAX_100">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="tbl-total"  *ngIf="items.length > 0">
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>{{sumTotals.totalQuantity}}</td>
+                                        <td>-</td>
+                                        <td>{{sumTotals.totalAmount}}</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>{{sumTotals.gstPer}}</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>{{sumTotals.totalAmountWithGst}}</td>
+                                        <td>-</td>
+                                    </tr>
+
+                                    <tr class="tbl-add-new">
+                                        <td colspan="100">
+                                            <div class="d-flex gap-2">
+                                                <button (click)="addItem()" class="btn btn-sm btn-link btn-icon-text text-primary"> <i
+                                                        class="th-bold-add-circle"></i>
+                                                    Add New Row
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <button type="button" class="btn btn-primary btn-icon-text btn-sm mb-2"
+                            (click)="openStockAvailModal(stockAvailabilityModal)"> <i class="th th-outline-bill"></i>
+                            Stock Availability (Bank Group)*
+                        </button>
+                        <div class="inner-title-wrapper">
+                            <div class="inner-title-left">
+                                <div class="inner-title-text">
+                                    <h6>Attach File(s)</h6>
+                                </div>
+                            </div>
+                            <div class="inner-title-rigth"></div>
+                        </div>
+                        <div class="form-group w-auto">
+                            <button class="btn btn-fileupload btn-fileupload-white mb-3"><i class="bi bi-upload"></i>
+                                Upload File <input #doc type="file" ref={imageRef} multiple
+                                    (change)="onSelectAttachments($event);doc.value = ''" /></button>
+                            <div class="message"> You can upload a maximum of 10 files, 5MB each</div>
+                        </div>
+                        <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                            <div class='attachments-upload-row'>
+                                @for (item of attachmentsList.get(); track $index; let i = $index) {
+                                <div class="attachments-upload-col">
+                                    <div class="card-attachments-upload">
+                                        <div class="attachments-image">
+                                            @if (utilsService.isImage(item.originalName)) {
+                                            <img loading="lazy"
+                                                (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                [src]="item.formattedName ? (item.file ? item.formattedName : utilsService.imgPath + item.formattedName) : null"
+                                                alt="valamji" />
+                                            } @else if (utilsService.isMedia(item.originalName)) {
+                                            <img (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                src="assets/images/files/file-video.svg" alt="valamji" />
+                                            } @else if (utilsService.isExcel(item.originalName)) {
+                                            <img (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                src="assets/images/files/file-excel.svg" alt="valamji" />
+                                            } @else if (utilsService.isDocument(item.originalName)) {
+                                            <img (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                src="assets/images/files/file-pdf.svg" alt="valamji" />
+                                            }
+                                        </div>
+                                        <div class="attachments-text" [ngbTooltip]="item.originalName"
+                                            placement="bottom" container="body" triggers="hover">
+                                            <h6 class="file-name">{{ item.originalName }}</h6>
+                                        </div>
+                                        <button (click)="removeAttachment(i, item)" class="btn-close"
+                                            variant="close"><i class="th th-close"></i></button>
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    @if(!salesOrderId() && !moveToSoBtn()){
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.CREATED)" type="button"
+                            class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-document-text"></i>Save And Block</button>
+                        
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.DRAFT)" type="button"
+                            class="btn btn-outline-primary btn-icon-text btn-sm"> <i class="th th-outline-document-text"></i>Save as
+                            Draft</button>
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.HOLD, false, holdReasonModal, null)" type="button"
+                            class="btn btn-outline-primary btn-icon-text btn-sm"> <i class="th th-outline-copy"></i>Save and Hold
+                            Items
+                        </button>
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.DISPATCH)" type="button"
+                            class="btn btn-outline-primary btn-icon-text btn-sm"> <i class="th th-outline-document-text"></i>Save And Dispatch
+                        </button>
+                    }
+                    @if(salesOrderId() && !moveToSoBtn()) {
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.DRAFT)" type="button"
+                            class="btn btn-outline-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>Update as Draft
+                        </button>
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.HOLD, false, holdReasonModal, null)" type="button"
+                            class="btn btn-outline-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>Update as Hold
+                        </button> 
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.CREATED)" type="button"
+                            class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>Update And
+                            Send
+                        </button>
+                    }
+                    @if(moveToSoBtn()) {
+                        <button (click)="onSave(enumForSalesOrderSaveStatus.CREATED)" type="button"
+                            class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>Convert To Sales Order
+                        </button>
+                    }
+                </div>
+                <div class='bottombar-right'>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Availability Modal -->
+<ng-template #stockAvailabilityModal let-modal>
+    <div class="modal-theme stock-availability-modal modal-ng-scroll">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Select HSN</h5>
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="file-select-type">
+                    <div class="file-select-type-item">
+                        <div class="file-type-box active">
+                            <div class="radio radio-primary form-check-inline">
+                                <input type="radio" id="Add/Update" name="Add/Update" value="Add/Update"
+                                    checked=""><label for="Add/Update">
+                                    <i class="th th-outline-house-2"></i>
+                                    Alpyog</label>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-theme table-hover table table-bordered table-sticky">
+                                <thead class="border-less">
+                                    <tr>
+                                        <th>
+                                            Marka
+                                        </th>
+                                        <th>HSN Code</th>
+                                        <th>Purchase Qty</th>
+                                        <th>Customer Qty</th>
+                                        <th>Surplus Qty</th>
+                                        <th>Valamji</th>
+                                        <th>YC</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of [1,2]">
+                                        <td class="tbl-user">
+                                            <div class="tbl-user-checkbox-srno">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                    <input type="checkbox" id="tbl-checkbox2"
+                                                        class="material-inputs filled-in" />
+                                                    <label for="tbl-checkbox2"></label>
+                                                </div>
+                                                <div class="tbl-user-wrapper">
+                                                    <div class="tbl-user-image">
+                                                        <img src="assets/images/avatar.jpg" alt="valamji">
+                                                    </div>
+                                                    <div class="tbl-user-text-action">
+                                                        <div class="tbl-user-text">
+                                                            <p>Pen</p>
+                                                            <span>Sku 58452</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>54554554</td>
+                                        <td>400</td>
+                                        <td>300</td>
+                                        <td class="tbl-bg-success text-success">100</td>
+                                        <td>200</td>
+                                        <td>100</td>
+                                    </tr>
+                                    <tr *ngFor="let item of [1,2]">
+                                        <td class="tbl-user">
+                                            <div class="tbl-user-checkbox-srno">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                    <input type="checkbox" id="tbl-checkbox2"
+                                                        class="material-inputs filled-in" />
+                                                    <label for="tbl-checkbox2"></label>
+                                                </div>
+                                                <div class="tbl-user-wrapper">
+                                                    <div class="tbl-user-image">
+                                                        <img src="assets/images/avatar.jpg" alt="valamji">
+                                                    </div>
+                                                    <div class="tbl-user-text-action">
+                                                        <div class="tbl-user-text">
+                                                            <p>Pen</p>
+                                                            <span>Sku 58452</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>54554554</td>
+                                        <td>400</td>
+                                        <td>300</td>
+                                        <td class="tbl-bg-danger text-danger">100</td>
+                                        <td>200</td>
+                                        <td>100</td>
+                                    </tr>
+                                    <tr class="tbl-total tbl-bg-gray">
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="file-select-type-item">
+                        <div class="file-type-box">
+                            <div class="radio radio-primary form-check-inline">
+                                <input type="radio" id="Add/New" name="Add/New" value="Add/New"><label for="Add/New">
+                                    <i class="th th-outline-house-2"></i>
+                                    Varni</label>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-theme table-hover table table-bordered table-sticky">
+                                <thead class="border-less">
+                                    <tr>
+                                        <th>
+                                            Marka
+                                        </th>
+                                        <th>HSN Code</th>
+                                        <th>Purchase Qty</th>
+                                        <th>Customer Qty</th>
+                                        <th>Surplus Qty</th>
+                                        <th>Valamji</th>
+                                        <th>YC</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of [1,2]">
+                                        <td class="tbl-user">
+                                            <div class="tbl-user-checkbox-srno">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                    <input type="checkbox" id="tbl-checkbox2"
+                                                        class="material-inputs filled-in" />
+                                                    <label for="tbl-checkbox2"></label>
+                                                </div>
+                                                <div class="tbl-user-wrapper">
+                                                    <div class="tbl-user-image">
+                                                        <img src="assets/images/avatar.jpg" alt="valamji">
+                                                    </div>
+                                                    <div class="tbl-user-text-action">
+                                                        <div class="tbl-user-text">
+                                                            <p>Pen</p>
+                                                            <span>Sku 58452</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>54554554</td>
+                                        <td>400</td>
+                                        <td>300</td>
+                                        <td class="tbl-bg-success text-success">100</td>
+                                        <td>200</td>
+                                        <td>100</td>
+                                    </tr>
+                                    <tr *ngFor="let item of [1,2]">
+                                        <td class="tbl-user">
+                                            <div class="tbl-user-checkbox-srno">
+                                                <div class="checkbox checkbox-primary checkbox-small">
+                                                    <input type="checkbox" id="tbl-checkbox2"
+                                                        class="material-inputs filled-in" />
+                                                    <label for="tbl-checkbox2"></label>
+                                                </div>
+                                                <div class="tbl-user-wrapper">
+                                                    <div class="tbl-user-image">
+                                                        <img src="assets/images/avatar.jpg" alt="valamji">
+                                                    </div>
+                                                    <div class="tbl-user-text-action">
+                                                        <div class="tbl-user-text">
+                                                            <p>Pen</p>
+                                                            <span>Sku 58452</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>54554554</td>
+                                        <td>400</td>
+                                        <td>300</td>
+                                        <td class="tbl-bg-danger text-danger">100</td>
+                                        <td>200</td>
+                                        <td>100</td>
+                                    </tr>
+                                    <tr class="tbl-total tbl-bg-gray">
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn ">
+                    <button type="button" class="btn btn-sm btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Save</button>
+                    <button type="button" class="btn btn-sm btn-outline-white btn-icon-text" (click)="modal.close()">
+                        <i class="th th-outline-close-circle"></i>
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Hold Reason Modal -->
+<ng-template #holdReasonModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Hold Reason</h5>
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body" [formGroup]="form">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label class="form-label">Reason For Hold</label>
+                            <textarea type="text" class="form-control" formControlName="holdReason"
+                                placeholder="Enter reason for hold"></textarea>
+                            <div class="message error-message"
+                                *ngIf="form.controls['holdReason'].hasError('required') && !form.controls['holdReason'].valid && form.controls['holdReason'].touched">
+                                {{utilsService.validationService.HOLD_REASON_REQ}}
+                            </div>
+                            <div class="message error-message"
+                                *ngIf="!form.controls['holdReason'].hasError('required') && !form.controls['holdReason'].valid && form.controls['holdReason'].touched">
+                                {{utilsService.validationService.HOLD_REASON_INVALID}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn">
+                    <button (click)="onSave(enumForSalesOrderSaveStatus.HOLD, true, null, modal)" type="button"
+                        class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>Save</button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Delete New SO Item Modal -->
+<ng-template #deleteNewSOItem let-modal>
+    <div class="modal-theme modal-confirmation modal-reject">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Remove Item.<br /> <b>{{itemName() ? itemName() : ""}}</b></p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                    <button (click)="removeSalesItem(modal)" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

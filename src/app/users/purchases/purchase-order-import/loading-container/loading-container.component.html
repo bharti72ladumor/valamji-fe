@@ -1,0 +1,528 @@
+<div class="page-content page-content-with-tabs" [pageAccess]="{page: this.utilsService.enumForPage.PO, action: this.utilsService.enumForPage.VIEW_LOADING_CONTAINER, view: true}">
+    <div class="page-title-wrapper page-title-with-tab">
+        <div class="page-title-left">
+            <h4>Loading Container</h4>
+        </div>
+        <div class="page-title-right">
+            <button
+                [pageAccess]="{page: this.utilsService.enumForPage.PO, action: this.utilsService.enumForPage.ADD_LOADING_CONTAINERR}"
+                class="btn btn-sm btn-icon-text btn-primary" (click)="openAddEditModal(null, 'Add')">
+                <i class="th th-outline-add-circle"></i>Add New
+            </button>
+            <button class="btn  btn-sm btn-icon btn-outline-white" [routerLink]="['/users/purchases/po-import']"
+                ngbTooltip="Back" placement="left" container="body" triggers="hover">
+                <i class="th th-outline-close-circle"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class='nav-tabs-outer nav-tabs-style2'>
+            <nav>
+                <div class="nav nav-tabs " id="nav-tab" role="tablist">
+                    <button (click)="onChangeTab(enumForLoadingContainerTabs.CURRENT)"
+                        [ngClass]="{'active': selectedTab == enumForLoadingContainerTabs.CURRENT}" class="nav-link"
+                        id="nav-urrent-tab" data-bs-toggle="tab" data-bs-target="#nav-urrent" type="button" role="tab"
+                        aria-controls="nav-urrent" aria-selected="true">
+                        <i class="th th-outline-ship"></i>Current Container
+                    </button>
+                    <button (click)="onChangeTab(enumForLoadingContainerTabs.HISTORY)"
+                        [ngClass]="{'active': selectedTab == enumForLoadingContainerTabs.HISTORY}" class="nav-link"
+                        id="nav-container-tab" data-bs-toggle="tab" data-bs-target="#nav-container" type="button"
+                        role="tab" aria-controls="nav-container" aria-selected="false">
+                        <i class="th th-outline-document-text"></i>Container History
+                    </button>
+                </div>
+            </nav>
+            <div class="page-filters">
+                <div class="page-filters-left">
+                    <div class="form-group form-group-sm filter-search">
+                        <div class="form-group-icon-start">
+                            <i class="th th-outline-search-normal-1 icon-broder "></i>
+                            <input (input)="onSearch($event)" [(ngModel)]="paginationRequest.searchByPoContainer"
+                                type="search" class="form-control" placeholder="Search by container name">
+                        </div>
+                    </div>
+                    <div class="form-group form-group-sm date-range-filter w-25">
+                        <div class="form-group-icon-end">
+                            <i (click)="open()" class="th th-outline-calendar ngx-daterangepicker-action"></i>
+                            <input (change)="onChangeDateRange()" class="form-control" type="text" ngxDaterangepickerMd
+                                [(ngModel)]="paginationRequest.dateRange" [showCustomRangeLabel]="true" [alwaysShowCalendars]="true"
+                                [ranges]="utilsService.ranges" [linkedCalendars]="false" [showClearButton]="false" placeholder="Loaded Date"
+                                [autoApply]="true" [showRangeLabelOnInput]="true" startKey="start" endKey="end">
+                        </div>
+                    </div>
+                    <div class="form-group form-group-sm form-group-inline-control ">
+                        <div class="form-control-wrapper">
+                            <div class="form-group-icon-end">
+                                <i (click)="e.toggle()" class="th th-outline-calendar-1"></i>
+                                <input (click)="e.toggle()" (dateSelect)="onChangeDate('delivery')"
+                                    [(ngModel)]="paginationRequest.temp_expectedDeliveryDate" readonly type="text"
+                                    class="form-control" placeholder="Delivery Date" ngbDatepicker #e="ngbDatepicker">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="form-group form-group-sm form-group-inline-control ">
+                        <div class="form-control-wrapper">
+                            <div class="form-control-wrapper">
+                                <div class="form-group-icon-end">
+                                    <i (click)="f.toggle()" class="th th-outline-calendar-1"></i>
+                                    <input (click)="f.toggle()" (dateSelect)="onChangeDate('loaded')" readonly
+                                        [(ngModel)]="paginationRequest.temp_loadedDate" type="text" class="form-control" placeholder="Loaded Date"
+                                        ngbDatepicker #f="ngbDatepicker">
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="form-group theme-ngselect form-group-sm w-25">
+                        <ng-select (change)="onChangeStatus()" class="" placeholder="Container Status" [multiple]="false" [clearable]="true" [items]="statusDropdown"
+                            bindLabel="label" bindValue="value" [(ngModel)]="paginationRequest.status">
+                        </ng-select>
+                    </div>
+                    <button (click)="onClear()" class="btn btn-link btn-sm">Clear</button>
+                </div>
+                <div class="page-filters-right">
+                    <div class="form-group theme-ngselect form-group-sm form-group-export">
+                        <div class="dropdown export-dropdown">
+                            <button [disabled]="utilsService.isEmptyObjectOrNullUndefined(loadingConList)" type="button"
+                                class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Export
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" (click)="exportReport()">Excel</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card card-theme card-table-sticky">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table-theme table-hover table table-bordered table-sticky">
+                            <thead class="border-less">
+                                <tr>
+                                    <th class="d-flex align-items-center gap-2">
+                                        <div class="checkbox checkbox-primary checkbox-small">
+                                            <input
+                                                [disabled]="utilsService.isEmptyObjectOrNullUndefined(loadingConList)"
+                                                (change)="selectAll()" [(ngModel)]="paginationRequest.flagForSelectAll"
+                                                type="checkbox" id="tbl-checkbox" class="material-inputs filled-in" />
+                                            <label for="tbl-checkbox"></label>
+                                        </div>
+                                        Container Name
+                                    </th>
+                                    <th>Loaded On</th>
+                                    <th>{{selectedTab == enumForLoadingContainerTabs.CURRENT ? 'Expected Delivery Date'
+                                        : 'Delivered On'}}</th>
+                                    <th>No of cartons</th>
+                                    <th>Tracking Link</th>
+                                    <th>Container Status</th>
+                                    <th [pageAccess]="{page: this.utilsService.enumForPage.PO, action: this.utilsService.enumForPage.EDIT_LOADING_CONTAINER}"
+                                        class="text-center" *ngIf="selectedTab == enumForLoadingContainerTabs.CURRENT">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of loadingConList; index as i; trackBy: trackBy">
+                                    <td class="tbl-user tbl-bold">
+                                        <div class="tbl-user-checkbox-srno">
+                                            <div class="checkbox checkbox-primary checkbox-small">
+                                                <input type="checkbox" id="tbl-checkbox2-{{i}}"
+                                                    [(ngModel)]="item.isSelected" class="material-inputs filled-in"
+                                                    (change)="selectUnselect(item.id, i, item.isSelected)">
+                                                <label for="tbl-checkbox2-{{i}}"></label>
+                                            </div>
+                                            <div class="tbl-user-wrapper">
+                                                <div class="tbl-user-text">
+                                                    <p>{{item.containerName}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{item.loadedDate ? (item.loadedDate | date: 'dd/MM/YYYY') : '-'}}</td>
+                                    <td *ngIf="selectedTab == enumForLoadingContainerTabs.CURRENT">{{item.expectedDeliveryDate ? (item.expectedDeliveryDate
+                                        | date: 'dd/MM/YYYY') : '-'}}</td>
+                                    <td *ngIf="selectedTab == enumForLoadingContainerTabs.HISTORY">
+                                        {{item.releasedDate ? (item.releasedDate
+                                        | date: 'dd/MM/YYYY h:mm a') : '-'}}
+                                    </td>
+                                    <td>{{item.noOfCarton}}</td>
+                                    <td>
+                                        <span>
+                                            <a *ngIf="item.trackingLink" (click)="item.trackingLink ? utilsService.openURL(item.trackingLink) : null" class="text-link">
+                                                {{item.trackingLink ? 'Link' : '-'}}
+                                            </a>
+                                            <p *ngIf="!item.trackingLink">-</p>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="badge badge-sm" [ngClass]="{'badge-danger-light': item.status.value === this.utilsService.poImportStatus.LOADED, 
+                                                        'badge-secondary-light': item.status.value === this.utilsService.poImportStatus.RELEASED,
+                                                        'badge-primary-light': item.status.value === this.utilsService.poImportStatus.WAY_TO_SURAT,
+                                                        'badge-success-light': item.status.value === this.utilsService.poImportStatus.COMPLETED,
+                                                        }">
+                                            {{item.status.label}}
+                                        </div>
+                                    </td>
+                                    <td [pageAccess]="{page: this.utilsService.enumForPage.PO, action: this.utilsService.enumForPage.EDIT_LOADING_CONTAINER}"
+                                        class="tbl-action" *ngIf="selectedTab == enumForLoadingContainerTabs.CURRENT">
+                                        <div class="tbl-action-group">
+                                            <button (click)="openAddEditModal(item, 'Edit')" class="btn btn-xs btn-light-white btn-icon">
+                                                <i class="th th-outline-add-circle"></i>
+                                            </button>
+                                            <!-- <button class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Tooltip"
+                                                                                    placement="bottom" container="body" triggers="hover">
+                                                                                    <i class="th th-outline-tick-circle"></i>
+                                                                                </button> -->
+                                        </div>
+                                    </td>
+                                    <!-- <td class="tbl-action" *ngIf="selectedTab == enumForLoadingContainerTabs.HISTORY">
+                                        <div class="tbl-action-group">
+                                            <button (click)="openDeleteConModal(item)" class="btn btn-xs btn-light-warning btn-icon" ngbTooltip="Delete"
+                                                placement="left" container="body" triggers="hover">
+                                                <i class="th th-outline-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td> -->
+                                </tr>
+                                <tr *ngIf="utilsService.isEmptyObjectOrNullUndefined(loadingConList)">
+                                    <td colspan="20" class="text-center">
+                                        <span
+                                            class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="paginationbox pagination-fixed">
+                <app-pagination (pagesizeData)="addPageSizeData($event)" (pageNumber)="pageNumber($event)"
+                    [page]="paginationRequest.pageNo" [pageSize]="paginationRequest.pageSize"
+                    [totalData]="paginationRequest.totalData"></app-pagination>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD EDIT CONTAINER -->
+<div class=" modal modal-theme fade" id="loadingContainerAddEdit" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+    aria-labelledby="ImportDetailsModalRecChinaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content" *ngIf="isRCtoLoaded">
+            <div class="modal-header">
+                <h5 *ngIf="statusForModal === 'Add'" class="modal-title" id="exampleModalLabel">Add New Container</h5>
+                <h5 *ngIf="statusForModal === 'Edit'" class="modal-title" id="exampleModalLabel">Import Details
+                    ({{importCHtoLoadedObj.containerName}})</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="product-details-container product-import" *ngIf="statusForModal === 'Add'">
+                    <div class="import-items-wrapper">
+                        <div class="import-items-nav">
+                            <div class="import-items-list">
+                                <ul class="list-unstyled">
+                                    <li [ngClass]="{'done': stageStep === enumForRcToLoadedStage.SELECT_CARTONS, 
+                                                    'active': stageStep === enumForRcToLoadedStage.SHIPMENT_DETAILS}">
+                                        <div class="step-boxs">
+                                            <div class="step-number">1</div>
+                                            <div class="step-done">
+                                                <img src="assets/images/step-done.svg" alt="valamji">
+                                            </div>
+                                            <div>
+                                                <h6>Shipment Details</h6>
+                                                <p>Enter shipment details</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li [ngClass]="{'active': stageStep === enumForRcToLoadedStage.SELECT_CARTONS}">
+                                        <div class="step-boxs">
+                                            <div class="step-number">2</div>
+                                            <div class="step-done">
+                                                <img src="assets/images/step-done.svg" alt="valamji">
+                                            </div>
+                                            <div>
+                                                <h6>Select Cartons</h6>
+                                                <p>Enter CTN To Load</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <ng-container *ngIf="stageStep === enumForRcToLoadedStage.SHIPMENT_DETAILS && statusForModal === 'Add'">
+                    <div class="row" [formGroup]="importDetailsForm">
+                        <div class="col-12">
+                            <div class="form-group theme-ngselect  required">
+                                <label class="form-label">Select Importer</label>
+                                <ng-select formControlName="importer" class="" placeholder="Select Importer"
+                                    [multiple]="false" [(ngModel)]="importCHtoLoadedObj.importerId" [clearable]="false"
+                                    [items]="importDropdown?.importer" bindLabel="label" bindValue="value">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="importDetailsForm.controls['importer'].hasError('required') &&  importDetailsForm.controls['importer'].touched">
+                                    {{utilsService.validationService.IMPORTER_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group theme-ngselect required">
+                                <label class="form-label">Container Name</label>
+                                <!-- <ng-select formControlName="containerId" class="" placeholder="Type to add new or select" [hideSelected]="false"
+                                    [(ngModel)]="importCHtoLoadedObj.selectedContainer" [clearable]="false" addTagText="Add New Container"
+                                    [addTag]="true" [items]="importDropdown?.container" bindLabel="containerName">
+                                </ng-select> -->
+                                <input [maxlength]="utilsService.validationService.MAX_50" [(ngModel)]="importCHtoLoadedObj.selectedContainer"
+                                    formControlName="containerId" type="text" class="form-control" placeholder="Enter Container Name">
+                                <div class="message error-message"
+                                    *ngIf="importDetailsForm.controls['containerId'].hasError('required') &&  importDetailsForm.controls['containerId'].touched">
+                                    {{utilsService.validationService.CONTAINER_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group  required">
+                                <label class="form-label">Expected Delivery Date</label>
+                                <div class="form-group-icon-end">
+                                    <i (click)="e.toggle()" class="th th-outline-calendar-1"></i>
+                                    <input [minDate]="minDateNGB" (click)="e.toggle()" (keydown.space)="e.toggle()" formControlName="date"
+                                        readonly type="text" [(ngModel)]="importCHtoLoadedObj.t_expectedDeliveryDate"
+                                        class="form-control" placeholder="dd/mm/yyyy" ngbDatepicker #e="ngbDatepicker">
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="importDetailsForm.controls['date'].hasError('required') &&  importDetailsForm.controls['date'].touched">
+                                    {{utilsService.validationService.DATE_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group ">
+                                <label class="form-label">Expected Delivery Days</label>
+                                <input mask="separator.3" thousandSeparator="" [maxlength]="utilsService.validationService.MAX_10"
+                                    [(ngModel)]="importCHtoLoadedObj.expectedDeliveryDay" formControlName="exp_days" type="text"
+                                    class="form-control" placeholder="Enter Days">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group theme-ngselect  required">
+                                <label class="form-label">Shipment Type</label>
+                                <ng-select formControlName="shipmentType" class="" placeholder="Select Shipment Type"
+                                    [multiple]="false" [(ngModel)]="importCHtoLoadedObj.shippingTypes"
+                                    [clearable]="false" [items]="importDropdown?.shippingType" bindLabel="label"
+                                    bindValue="value">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="importDetailsForm.controls['shipmentType'].hasError('required') &&  importDetailsForm.controls['shipmentType'].touched">
+                                    {{utilsService.validationService.SHIPPING_TYPE_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" *ngIf="shippingType">
+                            <div class="form-group required" [ngSwitch]="shippingType">
+                                <label class="form-label">
+                                    <ng-container *ngSwitchCase="enumForShippingType.CBM">CBM/Carton</ng-container>
+                                    <ng-container *ngSwitchCase="enumForShippingType.WEIGHT">Cost / kg (RS)</ng-container>
+                                    <ng-container *ngSwitchCase="enumForShippingType.PERCENTAGE">Total Expense / Piece (₹) [%]</ng-container>
+                                    <ng-container *ngSwitchCase="enumForShippingType.PIECE">Expense/PCS</ng-container>
+                                    <ng-container *ngSwitchCase="enumForShippingType.DONE">Fixed Price</ng-container>
+                                </label>
+                                <input [maxlength]="utilsService.validationService.MAX_10"
+                                    [mask]="shippingType === enumForShippingType.CBM ? 'separator.5' : 'separator.2'" thousandSeparator=""
+                                    [(ngModel)]="importCHtoLoadedObj.cbmPrice" formControlName="cbmPrice" type="text" class="form-control"
+                                    placeholder="Enter Price">
+                                <div class="message error-message"
+                                    *ngIf="importDetailsForm.controls['cbmPrice'].hasError('required') &&  importDetailsForm.controls['cbmPrice'].touched">
+                                    {{utilsService.validationService.PRICE_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!importDetailsForm.controls['cbmPrice'].hasError('required') && !importDetailsForm.controls['cbmPrice'].valid && importDetailsForm.controls['cbmPrice'].touched">
+                                    {{utilsService.validationService.PRICE_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group ">
+                                <label class="form-label">Tracking Link</label>
+                                <input [maxlength]="utilsService.validationService.MAX_500"
+                                    formControlName="trackingLink" type="text" class="form-control"
+                                    placeholder="Enter tracking link" [(ngModel)]="importCHtoLoadedObj.trackingLink">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="form-label">Note</label>
+                                <textarea [maxlength]="utilsService.validationService.MAX_500" formControlName="note"
+                                    [(ngModel)]="importCHtoLoadedObj.note" class="form-control" rows="2"
+                                    placeholder="Enter Note"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <ng-container *ngIf="stageStep === enumForRcToLoadedStage.SELECT_CARTONS">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group w-100">
+                                <div class="form-group-icon-start">
+                                    <i class='th th-outline-search-normal-1 icon-broder '></i>
+                                    <input type="text" placeholder="Search Marka" class="form-control" [formControl]="searchControl">
+                                </div>
+                            </div>
+                            <span class="inner-title">Total Loaded CTN: {{totalCount.overallLoadedQty ? totalCount.overallLoadedQty : 0}}</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-table">
+                        <div class="card card-theme  ">
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table
+                                        class="table-theme table-hover table-hover table table-bordered table-sticky">
+                                        <thead class="border-less">
+                                            <tr>
+                                                <th class="d-flex align-items-center gap-2">
+                                                    Item Details
+                                                </th>
+                                                <th>Marka</th>
+                                                <th>Receive ID</th>
+                                                <th>Loaded CTN</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <ng-container *ngIf="!utilsService.isEmptyObjectOrNullUndefined(filteredItems)">
+                                                <tr *ngFor="let item of filteredItems; index as i">
+                                                    <td class="tbl-user w-25">
+                                                        <div class="tbl-user-checkbox-srno">
+                                                            <div class="tbl-user-wrapper">
+                                                                <div class="tbl-user-image" *ngIf="item?.item">
+                                                                    <img *ngIf="item.item?.formattedName" loading="lazy"
+                                                                        [src]="item.item.formattedName ? (utilsService.imgPath + item.item.formattedName) : ''"
+                                                                        alt="valamji">
+                                                                    <ng-container *ngIf="!item.item?.formattedName">{{
+                                                                        item.displayName?.charAt(0).toUpperCase()
+                                                                        }}
+                                                                    </ng-container>
+                                                                </div>
+                                                                <div class="tbl-user-text-action">
+                                                                    <div class="tbl-user-text">
+                                                                        <p>{{item?.item?.displayName}}</p>
+                                                                        <span>{{item?.item?.skuId}}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="w-25">
+                                                        <span class="d-block w-100">{{item.marka}}</span>
+                                                        <span class="d-block w-100">{{item.calcReceiveKey}} Carton, Total Qty:
+                                                            {{item.totalPcsQty}}</span>
+                                                        <span *ngIf="item.calcReceiveKey" class="d-block w-100"><b>Received Qty: {{item.calcReceiveKey}}</b></span>
+                                                        <span *ngIf="item.calcLoadedQty" class="d-block w-100"><b>{{importCHtoLoadedObj?.status?.value ==
+                                                                this.utilsService.poImportStatus.RELEASED ? 'Released' : 'Loaded'}} Qty:
+                                                                {{item.calcLoadedQty}}</b></span>
+                                                
+                                                        <span class="d-block w-100"><b>Pending {{importCHtoLoadedObj?.status?.value ==
+                                                                this.utilsService.poImportStatus.RELEASED ? 'Released' : 'Loaded'}} Qty: {{item.calcReceiveKey -
+                                                                item.calcLoadedQty}}</b></span>
+                                                    </td>
+                                                    <td class="w-25">
+                                                        <span class="w-100 d-block" *ngFor="let v of (item.rcId)">
+                                                            {{!utilsService.isEmptyObjectOrNullUndefined(v) ? v : ''}}
+                                                        </span>
+                                                    </td>
+                                                    <td class="w-25">
+                                                        <div class="form-group form-group-sm form-group-100" [ngClass]="{'form-error': isValidLoadedReq(item)}">
+                                                            <input (input)="onChangeLoadQty()" [(ngModel)]="item.loadedQtyField"
+                                                                [maxlength]="utilsService.validationService.MAX_10" type="text" class="form-control" mask="separator.0"
+                                                                thousandSeparator="">
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr class="tbl-total">
+                                                    <td>Total</td>
+                                                    <td>{{totalCount?.totalPoCarton ? totalCount?.totalPoCarton : 0}}
+                                                        Carton, Total Qty:
+                                                        {{totalCount?.totalPcsQty ?
+                                                        totalCount?.totalPcsQty : 0}}</td>
+                                                    <td></td>
+                                                    <td>{{totalCount?.loadedQty ? totalCount?.loadedQty : 0}}</td>
+                                                </tr>
+                                            </ng-container>
+                                            <ng-container *ngIf="utilsService.isEmptyObjectOrNullUndefined(filteredItems)">
+                                                <tr>
+                                                    <td colspan="20" class="text-center">
+                                                        <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                                    </td>
+                                                </tr>
+                                            </ng-container>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+
+            <div class="modal-footer">
+
+                <div class="modal-footer-group full-width-btn justify-content-between"
+                    *ngIf="stageStep === enumForRcToLoadedStage.SHIPMENT_DETAILS">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button (click)="onNextStep(enumForRcToLoadedStage.SELECT_CARTONS)" type="button"
+                        class="btn btn-primary btn-icon-text">
+                        Continue <i class="th th-outline-arrow-right-1"></i>
+                    </button>
+                </div>
+
+                <div class="modal-footer-group full-width-btn justify-content-between"
+                    *ngIf="stageStep === enumForRcToLoadedStage.SELECT_CARTONS">
+                    <div class="">
+                        <button type="button" class="btn btn-outline-white" *ngIf="statusForModal === 'Add'"
+                            (click)="onNextStep(enumForRcToLoadedStage.SHIPMENT_DETAILS)">Back</button>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button [disabled]="disableIfNoItemOrEmpty()" (click)="onSave()" type="button"
+                            class="btn btn-primary btn-icon-text">
+                            <i class="th th-outline-tick-circle"></i>Save </button>
+                        <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONTAINER -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteContainerModal" tabindex="-1"
+    aria-labelledby="deleteContainerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-trash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>You want to Delete <b>{{importCHtoLoadedObj.containerName}}</b> Container History.</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

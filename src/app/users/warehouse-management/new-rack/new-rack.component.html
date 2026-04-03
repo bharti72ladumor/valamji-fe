@@ -1,0 +1,263 @@
+<div class="page-content" [pageAccess]="{page: utilsService.enumForPage.WAREHOUSE, action: utilsService.enumForPage.VIEW_AR, view: true}">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>{{rackId ? 'Edit' : 'Add New'}} Rack</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white"
+        [routerLink]="['/users/warehouse-management/warehouse-details/' + warehouseId]">
+        <i class="th th-close"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms">
+      <div class="card-body" [formGroup]="rackFormGroup">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Warehouse</label>
+              <div class="form-control-wrapper">
+                <ng-select formControlName="wareHouseId" [multiple]="false" [clearable]="false"
+                  [items]="warehouseDropdown" bindLabel="label" bindValue="value" [(ngModel)]="rackObj.wareHouseId"
+                  appendTo="body">
+                </ng-select>
+                <div class="message error-message"
+                  *ngIf="rackFormGroup.controls['wareHouseId'].hasError('required') &&  rackFormGroup.controls['wareHouseId'].touched">
+                  {{utilsService.validationService.WAREHOUSE_REQ}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Aisle</label>
+              <div class="form-control-wrapper">
+                <ng-select formControlName="aisleId" [multiple]="false" [clearable]="false" [items]="aisleDropdown"
+                  bindLabel="label" bindValue="value" [(ngModel)]="rackObj.aislesId" appendTo="body"
+                  placeholder="Select Aisle">
+                </ng-select>
+                <div class="message error-message"
+                  *ngIf="rackFormGroup.controls['aisleId'].hasError('required') &&  rackFormGroup.controls['aisleId'].touched">
+                  {{utilsService.validationService.AISLE_REQ}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Rack Name</label>
+              <div class="form-control-wrapper">
+                <input id="f" formControlName="rackName" [(ngModel)]="rackObj.rackName"
+                  [maxlength]="utilsService.validationService.MAX_30" type="text" class="form-control"
+                  placeholder="Enter Name">
+                <div class="message error-message"
+                  *ngIf="rackFormGroup.controls['rackName'].hasError('required') &&  rackFormGroup.controls['rackName'].touched">
+                  {{utilsService.validationService.RACK_NAME_REQ}}
+                </div>
+                <div class="message error-message"
+                  *ngIf="!rackFormGroup.controls['rackName'].hasError('required') && !rackFormGroup.controls['rackName'].valid && rackFormGroup.controls['rackName'].touched">
+                  {{utilsService.validationService.RACK_NAME_INVALID}}
+                </div>
+              </div>
+            </div>
+            <div class="form-group form-group-inline-control">
+              <label class="form-label">Additional Name</label>
+              <div class="form-control-wrapper">
+                <input formControlName="additionalName" [(ngModel)]="rackObj.additionalName"
+                  [maxlength]="utilsService.validationService.MAX_30" type="text" class="form-control"
+                  placeholder="Enter Additional Name">
+                <div class="message error-message"
+                  *ngIf="!rackFormGroup.controls['additionalName'].hasError('required') && !rackFormGroup.controls['additionalName'].valid && rackFormGroup.controls['additionalName'].touched">
+                  {{utilsService.validationService.ADDITIONAL_NAME_INVALID}}
+                </div>
+              </div>
+            </div>
+            <div *ngIf="false" class="form-group theme-ngselect form-group-inline-control required">
+              <label class="form-label">Stock Status</label>
+              <ng-select [multiple]="false" [clearable]="false" [items]="demo" bindLabel="name" bindValue="id"
+                [(ngModel)]="selectedDemo1" appendTo="body">
+              </ng-select>
+            </div>
+
+
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Status</label>
+              <div class="form-control-wrapper">
+                <div class="switch-box">
+                  <label class="switch" htmlFor="switch">
+                    <input type="checkbox" id='switch' formControlName="isActive" [(ngModel)]="rackObj.isActive" />
+                    <div class="slider round"></div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+          <div class="col-lg-8 col-md-12 col-sm-12" *ngIf="false">
+            <h6 class="inner-title">Associate Items*</h6>
+
+            <div class="table-responsive">
+              <table class="table-theme table-hover table table-bordered ">
+                <thead class="border-less">
+                  <tr>
+                    <th>Item Details</th>
+                    <th>Available <br> Cartons</th>
+                    <th>Pcs/Carton</th>
+                    <th class="text-center">Total Carton <br> Qty <br>
+                      (A)</th>
+                    <th class="text-center">Total Loose <br> Qty <br>
+                      (B)</th>
+                    <th>Total Qty <br> (A+B) </th>
+                    <th class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of [1,2,]">
+                    <td class="tbl-user">
+                      <div class="tbl-user-wrapper">
+                        <div class="tbl-user-image">
+                          <img src="assets/images/avatar.jpg" alt="valamji">
+                        </div>
+                        <div class="tbl-user-text-action">
+                          <div class="tbl-user-text">
+                            <p>Ink Pen</p>
+                            <span>SKU #58545854585</span>
+                          </div>
+                          <div class="user-action">
+                            <div class="dropdown"><button id="userActionDropDown" data-bs-toggle="dropdown"
+                                aria-expanded="false" class="btn-user-action">
+                                <i class="th th-outline-more-circle"></i>
+                              </button>
+                              <ul aria-labelledby="userActionDropDown" class="dropdown-menu">
+                                <li><a href="#" class="dropdown-item">Action</a></li>
+                                <li><a href="#" class="dropdown-item">Another action</a></li>
+                                <li><a href="#" class="dropdown-item">Something else here</a></li>
+                              </ul>
+                            </div>
+                            <button class="btn-user-action"> <i class="th th-outline-close-circle"></i></button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>100</td>
+                    <td>5</td>
+                    <td>500</td>
+                    <td>200</td>
+                    <td>700</td>
+                    <td class="tbl-action">
+                      <div class="tbl-action-group">
+                        <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                          data-bs-target="#deleteModal-5">
+                          <i class="th th-outline-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="tbl-add-row">
+                    <td>
+                      <div class="form-group theme-ngselect">
+                        <ng-select placeholder="Category" [multiple]="false" [clearable]="false" [items]="demo"
+                          bindLabel="name" bindValue="id" appendTo="body">
+                        </ng-select>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group form-border-less">
+                        <input type="text" class="form-control" placeholder="Enter">
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group form-border-less">
+                        <input type="text" class="form-control" placeholder="Enter">
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group form-border-less">
+                        <input type="text" class="form-control" placeholder="Enter">
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group form-border-less">
+                        <input type="text" class="form-control" placeholder="Enter">
+                      </div>
+                    </td>
+                    <td>
+                      <div class="form-group form-border-less">
+                        <input type="text" class="form-control" placeholder="Enter">
+                      </div>
+                    </td>
+                    <td class="tbl-action">
+                      <div class="tbl-action-group">
+
+                        <button class="btn btn-xs btn-light-danger btn-icon"><i
+                            class="th th-outline-close-circle"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="tbl-add-new">
+                    <td colspan="100">
+                      <button class="btn btn-sm btn-link btn-icon-text text-primary"> <i class="th-bold-add-circle"></i>
+                        Add New Row
+                      </button>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button (click)="onSaveRacks()" type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+              class="th th-outline-tick-circle"></i>
+            {{rackId ? 'Update' : 'Save'}}</button>
+
+          <button [routerLink]="['/users/warehouse-management/warehouse-details/' + warehouseId]" type="button"
+            class="btn btn-outline-white btn-icon-text btn-sm"><i class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal Start                            -->
+<!-- ----------------------------------------------------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteModal-5" tabindex="-1"
+  aria-labelledby="deleteModal-5Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>Selected</b> Associate Item.</p>
+          </div>
+        </div>
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------------------------------------------------- -->
+<!--                           Delete Modal End                            -->
+<!-- ----------------------------------------------------------------------- -->

@@ -1,0 +1,39 @@
+<div class="page-content page-content-with-tabs">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>Sales Returns</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-primary btn-icon-text" [routerLink]="['/users/sales/new-sales-return']">
+        <i class="th th-outline-add-circle"></i>Add New
+      </button>
+      <button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class='nav-tabs-outer nav-tabs-style2'>
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <button class="nav-link active" id="nav-returned-orders-tab" data-bs-toggle="tab"
+            data-bs-target="#nav-returned-orders" type="button" role="tab" aria-controls="nav-returned-orders"
+            aria-selected="true"> <i class="th th-outline-convert-3d-cube"></i>Returned Orders</button>
+          <button class="nav-link" id="nav-returned-tab" data-bs-toggle="tab" data-bs-target="#nav-returned"
+            type="button" role="tab" aria-controls="nav-returned" aria-selected="false"><i
+              class="th th-outline-tick-circle"></i>Returned</button>
+        </div>
+      </nav>
+      <div class="tab-content" id="nav-tabContent">
+        <div class="tab-pane fade show active pt-0" id="nav-returned-orders" role="tabpanel"
+          aria-labelledby="nav-returned-orders-tab">
+          <app-sales-returned-orders />
+        </div>
+        <div class="tab-pane fade pt-0" id="nav-returned" role="tabpanel" aria-labelledby="nav-returned-tab">
+          <app-sales-returned />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

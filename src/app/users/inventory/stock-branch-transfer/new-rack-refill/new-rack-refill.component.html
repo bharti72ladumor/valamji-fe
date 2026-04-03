@@ -1,0 +1,340 @@
+<div class="page-content">
+  <div class="page-title-wrapper">
+    <div class="page-title-left">
+      <h4>Rack Refill</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white" [routerLink]="['/users/inventory/stock-branch-transfer']"
+        ngbTooltip="Close" placement="left" container="body" triggers="hover">
+
+        <i class="th th-close"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="card card-theme card-forms">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-lg-4 col-md-4 col-sm-12">
+
+
+
+            <div class="form-group form-group-inline-control required">
+              <label class="form-label">Date</label>
+              <div class="form-control-wrapper ">
+                <div class="form-group-icon-end">
+                  <i class="th th-outline-calendar-1"></i>
+                  <input type="text" class="form-control" value="12/08/2024" placeholder="dd/mm/yyyy" disabled>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group theme-ngselect form-group-inline-control">
+              <label class="form-label">Assign Person</label>
+              <div class="form-control-wrapper ">
+                <ng-select class="" placeholder="Select Person" [multiple]="false" [clearable]="false" [items]="Option"
+                  bindLabel="name" bindValue="id" [(ngModel)]="selectedOption">
+                </ng-select>
+              </div>
+            </div>
+
+            <div class="form-group form-group-inline-control mb-0">
+              <label class="form-label">Note</label>
+              <div class="form-control-wrapper ">
+                <textarea placeholder="Enter Note" class="form-control"></textarea>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <hr class="my-3">
+        <div class="row mb-2">
+
+          <div class="col-lg-12 col-md-12 col-sm-12 mt-3">
+            <div class="inner-title-wrapper">
+              <div class="inner-title-left">
+                <div class="inner-title-text">
+                  <h6 class="">Associate Items*</h6>
+                </div>
+              </div>
+              <div class="inner-title-rigth">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <div class="col-lg-9 col-md-9 col-sm-9 mb-3">
+
+
+            <div class="table-responsive">
+              <table class="table-theme  table table-bordered ">
+                <thead class="border-less">
+                  <tr>
+                    <th>Item Details</th>
+                    <th>Rack</th>
+                    <th>Marka</th>
+                    <th>PCS/Carton</th>
+                    <th>Available Qty <br>
+                      (Carton)</th>
+                    <th>Refill Qty</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of [1,2,]">
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <span>01</span>
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image"><img src="assets/images/dummy-product.png" alt="valamji"></div>
+                          <div class="tbl-user-text-action">
+                            <div class="tbl-user-text">
+                              <p>Ink Pen</p>
+                              <span>SKU #58545854585</span>
+                            </div>
+                            <div class="user-action">
+
+                              <div class="dropdown">
+
+                                <button class="btn-user-action" id="userActionDropDown" data-bs-toggle="dropdown"
+                                  aria-expanded="false"> <i class="th th-outline-more-circle" ngbTooltip="Tooltip"
+                                    placement="bottom" container="body" triggers="hover"></i>
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="userActionDropDown">
+                                  <li><a class="dropdown-item" href="#">Action</a></li>
+                                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                                  <li><a class="dropdown-item" href="#">Something else here</a>
+                                  </li>
+                                </ul>
+                              </div>
+                              <button class="btn-user-action" ngbTooltip="Tooltip" placement="bottom" container="body"
+                                triggers="hover"><i class="th th-outline-close-circle"></i></button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group theme-ngselect">
+                        <ng-select class="" placeholder="Select Demo" [multiple]="false" [clearable]="false"
+                          [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption" appendTo="body">
+                        </ng-select>
+                      </div>
+                      <span class="btn-link m-2 text-primary d-block" data-bs-toggle="dropdown" aria-expanded="false"
+                        data-bs-auto-close="outside"> <i class="th th-outline-house-2"></i> View Stock</span>
+
+
+                      <ul class="tbale-lg-dropdown dropdown-menu p-0 overflow-hidden" aria-labelledby="tbl-dropdown">
+
+                        <div class="tbale-lg-dropdown-header">
+                          <div class="tbale-lg-dropdown-header-left">
+                            <div class="dropdown-title">
+                              <h6>Stock Details</h6>
+                            </div>
+                          </div>
+                          <div class="tbale-lg-dropdown-header-right">
+                            <button _ngcontent-ng-c2003884201=""
+                              class="btn btn-xs btn-transparent btn-icon column-filter-dropdown-close column-filter-dropdown-close"><i
+                                _ngcontent-ng-c2003884201="" class="th th-close m-0"></i></button>
+                          </div>
+                        </div>
+
+                        <table class="table-theme  table table-bordered table-sticky">
+                          <thead class="border-less">
+                            <tr>
+                              <th class="">Godown Name</th>
+                              <th>Location</th>
+                              <th>Available Carton</th>
+                              <th>Total Qty</th>
+
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Godown 1</td>
+                              <td>Z11</td>
+                              <td>150</td>
+                              <td>180</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </ul>
+                    </td>
+
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group theme-ngselect">
+                        <ng-select class="" placeholder="Select Demo" [multiple]="false" [clearable]="false"
+                          [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption" appendTo="body">
+                        </ng-select>
+                      </div>
+                    </td>
+                    <td>
+                      50
+                    </td>
+                    <td>
+                      40
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group">
+                        <input type="text" placeholder="Enter Qty" class="form-control">
+                      </div>
+                    </td>
+
+                    <td class="tbl-action">
+                      <div class="tbl-action-group">
+                        <button class="btn btn-xs btn-light-danger btn-icon" data-bs-toggle="modal"
+                          data-bs-target="#deleteModal" ngbTooltip="Delete" placement="bottom" container="body"
+                          triggers="hover">
+                          <i class="th th-outline-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+
+                  </tr>
+
+                  <tr class="tbl-add-row">
+                    <td class="tbl-user ">
+
+                      <div class="tbl-user-wrapper">
+                        <div class="tbl-user-image"><img src="assets/images/dummy-product.png" alt="valamji">
+                        </div>
+                        <div class="tbl-user-text tbl-form-group-borderless">
+                          <div class="form-group theme-ngselect">
+                            <ng-select class="" placeholder="Tables" [multiple]="false" [clearable]="false"
+                              [items]="Option" bindLabel="name" bindValue="id" [(ngModel)]="selectedOption"
+                              appendTo="body">
+                            </ng-select>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group">
+                        <input type="text" class="form-control" placeholder="-">
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group">
+                        <input type="text" class="form-control" placeholder="-">
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group">
+                        <input type="text" class="form-control" placeholder="-">
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group">
+                        <input type="text" class="form-control" placeholder="-">
+                      </div>
+                    </td>
+                    <td class="tbl-form-group-borderless">
+                      <div class="form-group">
+                        <input type="text" class="form-control" placeholder="-">
+                      </div>
+                    </td>
+                    <td class="tbl-action">
+                      <div class="tbl-action-group">
+                        <button class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                          container="body" triggers="hover"><i class="th th-outline-tick-circle"></i></button>
+                        <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                          container="body" triggers="hover"><i class="th th-outline-close-circle"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr class="tbl-add-new">
+                    <td colspan="100">
+                      <button class="btn btn-sm btn-link btn-icon-text text-primary">
+                        <i class="th-bold-add-circle"></i> Add New Row </button>
+                    </td>
+                  </tr>
+                </tfoot>
+
+              </table>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="form-group theme-ngselect form-group-inline-control mb-0">
+              <label class="form-label">Add Comment</label>
+              <div class="form-control-wrapper ">
+                <textarea placeholder="Enter comment" class="form-control"></textarea>
+                <div class="button-group mt-2">
+                  <button type="button" class="btn btn-primary btn-icon-text btn-sm"><i
+                      class="th th-outline-tick-circle"></i> Save</button>
+                  <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+                      class="th th-outline-close-circle"></i>Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr class="my-3">
+
+
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="inner-title-wrapper">
+              <div class="inner-title-left">
+                <div class="inner-title-text">
+                  <h6>Comments History</h6>
+                </div>
+              </div>
+              <div class="inner-title-rigth"></div>
+            </div>
+
+          </div>
+          <div class="col-md-4">
+            <div class="comment-list-wrapper">
+              <div class="comment-user">
+                <div class="comment-user-wrapper">
+                  <div class="comment-user-rectangle"><span></span></div>
+                  <div class="comment-user-image"><img src="assets/images/avatar.jpg" alt="valamji"></div>
+                  <div class="comment-user-text-action">
+                    <div class="comment-user-text">
+                      <p>Alpeshbhai</p>
+                      <span>Aa supliyar na paisa delivery pela ly levaa</span>
+                    </div>
+                    <div class="comment-user-icon"><button class="btn btn-sm btn-icon btn-transparent text-black"
+                        ngbTooltip="Edit" placement="bottom" container="body" triggers="hover"><i
+                          class="th th-outline-edit"></i></button></div>
+                  </div>
+                </div>
+                <div class="comment-user-wrapper">
+                  <div class="comment-user-rectangle"><span></span></div>
+                  <div class="comment-user-image"><img src="assets/images/avatar.jpg" alt="valamji"></div>
+                  <div class="comment-user-text-action">
+                    <div class="comment-user-text">
+                      <p>Alpeshbhai</p>
+                      <span>Aa supliyar na paisa delivery pela ly levaa</span>
+                    </div>
+                    <div class="comment-user-icon"><button class="btn btn-sm btn-icon btn-transparent text-black"
+                        ngbTooltip="Edit" placement="bottom" container="body" triggers="hover"><i
+                          class="th th-outline-edit"></i></button></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class='bottombar-wrapper bottom-fixed'>
+      <div class='bottombar-container'>
+        <div class='bottombar-left'>
+          <button type="button" class="btn btn-primary btn-icon-text btn-sm"> <i class="th th-outline-tick-circle"></i>
+            Save</button>
+          <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"><i
+              class="th th-outline-close-circle"></i>Cancel</button>
+        </div>
+        <div class='bottombar-right'>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

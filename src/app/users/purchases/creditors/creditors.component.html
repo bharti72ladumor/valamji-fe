@@ -1,0 +1,38 @@
+<div class="page-content page-content-with-tabs">
+  <div class="page-title-wrapper page-title-with-tab">
+    <div class="page-title-left">
+      <h4>Creditors</h4>
+    </div>
+    <div class="page-title-right">
+      <button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+        triggers="hover">
+        <i class="th th-outline-refresh-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="content-area">
+    <div class='nav-tabs-outer nav-tabs-style2'>
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <button class="nav-link active" id="nav-creditors-list-tab" data-bs-toggle="tab"
+            data-bs-target="#nav-creditors-list" type="button" role="tab" aria-controls="nav-creditors-list"
+            aria-selected="true"> <i class="th th-outline-tick-circle"></i>Creditors</button>
+          <button class="nav-link" id="nav-credit-limit-approval-tab" data-bs-toggle="tab"
+            data-bs-target="#nav-credit-limit-approval" type="button" role="tab"
+            aria-controls="nav-credit-limit-approval" aria-selected="false"><i class="th th-bold-task"></i>Credit limit
+            Approval</button>
+        </div>
+      </nav>
+      <div class="tab-content" id="nav-tabContent">
+        <div class="tab-pane fade show active pt-0" id="nav-creditors-list" role="tabpanel"
+          aria-labelledby="nav-creditors-list-tab">
+          <app-creditors-list />
+        </div>
+        <div class="tab-pane fade pt-0" id="nav-credit-limit-approval" role="tabpanel"
+          aria-labelledby="nav-credit-limit-approval-tab">
+          <app-credit-limit-approval />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

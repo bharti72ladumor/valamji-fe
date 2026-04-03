@@ -1,0 +1,697 @@
+<div class="page-content">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Approval & Stock Transfer </h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-icon btn-outline-white"
+                [routerLink]="['/users/inventory/stock-branch-transfer']" ngbTooltip="Close" placement="left"
+                container="body" triggers="hover">
+
+                <i class="th th-close"></i>
+            </button>
+        </div>
+    </div>
+    <div class="content-area">
+        <div class="card card-theme card-forms">
+            <div class="card-body" [formGroup]="form">
+                <div class="row">
+                    <div class="col-lg-5 col-md-4 col-sm-12">
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label">Request Date</label>
+                            <div class="form-control-wrapper">
+                                <app-date-time-picker [timer]="false" timeFormat="12-hour" formControlName="createdDate"
+                                    [displayFormat]="'DD/MM/YYYY'" [outputDateFormat]="'YYYY-MM-DD'"
+                                    placeholder="Select Date" />
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control required">
+                            <label class="form-label">Expected Date</label>
+                            <div class="form-control-wrapper ">
+                                <app-date-time-picker [timer]="false" timeFormat="12-hour"
+                                    formControlName="expectedDate" [displayFormat]="'DD/MM/YYYY'"
+                                    [outputDateFormat]="'YYYY-MM-DD'" placeholder="Select Date" />
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control">
+                            <label class="form-label">Pickup Person</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select class="custom-ng-select" formControlName="pickupPersonId"
+                                    placeholder="Select Pickup Person" [multiple]="false" [clearable]="false"
+                                    [items]="dropdown.user" bindLabel="label" bindValue="value">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control">
+                            <label class="form-label">Tempo No</label>
+                            <div class="form-control-wrapper ">
+                                <input type="text" class="form-control" placeholder="Enter tempo no"
+                                    formControlName="tempoNo" [maxLength]="utilsService.validationService.MAX_50">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-inline-control theme-ngselect">
+                            <label class="form-label">Mobile No</label>
+                            <div class="form-control-wrapper ">
+                                <div class="input-group input-group-select">
+                                    <ng-select placeholder="Ph." [multiple]="false" [clearable]="false"
+                                        [items]="dropdown.country" bindLabel="countryExtension" bindValue="id"
+                                        formControlName="contactCountryExtensionId">
+                                    </ng-select>
+                                    <input type="text" placeholder="Enter Mobile No." class="form-control"
+                                        formControlName="mobileNo">
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['contactCountryExtensionId'].hasError('required') && form.controls['contactCountryExtensionId'].touched">
+                                    {{utilsService.validationService.PHONE_NO_EXTENSION_REQ}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['mobileNo'].hasError('required') &&  form.controls['mobileNo'].touched && form.controls['contactCountryExtensionId'].valid">
+                                    {{utilsService.validationService.MOBILE_NUMBER_REQUIRED}}
+                                </div>
+                                <div class="message error-message"
+                                    *ngIf="!form.controls['mobileNo'].hasError('required') && !form.controls['mobileNo'].valid && form.controls['mobileNo'].touched && form.controls['contactCountryExtensionId'].valid">
+                                    {{utilsService.validationService.MOBILE_NUMBER_INVALID}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group theme-ngselect form-group-inline-control">
+                            <label class="form-label">Reason</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select class="custom-ng-select" placeholder="Select Reason" [multiple]="false"
+                                    [clearable]="false" [items]="dropdown.reason" bindLabel="label" bindValue="value"
+                                    formControlName="reasonMasterId">
+                                </ng-select>
+                            </div>
+                        </div>
+
+                        <div class="form-group form-group-inline-control mb-0">
+                            <label class="form-label">Note</label>
+                            <div class="form-control-wrapper ">
+                                <textarea placeholder="Enter Note" class="form-control" formControlName="note" rows="3"
+                                    [maxLength]="utilsService.validationService.MAX_500"></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row mb-2">
+                    <div class="col-md-4">
+                        <div class="form-group theme-ngselect form-group-inline-control mb-0">
+                            <label class="form-label">Request From</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select [disableControl]="true" class="custom-ng-select" class="custom-ng-select"
+                                    placeholder="From Branch" [multiple]="false" [clearable]="false"
+                                    [items]="dropdown.branch" bindLabel="label" bindValue="value"
+                                    formControlName="branchToId">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group theme-ngselect form-group-inline-control mb-0">
+                            <label class="form-label">Pick up Location</label>
+                            <div class="form-control-wrapper ">
+                                <ng-select (change)="resetItemDataLoad()" class="" placeholder="Pickup location"
+                                    [clearable]="false" [multiple]="true" formControlName="pickupLocationWarehouseIds"
+                                    [items]="dropdown.warehouse" bindLabel="label" bindValue="value">
+                                </ng-select>
+                                <div class="message error-message"
+                                    *ngIf="form.controls['pickupLocationWarehouseIds'].hasError('required') && form.controls['pickupLocationWarehouseIds'].touched">
+                                    {{utilsService.validationService.PICKUP_LOCATION_REQ}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 mt-3">
+                        <div class="inner-title-wrapper">
+                            <div class="inner-title-left">
+                                <div class="inner-title-text">
+                                    <h6 class="">Associate Items*</h6>
+                                </div>
+                            </div>
+                            <div class="inner-title-rigth">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="table-responsive">
+                            <table class="table-theme table-hover table table-bordered table-sticky"
+                                formArrayName="associateItemReqList">
+                                <thead class="border-less">
+                                    <tr>
+                                        <th rowspan="2">Item Details</th>
+                                        <th rowspan="2">Current Stock</th>
+                                        <th rowspan="2">Average Price</th>
+                                        <th rowspan="2">Import Purchase</th>
+                                        <th rowspan="2">Local Purchase</th>
+                                        <th rowspan="2">Order Unit</th>
+                                        <th rowspan="2">Marka</th>
+                                        <th colspan="3" class="text-center tbl-bg-secondary">
+                                            Requested</th>
+                                        <th colspan="3" class="text-center tbl-bg-success">
+                                            Send</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="tbl-bg-secondary">Qty</th>
+                                        <th class="tbl-bg-secondary">PCS/Carton</th>
+                                        <th class="tbl-bg-secondary">Total PCS</th>
+                                        <th class="tbl-bg-success">Qty</th>
+                                        <th class="tbl-bg-success">PCS/Carton</th>
+                                        <th class="tbl-bg-success">Total PCS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let contact of items.controls; index as i" [formGroupName]="i"
+                                        class="tbl-add-row tbl-bg-white">
+                                        @let value = contact.value;
+                                        @let isLooseFlag = contact.get('itemType').value === "L";
+                                        <td class="tbl-user">
+                                            <div class="tbl-user-checkbox-srno">
+                                                <span>{{(i + 1) | padNum}}.</span>
+                                                <div class="tbl-user-wrapper">
+                                                    <div class="tbl-user-image"><img
+                                                            [src]="utilsService.imgPath +  value.formattedName"
+                                                            alt="valamji" loading="lazy"></div>
+                                                    <div class="tbl-user-text-action">
+                                                        <div class="tbl-user-text">
+                                                            <p>{{value.itemName}}</p>
+                                                            <span>#{{value.skuId}}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{value.currentStock || 0}}</td>
+                                        <td>{{value.averagePrice || '-'}}</td>
+                                        <td class="tbl-level">
+                                            <span>{{value.importPurchaseQty || '-'}}</span>
+                                            <span>{{value.importPurchaseDays || '-'}}</span>
+                                            <span>{{value?.importPurchaseDate ? (value.importPurchaseDate | date:
+                                                'dd/MM/yyyy') : '-'}}</span>
+                                            <span class="text-warning">{{value.importPurchaseStatus || '-'}}</span>
+                                        </td>
+                                        <td>-</td>
+                                        <td><strong>{{value.itemType === "L" ? "Loose" : "Carton"}}</strong></td>
+                                        <td class="tbl-level">
+                                            @for(marka of value.marka; track $index) {
+                                            <span>{{marka}}</span>
+                                            } @empty {
+                                            <span>-</span>
+                                            }
+                                        </td>
+                                        <td>{{value.reqQty || '-'}}</td>
+                                        <td>{{value.reqPcsPerCarton || '-'}}</td>
+                                        <td>{{value.reqTotalPcs || '-'}}</td>
+                                        <td class="tbl-form-group max-w-100">
+                                            <div class="d-flex flex-column align-items-center gap-2">
+                                                <div class="form-group flex-grow-1">
+                                                    <input readonly [maxLength]="5" type="text" class="form-control"
+                                                        placeholder="Enter" formControlName="sendQty">
+                                                </div>
+                                                <div class="text-center">
+                                                    <button
+                                                        (click)="openQtyModal(value, nonMarkaQtyModal, markaQtyModal, (!utilsService.isEmptyObjectOrNullUndefined(value.marka) ? true : false), i)"
+                                                        class="btn btn-link text-primary btn-sm" type="button">
+                                                        Select Qty
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="tbl-form-group max-w-100">
+                                            <div class="form-group">
+                                                <input readonly [maxLength]="5" [disableControl]="isLooseFlag"
+                                                    type="text" class="form-control" placeholder="Enter"
+                                                    formControlName="sendPcsPerCarton">
+                                            </div>
+                                        </td>
+                                        <td>{{value.sendTotalPcs || '-'}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <hr class="my-3">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="inner-title-wrapper">
+                            <div class="inner-title-left">
+                                <div class="inner-title-text">
+                                    <h6>Attach File(s) to inventory adjustment</h6>
+                                </div>
+                            </div>
+                            <div class="inner-title-rigth"></div>
+                        </div>
+                        <div class="form-group w-auto">
+                            <button class="btn btn-fileupload btn-fileupload-white mb-3"><i class="bi bi-upload"></i>
+                                Upload File <input #doc type="file" ref={imageRef} multiple
+                                    (change)="onSelectAttachments($event);doc.value = ''" /></button>
+                            <div class="message"> You can upload a maximum of 10 files, 5MB each</div>
+                        </div>
+                        <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+                            <div class='attachments-upload-row'>
+                                @for (item of attachmentsList.get(); track $index; let i = $index) {
+                                <div class="attachments-upload-col">
+                                    <div class="card-attachments-upload">
+                                        <div class="attachments-image">
+                                            @if (utilsService.isImage(item.originalName)) {
+                                            <img loading="lazy"
+                                                (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                [src]="item.formattedName ? (item.file ? item.formattedName : utilsService.imgPath + item.formattedName) : null"
+                                                alt="valamji" />
+                                            } @else if (utilsService.isMedia(item.originalName)) {
+                                            <img (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                src="assets/images/files/file-video.svg" alt="valamji" />
+                                            } @else if (utilsService.isExcel(item.originalName)) {
+                                            <img (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                src="assets/images/files/file-excel.svg" alt="valamji" />
+                                            } @else if (utilsService.isDocument(item.originalName)) {
+                                            <img (click)="openLink(item.file ? null : item.formattedName, item.file ? item.formattedName : null)"
+                                                src="assets/images/files/file-pdf.svg" alt="valamji" />
+                                            }
+                                        </div>
+                                        <div class="attachments-text" [ngbTooltip]="item.originalName"
+                                            placement="bottom" container="body" triggers="hover">
+                                            <h6 class="file-name">{{ item.originalName }}</h6>
+                                        </div>
+                                        @if(!item.id) {
+                                        <button (click)="removeAttachment(i)" class="btn-close" variant="close"><i
+                                                class="th th-close"></i>
+                                        </button>
+                                        }
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    <button (click)="onSave()" type="button" class="btn btn-primary btn-icon-text btn-sm"> <i
+                            class="th th-outline-tick-circle"></i>
+                        Approve</button>
+                    <button type="button" class="btn btn-outline-white btn-icon-text btn-sm"
+                        [routerLink]="['/users/inventory/stock-branch-transfer']"><i
+                            class="th th-outline-close-circle"></i>Cancel</button>
+                </div>
+                <div class='bottombar-right'>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@let isLoose = items.controls?.at(selectedItemIndex())?.get("itemType")?.value === "L";
+
+<!-- Non Marka Qty Modal -->
+<ng-template #nonMarkaQtyModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Add Send Qty</h5>
+                <button type="button" class="btn-close" (click)="modal.close()" aria-label="Close"><i
+                        class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="card card-theme card-table-sticky">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table-theme table-hover table table-bordered table-sticky">
+                                <thead class="border-less">
+                                    <tr>
+                                        <th rowspan="2">Item</th>
+                                        <th rowspan="2">Order Unit
+                                        </th>
+                                        <th colspan="3" class="text-center tbl-bg-secondary">
+                                            Requested</th>
+                                        <th colspan="11" class="text-center tbl-bg-success">
+                                            Send</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="tbl-bg-secondary">
+                                            Qty</th>
+                                        <th class="tbl-bg-secondary">
+                                            PCS/Carton</th>
+                                        <th class="tbl-bg-secondary">
+                                            Total PCS</th>
+                                        <th class="tbl-bg-success">
+                                            Warehouse
+                                        </th>
+                                        <th class="tbl-bg-success">
+                                            Location
+                                        </th>
+
+                                        <th class="tbl-bg-success">
+                                            {{isLoose ? 'Available Carton Qty' : 'Available Qty'}}
+                                        </th>
+                                        <th class="tbl-bg-success" *ngIf="isLoose">
+                                            Available Loose Qty
+                                        </th>
+
+                                        <th class="tbl-bg-success">
+                                            Carton Qty
+                                        </th>
+
+                                        <th class="tbl-bg-success">
+                                            PCS/Carton
+                                        </th>
+                                        <th class="tbl-bg-success" *ngIf="isLoose">
+                                            Loose Qty
+                                        </th>
+                                        <th class="tbl-bg-success">
+                                            Total PCS
+                                        </th>
+                                        <th class="tbl-bg-success">
+                                            Drop Location
+                                        </th>
+                                        <th class="tbl-bg-success">
+                                            Transfer To
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if(nonMarkaData?.get()[selectedItemIndex()]?.nonMarkaData?.length > 0){
+                                    <ng-container
+                                        *ngFor="let item of nonMarkaData.get()[selectedItemIndex()].nonMarkaData; index as i">
+                                        <ng-container *ngFor="let loc of item.locations; index as j">
+                                            <tr>
+                                                <!-- Item details - only show on first row (j === 0) -->
+                                                <td *ngIf="j === 0" class="tbl-user w-50"
+                                                    [attr.rowspan]="item.locations.length">
+                                                    <div class="tbl-user-checkbox-srno">
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-image">
+                                                                <img [src]="utilsService.imgPath + item.formattedName"
+                                                                    alt="valamji">
+                                                            </div>
+                                                            <div class="tbl-user-text">
+                                                                <p>{{item.itemName}}</p>
+                                                                <span>#{{item.skuId}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td *ngIf="j === 0" [attr.rowspan]="item.locations.length">
+                                                    <span>{{item.itemType === "L" ? 'Loose' : 'Carton'}}</span>
+                                                </td>
+                                                <td *ngIf="j === 0" [attr.rowspan]="item.locations.length">
+                                                    {{item.reqQty}}</td>
+                                                <td *ngIf="j === 0" [attr.rowspan]="item.locations.length">
+                                                    {{item.reqPcsPerCarton ||
+                                                    '-'}}</td>
+                                                <td *ngIf="j === 0" [attr.rowspan]="item.locations.length">
+                                                    {{item.reqTotalPcs}}</td>
+
+                                                <td>
+                                                    {{loc.warehouseName}}
+                                                </td>
+                                                <td>{{loc.locationName}}</td>
+
+                                                <!-- Available Quantity -->
+                                                <td>{{(loc.cartonQty + " x " + (loc.piecesPerCarton || 0) +
+                                                    " = " + loc.cartonQty * (loc.piecesPerCarton || 0))}}</td>
+                                                <td *ngIf="isLoose">{{loc.looseQty|| 0}}</td>
+
+                                                <!-- Send section -->
+                                                <td class="max-w-100">
+                                                    <div class="form-group form-group-sm form-group-100"
+                                                        [ngClass]="{ 'form-error': checkIfInvalidNonMarka()(loc.cartonField, i, j, 'Carton') }">
+                                                        <input (ngModelChange)="onChangeCarton($event, i, j, false)"
+                                                            [maxlength]="6" type="text" class="form-control"
+                                                            mask="separator.0" thousandSeparator="" placeholder="Enter"
+                                                            [ngModel]="loc.cartonField" />
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <span>{{loc.piecesPerCarton || 0}}</span>
+                                                </td>
+                                                <td class="max-w-100" *ngIf="isLoose">
+                                                    <div class="form-group form-group-sm form-group-100"
+                                                        [ngClass]="{ 'form-error': checkIfInvalidNonMarka()(loc.looseField, i, j, 'Loose') }">
+                                                        <input (ngModelChange)="onChangeLoose($event, i, j, false)"
+                                                            mask="separator.0" thousandSeparator="" [maxlength]="6"
+                                                            type="text" class="form-control" placeholder="Enter"
+                                                            [ngModel]="loc.looseField" />
+                                                    </div>
+                                                </td>
+                                                <td class="max-w-100">
+                                                    <span>{{loc.totalPcs || '-'}}</span>
+                                                </td>
+                                                <td>
+                                                    <div class="form-group form-group-sm form-group-100 theme-ngselect">
+                                                        <ng-select class="dl-table-dropdown required"
+                                                            placeholder="Select"
+                                                            [required]="((loc.cartonField > 0) || (loc.looseField > 0)) && !loc.toLocationId"
+                                                            [multiple]="false" [ngModel]="loc.toLocationId"
+                                                            (ngModelChange)="loc.toLocationId = $event" appendTo="body"
+                                                            [clearable]="false" bindLabel="label"
+                                                            [items]="loc.dropdownLocation || []" bindValue="value">
+                                                        </ng-select>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-group form-group-sm form-group-100 theme-ngselect">
+                                                        <ng-select class="dl-table-dropdown required"
+                                                            [required]="((loc.cartonField > 0) || (loc.looseField > 0)) && !loc.transferTo && !disableTransferListMarka(loc?.warehouseId)"
+                                                            [disabled]="disableTransferListMarka(loc?.warehouseId)"
+                                                            placeholder="Select" [multiple]="false" appendTo="body"
+                                                            [clearable]="false" bindLabel="label"
+                                                            [items]="transferToListNonMarka()"
+                                                            (ngModelChange)="loc.transferTo = $event"
+                                                            [ngModel]="loc.transferTo" bindValue="value">
+                                                        </ng-select>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </ng-container>
+                                    } @else {
+                                    <tr>
+                                        <td colspan="20" class="text-center">
+                                            <span
+                                                class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>-</th>
+                                        <th>-</th>
+                                        <th>-</th>
+                                        <th>-</th>
+                                        <th>-</th>
+                                        <th>-</th>
+                                        <th>-</th>
+                                        <th *ngIf="isLoose">-</th>
+                                        <th>-</th>
+                                        <th>{{totalsNonMarka().cartonTotal}}</th>
+                                        <th>-</th>
+                                        <th *ngIf="isLoose">{{totalsNonMarka().looseTotal}}</th>
+                                        <th>{{totalsNonMarka().totalPcs}}</th>
+                                        <th>-</th>
+                                        <th>-</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn justify-content-end">
+                    <button (click)="onSaveNonMarkaQty(selectedItemIndex(), modal)"
+                        [disabled]="disableIfInvalidNonMarka()" type="button" class="btn btn-primary btn-icon-text"><i
+                            class="th th-outline-tick-circle"></i> Save</button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Marka Qty Modal -->
+<ng-template #markaQtyModal let-modal>
+    <div class="modal-theme">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class='nav-tabs-outer nav-tabs-style2'>
+                    <nav>
+                        <div class="nav nav-tabs align-items-center d-flex w-100 justify-content-between"
+                            role="tablist">
+                            <ng-container>
+                                <button *ngFor="let tab of warehouseList(); index as modalIndex"
+                                    class="nav-link d-flex flex-column align-items-center px-3"
+                                    (click)="changeWarehouseTab(modalIndex);"
+                                    [class.active]="selectedWarehouseIndexForModal() === modalIndex" type="button">
+                                    <div><i class="th th-outline-house-2"></i> {{ tab.label }}</div>
+                                </button>
+                            </ng-container>
+                        </div>
+                    </nav>
+                </div>
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="card card-theme card-table-sticky">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table-theme table-hover table table-bordered table-sticky">
+                                <thead class="border-less">
+                                    <tr>
+                                        <th class="">
+                                            Marka
+                                        </th>
+                                        <th>C x Qty = Total</th>
+                                        <th *ngIf="isLoose">Loose Qty</th>
+                                        <th>Carton Qty</th>
+                                        <th>Location</th>
+                                        <th *ngIf="!isLoose" class="tbl-bg-secondary">Requested <br /> Carton</th>
+                                        <th *ngIf="isLoose" class="tbl-bg-secondary">Requested <br /> Loose</th>
+                                        <th class="tbl-bg-success">Send <br /> Carton Qty</th>
+                                        <th *ngIf="isLoose" class="tbl-bg-success">Send <br /> Loose Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @let selectedWarehouseIndex = selectedWarehouseIndexForModal() || 0;
+                                    @let warehouseData =
+                                    markaData?.get()[selectedItemIndex()]?.warehouseData?.[selectedWarehouseIndex];
+                                    @if(warehouseData?.markaData?.length > 0){
+                                    <ng-container *ngFor="let markaData of warehouseData.markaData; index as i">
+                                        <ng-container *ngFor="let loc of markaData.locations; index as j">
+                                            <tr>
+                                                <td *ngIf="j === 0" class="tbl-user w-50"
+                                                    [attr.rowspan]="markaData.locations.length">
+                                                    <div class="tbl-user-checkbox-srno">
+                                                        <div class="tbl-user-wrapper">
+                                                            <div class="tbl-user-text">
+                                                                <p>{{ markaData.marka }}</p>
+                                                                <span *ngIf="markaData.age">Age: {{ markaData.age }}
+                                                                    Days</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                <td *ngIf="j === 0" [attr.rowspan]="markaData.locations.length">
+                                                    {{ (markaData.totalCartonQty || 0) }} x {{
+                                                    (markaData.locations[0].piecesPerCarton || 0) }}
+                                                    = {{ (markaData.totalCartonQty || 0) *
+                                                    (markaData.locations[0].piecesPerCarton || 0) }}
+                                                </td>
+
+                                                <td *ngIf="isLoose">{{ loc.looseQty }}</td>
+                                                <td>{{ loc.cartonQty }} x {{ loc.piecesPerCarton }} = {{
+                                                    loc.cartonQty * loc.piecesPerCarton }}</td>
+                                                <td>{{ loc.locationName }}</td>
+
+                                                <td *ngIf="isLoose">{{loc.reqQty || '-'}}</td>
+                                                <td *ngIf="!isLoose">{{loc.reqQty || '-'}}</td>
+
+                                                <td class="max-w-100">
+                                                    <div class="form-group form-group-sm form-group-50"
+                                                        [ngClass]="{ 'form-error': checkIfInvalidMarka()(loc.cartonField, i, j, 'Carton') }">
+                                                        <input placeholder="Enter"
+                                                            (ngModelChange)="onChangeCarton($event, i, j, true)"
+                                                            type="text" class="form-control" [ngModel]="loc.cartonField"
+                                                            [maxlength]="6" />
+                                                    </div>
+                                                </td>
+                                                <td *ngIf="isLoose" class="max-w-100">
+                                                    <div class="form-group form-group-sm form-group-50"
+                                                        [ngClass]="{ 'form-error': checkIfInvalidMarka()(loc.looseField, i, j, 'Loose') }">
+                                                        <input placeholder="Enter"
+                                                            (ngModelChange)="onChangeLoose($event, i, j, true)"
+                                                            type="text" class="form-control" [ngModel]="loc.looseField"
+                                                            [maxlength]="6" />
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </ng-container>
+                                    } @else {
+                                    <tr>
+                                        <td colspan="20" class="text-center">
+                                            <span
+                                                class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                                <tfoot *ngIf="markaData.get()?.length > 0">
+                                    <tr class="tbl-total">
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td *ngIf="isLoose">-</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                        <td *ngIf="!isLoose">-</td>
+                                        <td *ngIf="isLoose">-</td>
+                                        <td>{{totals().cartonTotal}}</td>
+                                        <td *ngIf="isLoose">{{totals().looseTotal}}</td>
+                                    </tr>
+                                    <tr class="tbl-footer-with-select">
+                                        <td colspan="100">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <div class="form-group theme-ngselect form-group-inline-control mb-0">
+                                                    <label class="form-label">Drop Location</label>
+                                                    <div class="form-control-wrapper ">
+                                                        @let value =
+                                                        items.at(selectedItemIndex())?.get('dropLocationId')?.value ||
+                                                        null;
+                                                        <ng-select class="dl-ngdropdown"
+                                                            placeholder="Select Drop Location" [multiple]="false"
+                                                            appendTo="body" [clearable]="false"
+                                                            [items]="dropLocationList()" bindLabel="label"
+                                                            bindValue="value"
+                                                            (change)="items.at(selectedItemIndex())?.patchValue({ dropLocationId: $event?.value })"
+                                                            [ngModel]="value">
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                @if(showTransferTo()){
+                                                <div class="form-group theme-ngselect form-group-inline-control mb-0">
+                                                    <label class="form-label">Transfer To</label>
+                                                    <div class="form-control-wrapper ">
+                                                        @let transferTo =
+                                                        items.at(selectedItemIndex())?.get('transferTo')?.value ||
+                                                        null;
+                                                        <ng-select class="dl-ngdropdown"
+                                                            placeholder="Select Transfer To" [multiple]="false"
+                                                            appendTo="body" [clearable]="false"
+                                                            [items]="transferToList()" bindLabel="label"
+                                                            bindValue="value"
+                                                            (change)="items.at(selectedItemIndex())?.patchValue({ transferTo: $event?.value })"
+                                                            [ngModel]="transferTo">
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-group full-width-btn justify-content-end">
+                    <button (click)="onSaveMarkaQty(selectedItemIndex(), modal)" [disabled]="disableIfInvalidMarka()"
+                        type="button" class="btn btn-primary btn-icon-text"><i class="th th-outline-tick-circle"></i>
+                        Save</button>
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

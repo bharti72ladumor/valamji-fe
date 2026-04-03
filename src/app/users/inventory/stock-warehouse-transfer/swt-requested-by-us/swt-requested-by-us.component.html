@@ -1,0 +1,322 @@
+@let s = swtService;
+<div class="page-filters">
+    <div class="page-filters-left">
+        <div class="form-group form-group-sm filter-search">
+            <div class="form-group-icon-start">
+                <i class="th th-outline-search-normal-1 icon-broder "></i>
+                <input (change)="s.onChangeFilter($event, 'search')" [ngModel]="s.paginationRequest.get().searchText"
+                    type="text" class="form-control" placeholder="Search by item">
+            </div>
+        </div>
+        <div class="form-group form-group-sm date-range-filter">
+            <div class="form-group-icon-end">
+                @if(s.paginationRequest.get().dateRange) {
+                <i class="th-bold-close-circle cursor-pointer" (click)="s.onClearDateOnly()"></i>
+                } @else {
+                <i (click)="open()" class="th th-outline-calendar ngx-daterangepicker-action"></i>
+                }
+                <input #pickerDirective class="form-control" type="text" ngxDaterangepickerMd readonly
+                    [ngModel]="s.paginationRequest.get().dateRange" (ngModelChange)="s.onChangeFilter($event, 'date')"
+                    [showCustomRangeLabel]="true" [alwaysShowCalendars]="true" [ranges]="utilsService.ranges"
+                    [linkedCalendars]="false" [showClearButton]="false" [placeholder]="'Expected Date'"
+                    [autoApply]="true" [showRangeLabelOnInput]="true" startKey="start" endKey="end">
+            </div>
+        </div>
+        <div class="form-group theme-ngselect filter-item-all">
+            <ng-select (ngModelChange)="s.onChangeFilter($event, 'warehouseId')"
+                [ngModel]="s.paginationRequest.get().warehouseId" placeholder="Warehouse" [multiple]="false"
+                [clearable]="true" [items]="s.dropdown.warehouse" bindLabel="label" bindValue="value">
+            </ng-select>
+        </div>
+        <button (click)="s.onClear()" class="btn btn-link btn-sm">Clear</button>
+    </div>
+    <div class="page-filters-right">
+
+    </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table-theme table-hover table table-bordered tbl-collapse">
+                <thead class="border-less">
+                    <tr>
+                        <th>Requested <br/> From</th>
+                        <th>Transfer Id</th>
+                        <th>Requested <br/> Date</th>
+                        <th>Expected <br/> Date</th>
+                        <th>Requested By</th>
+                        <th>Request <br/> Status</th>
+                        <th>Reason</th>
+                        <th>Note</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                @for (item of s.swtList.get(); track item.id; let i = $index) {
+                    <tbody>
+                        <tr (click)="s.onExpandChild(i, item)">
+                            <td>
+                                <b>{{item.warehouseFromName}}</b>
+                            </td>
+                            <td>{{item.transferId ? ("#" + item.transferId) : '-'}}</td>
+                            <td>{{item.createdDate | date: 'dd/MM/yyyy'}}</td>
+                            <td>{{item.expectedDate | date: 'dd/MM/yyyy'}}</td>
+                            <td>{{item.createdBy}}</td>
+                            <td>
+                                <div class="badge" [ngClass]="{'badge-success-light': item.status === s.enumForSWTStatus.ACCEPTED,
+                                                                'badge-danger-light': item.status === s.enumForSWTStatus.DECLINED,
+                                                                'badge-warning-light': item.status === s.enumForSWTStatus.PENDING}">
+                                    {{item.status}}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tbl-description">{{item.reason || '-'}}</div>
+                            </td>
+                            <td>
+                                <div class="tbl-description">{{item.note || '-'}}</div>
+                            </td>
+                            <td class="tbl-action" (click)="$event.stopPropagation()">
+                                <div class="tbl-action-group">
+                                    @if(item.status === s.enumForSWTStatus.PENDING) {
+                                        <button class="btn btn-xs btn-light-success btn-icon"
+                                            [routerLink]="['/users/inventory/stock-warehouse-transfer/approve-request', item.id]" ngbTooltip="Approve" placement="bottom"
+                                            container="body" triggers="hover">
+                                            <i class="th th-outline-tick-circle"></i>
+                                        </button>
+                                    }
+                                    <!-- <button class="btn btn-xs btn-light-warning btn-icon" ngbTooltip="Print" placement="bottom" container="body"
+                                        triggers="hover">
+                                        <i class="th th-outline-printer"></i>
+                                    </button> -->
+                                    @if(item.status === s.enumForSWTStatus.PENDING) {
+                                        <button (click)="s.openRejectModal(item, rejectSWTReqModal)" class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Reject"
+                                            placement="left" container="body" triggers="hover">
+                                            <i class="th th-outline-slash"></i>
+                                        </button>
+                                    }
+                            
+                                    <button (click)="s.onExpandChild(i, item)" [ngClass]="{'collapse-arrow': item.isExpandItem}"
+                                        class="btn btn-xs btn-light-white btn-icon" role="button">
+                                        <i class="th th-outline-arrow-right-3"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        @if(item.isExpandItem) {
+                            <tr class="collapse" #collapse="ngbCollapse" [ngbCollapse]="!item.isExpandItem">
+                                <td colspan="30" class="p-0 tbl-collapse-child tbl-collapse-child-responsive">
+                                    <div class="table-responsive">
+                                        <table class="table-theme table-hover table table-bordered ">
+                                            <thead class="border-less">
+                                                <tr>
+                                                    <th rowspan="2">Item Details</th>
+                                                    <th rowspan="2">Current Stock</th>
+                                                    <th rowspan="2">Import Purchase</th>
+                                                    <th rowspan="2">Local Purchase</th>
+                                                    <th rowspan="2">Stock transfer <br/> Breach alert</th>
+                                                    <th rowspan="2">Average Price</th>
+                                                    <th rowspan="2">Order Unit</th>
+                                                    <th rowspan="2">Marka</th>
+                                                    <th colspan="3" class="text-center tbl-bg-secondary">
+                                                        Requested</th>
+                                                    <th colspan="3" class="text-center tbl-bg-success">
+                                                        Approved</th>
+                                                    <th colspan="3" class="text-center tbl-bg-warning">
+                                                        Received</th>
+                                                    <th colspan="3" class="text-center tbl-bg-danger">
+                                                        Difference</th>
+                                                    <th rowspan="2">Mismatch <br> Status</th>
+                                                    <th rowspan="2">Mismatch <br>Note</th>
+                                                    <th rowspan="2">Action</th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="tbl-bg-secondary">Qty</th>
+                                                    <th class="tbl-bg-secondary">PCS/Carton</th>
+                                                    <th class="tbl-bg-secondary">Total PCS</th>
+                                                    <th class="tbl-bg-success">Qty</th>
+                                                    <th class="tbl-bg-success">PCS/Carton</th>
+                                                    <th class="tbl-bg-success">Total PCS</th>
+                                                    <th class="tbl-bg-warning">Qty</th>
+                                                    <th class="tbl-bg-warning">PCS/Carton</th>
+                                                    <th class="tbl-bg-warning">Total PCS</th>
+                                                    <th class="tbl-bg-danger">Qty</th>
+                                                    <th class="tbl-bg-danger">PCS/Carton</th>
+                                                    <th class="tbl-bg-danger">Total PCS</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @for(child of item.items; track child.id; let j = $index) {
+                                                    <tr>
+                                                        <td class="tbl-user">
+                                                            <div class="tbl-user-checkbox-srno">
+                                                                <span>{{(j + 1) | padNum}}.</span>
+                                                                <div class="tbl-user-wrapper">
+                                                                    <div class="tbl-user-image">
+                                                                        <img [src]="utilsService.imgPath + child?.formattedName" loading="lazy" alt="valamji">
+                                                                    </div>
+                                                                    <div class="tbl-user-text-action">
+                                                                        <div class="tbl-user-text">
+                                                                            <p>{{child.itemName}}</p>
+                                                                            <span>#{{child.skuId}}</span>
+                                                                        </div>
+                                                    
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>{{child.currentStock}}</td>
+                                                        <td class="tbl-level">
+                                                            <span>{{child.importPurchaseQty}}</span>
+                                                            <span>{{child.importPurchaseDays}}</span>
+                                                            <span>{{child.importPurchaseDate | date: 'dd/MM/yyyy'}}</span>
+                                                            <span class="text-warning">{{child.importPurchaseStatus}}</span>
+                                                        </td>
+                                                        <td>-</td>
+                                                        <td>{{child.mainWarehouseAlert || '-'}}</td>
+                                                        <td>{{child.averagePrice || '-'}}</td>
+                                                        <td>{{child.itemType === "L" ? "Loose" : "Carton"}}</td>
+                                                        <td>
+                                                            <div class="form-group form-group-100">
+                                                                <app-swt-marka-modal [inputData]="{index: null, markaData: child.markaDataConverted}"
+                                                                    [isLoose]="child.itemType === 'L'" (openMarkaModal)="s.getMarkaDataSWT(item, child, i, j)"
+                                                                    [isPageView]="true" 
+                                                                    [marka]="child?.marka || []"/>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <b>{{child.reqQty || '-'}}</b>
+                                                        </td>
+                                                        <td>{{child.reqPcsPerCarton || '-'}}</td>
+                                                        <td>{{child.reqTotalPcs || '-'}}</td>
+                                                        <td>
+                                                            <b>{{child.approvedQty || '-'}}</b>
+                                                        </td>
+                                                        <td>{{child.approvedPcsPerCarton || '-'}}</td>
+                                                        <td>{{child.approvedTotalPcs || '-'}}</td>
+                                                        <td>
+                                                            <b>{{child.receivedQty || '-'}}</b>
+                                                        </td>
+                                                        <td>{{child.receivedPcsPerCarton || '-'}}</td>
+                                                        <td>{{child.receivedTotalPcs || '-'}}</td>
+                                                        <td>
+                                                            <b>{{child.diffQty || '-'}}</b>
+                                                        </td>
+                                                        <td>{{child.diffPcsPerCarton || '-'}}</td>
+                                                        <td>{{child.diffTotalPcs || '-'}}</td>
+                                                        <td>
+                                                            {{child.mismatchStatus || '-'}}
+                                                        </td>
+                                                        <td>{{child.mismatchNote || '-'}}</td>
+                                                        <td>
+                                                            <div class="tbl-action-group">
+                                                                <div class="dropdown dropdown-with-tabs-tables dropdown-no-arrow" ngbDropdown placement="auto"
+                                                                    #dropdownT="ngbDropdown" container="body">
+                                                                    <button ngbDropdownToggle
+                                                                        (click)="s.getTicketsStatusByTicketTypeAndAssociatedItem(item.id, child.id, i, j)"
+                                                                        class="btn btn-light-primary btn-icon btn-sm" type="button">
+                                                                        <i class="th th-outline-ticket-star ms-2 fs-13"></i>
+                                                                    </button>
+                                                                    <div class="dropdown-menu-marka" dropdownClass="dropdown-menu-marka" *ngIf="dropdownT.isOpen" ngbDropdownMenu>
+                                                                        <div class="card-dropdown-menu">
+                                                                            <div class="card-body">
+                                                                                <div class="table-responsive ">
+                                                                                    <table class="table-theme table table-bordered">
+                                                                                        <thead class="border-less">
+                                                                                            <tr>
+                                                                                                <th>Ticket ID</th>
+                                                                                                <th>Status</th>
+                                                                                                <th>Warehouse</th>
+                                                                                                <th>Assign to</th>
+                                                                                                <th>Assign On</th>
+                                                                                            </tr>
+                                                                                        </thead>
+                                                                                        <tbody>
+                                                                                            @for(ticket of child.ticketData; track $index; let k = $index) {
+                                                                                            <tr>
+                                                                                                <td class="tbl-bold">#{{ticket.ticketId}}</td>
+                                                                                                <td
+                                                                                                    [ngClass]="{'text-primary': ticket.status === s.enumForTicketStatus.IN_PROGRESS, 
+                                                                                                                'text-success': ticket.status === s.enumForTicketStatus.COMPLETED,
+                                                                                                                'text-secondary': ticket.status === s.enumForTicketStatus.PENDING }">
+                                                                                                    {{ticket.status}}
+                                                                                                </td>
+                                                                                                <td>{{ticket?.warehouseName}}</td>
+                                                                                                <td>{{ticket?.assignTo}}</td>
+                                                                                                <td>{{ticket?.assignDateTime | date: 'dd/MM/yyyy h:mm a'}}</td>
+                                                                                            </tr>
+                                                                                            } @empty {
+                                                                                            <tr>
+                                                                                                <td colspan="20" class="text-center">
+                                                                                                    <span
+                                                                                                        class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                            }
+                                                                                        </tbody>
+                                                                                    </table>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                } @empty {
+                    <tbody>
+                        <tr>
+                            <td colspan="20" class="text-center">
+                                <span class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                }
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+    <app-pagination (pagesizeData)="s.addPageSizeData($event)" (pageNumber)="s.pageNumber($event)"
+        [page]="s.paginationRequest.get().pageNo" [pageSize]="s.paginationRequest.get().pageSize"
+        [totalData]="s.paginationRequest.get().totalData">
+    </app-pagination>
+</div>
+
+<ng-template #rejectSWTReqModal let-modal>
+    <div class="modal-theme modal-confirmation modal-reject">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-confirmation-container">
+                    <div class="modal-confirmation-icon">
+                        <i class="th th-bold-slash"></i>
+                    </div>
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>Do you want to reject request ?</p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">No</button>
+                    <button (click)="s.onReject(modal)" type="button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Yes, Reject</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

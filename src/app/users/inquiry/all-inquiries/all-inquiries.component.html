@@ -1,0 +1,299 @@
+<div class="page-filters">
+  <div class="page-filters-left">
+    <div class="form-group form-group-sm filter-search">
+      <div class="form-group-icon-start">
+        <i class="th th-outline-search-normal-1 icon-broder "></i>
+        <input type="text" class="form-control" placeholder="Search by item / SKU">
+      </div>
+    </div>
+    <div class="form-group theme-ngselect form-group-sm">
+      <div class="form-group-icon-end">
+        <i class="th th-outline-calendar"></i>
+        <input type="text" placeholder="Last 30 days" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-group theme-ngselect form-group-sm">
+      <div class="form-group theme-ngselect form-group-sm">
+        <ng-select placeholder="Status" [multiple]="false" [clearable]="false" [items]="Customer" bindLabel="name"
+          bindValue="id" [(ngModel)]="selectedCustomer">
+        </ng-select>
+      </div>
+    </div>
+  </div>
+  <div class="page-filters-right">
+    <div class="dropdown export-dropdown">
+      <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Export
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
+    </div>
+    <app-table-column-filter-dropdown />
+  </div>
+</div>
+
+<div class="card card-theme card-table-sticky3">
+  <div class="card-body p-0">
+    <div class="accordion accordion-group" id="accordionSingle">
+
+
+
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="accordionSingleHeadingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionSingleCollapseOne" aria-expanded="true"
+            aria-controls="accordionSingleCollapseOne">
+            <div class="accordion-header-left">
+              <ul class="accordion-header-item">
+                <li>Customer Name: Jayesh</li>
+                <li> +91 5878545875</li>
+                <li>06-01-2024 05:01 PM</li>
+              </ul>
+            </div>
+            <div class="accordion-header-right">
+
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Edit" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-edit"></i></button>
+              <button class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-tick-circle"></i></button>
+              <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Delete" placement="left" container="body"
+                triggers="hover"><i class="th th-outline-trash" data-bs-toggle="modal"
+                  data-bs-target="#deleteModal"></i></button>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionSingleCollapseOne" class="accordion-collapse collapse show"
+          aria-labelledby="accordionSingleHeadingOne" data-bs-parent="#accordionSingle">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="table-responsive">
+
+              <table class="table-theme table-hover table table-bordered tbl-collapse">
+                <thead class="border-less">
+                  <tr>
+                    <th>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="checkbox checkbox-primary checkbox-small"><input type="checkbox" id="tbl-checkbox"
+                            class="material-inputs filled-in"><label for="tbl-checkbox"></label></div>
+                        <span>Item Detail</span>
+                      </div>
+                    </th>
+                    <th>Inquiry <br> Country</th>
+                    <th>Carton</th>
+                    <th>PCS/Carton</th>
+                    <th>Total PCS</th>
+                    <th>Loose PCS</th>
+                    <th class="text-center">Total Inquiry <br>
+                      (PCS)</th>
+                    <th class="text-center">Total Inquiry <br>
+                      (Carton)</th>
+                    <th class="text-center">Offered Price</th>
+                    <th>Customer <br> Price</th>
+                    <th>Supplier <br> Name</th>
+                    <th>Last Sale Price</th>
+                    <th>Date & Time</th>
+                    <th>Follow-up <br> Date & Time</th>
+                    <th>Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <div class="checkbox checkbox-primary checkbox-small">
+                          <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in">
+                          <label for="tbl-checkbox2"></label>
+                        </div>
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image">
+                            <img src="assets/images/dummy-product.png" alt="valamji">
+                          </div>
+                          <div class="tbl-user-text cursor-pointer" tabindex="0">
+                            <p>Ink Pen</p>
+                            <span>SKU #58545854585</span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>China</td>
+                    <td><b>10</b></td>
+                    <td>20</td>
+                    <td>200</td>
+                    <td>100</td>
+                    <td>300</td>
+                    <td>20</td>
+                    <td>50</td>
+                    <td>40</td>
+                    <td>Nilesh Patel</td>
+                    <td>₹180.00</td>
+                    <td>20/08/2024</td>
+                    <td>20/08/2024</td>
+                    <td>Bhav vadhu chhe</td>
+
+                  </tr>
+
+                </tbody>
+              </table>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="accordionSingleHeadingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accordionSingleCollapseTwo" aria-expanded="false"
+            aria-controls="accordionSingleCollapseTwo">
+            <div class="accordion-header-left">
+              <ul class="accordion-header-item">
+                <li>Customer Name: Jayesh</li>
+                <li> +91 5878545875</li>
+                <li>06-01-2024 05:01 PM</li>
+              </ul>
+            </div>
+            <div class="accordion-header-right">
+              <button class="btn btn-xs btn-light-primary btn-icon" ngbTooltip="Edit" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-edit"></i></button>
+              <button class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Tooltip" placement="bottom"
+                container="body" triggers="hover"><i class="th th-outline-tick-circle"></i></button>
+              <button class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Delete" placement="left" container="body"
+                triggers="hover"><i class="th th-outline-trash" data-bs-toggle="modal"
+                  data-bs-target="#deleteModal"></i></button>
+            </div>
+          </button>
+        </h2>
+        <div id="accordionSingleCollapseTwo" class="accordion-collapse collapse"
+          aria-labelledby="accordionSingleHeadingTwo" data-bs-parent="#accordionSingle">
+          <div class="accordion-body tbl-accordion-body">
+            <div class="table-responsive">
+              <table class="table-theme table-hover table table-bordered tbl-collapse">
+                <thead class="border-less">
+                  <tr>
+                    <th>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="checkbox checkbox-primary checkbox-small"><input type="checkbox" id="tbl-checkbox"
+                            class="material-inputs filled-in"><label for="tbl-checkbox"></label></div>
+                        <span>Item Detail</span>
+                      </div>
+                    </th>
+                    <th>Inquiry <br> Country</th>
+                    <th>Carton</th>
+                    <th>PCS/Carton</th>
+                    <th>Total PCS</th>
+                    <th>Loose PCS</th>
+                    <th class="text-center">Total Inquiry <br>
+                      (PCS)</th>
+                    <th class="text-center">Total Inquiry <br>
+                      (Carton)</th>
+                    <th class="text-center">Offered Price</th>
+                    <th>Customer <br> Price</th>
+                    <th>Supplier <br> Name</th>
+                    <th>Last Sale Price</th>
+                    <th>Date & Time</th>
+                    <th>Follow-up <br> Date & Time</th>
+                    <th>Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="tbl-user">
+                      <div class="tbl-user-checkbox-srno">
+                        <div class="checkbox checkbox-primary checkbox-small">
+                          <input type="checkbox" id="tbl-checkbox2" class="material-inputs filled-in">
+                          <label for="tbl-checkbox2"></label>
+                        </div>
+                        <div class="tbl-user-wrapper">
+                          <div class="tbl-user-image">
+                            <img src="assets/images/dummy-product.png" alt="valamji">
+                          </div>
+                          <div class="tbl-user-text cursor-pointer" tabindex="0">
+                            <p>Ink Pen</p>
+                            <span>SKU #58545854585</span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>China</td>
+                    <td><b>10</b></td>
+                    <td>20</td>
+                    <td>200</td>
+                    <td>100</td>
+                    <td>300</td>
+                    <td>20</td>
+                    <td>50</td>
+                    <td>40</td>
+                    <td>Nilesh Patel</td>
+                    <td>₹180.00</td>
+                    <td>20/08/2024</td>
+                    <td>20/08/2024</td>
+                    <td>Bhav vadhu chhe</td>
+
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+<div class="paginationbox pagination-fixed">
+  <app-pagination></app-pagination>
+</div>
+
+
+
+<!-- ---------------------------- Delete Modal ----------------------------- -->
+<div class="modal modal-theme modal-confirmation modal-reject fade" id="deleteModal" tabindex="-1"
+  aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i
+            class='th th-close'></i></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="modal-confirmation-container">
+          <div class="modal-confirmation-icon">
+            <i class="th th-bold-trash"></i>
+          </div>
+          <div class="modal-confirmation-content">
+            <h5>Are You Sure?</h5>
+            <p>You want to Delete <b>{{"SelectedReacord"}}</b> Inquiry.</p>
+          </div>
+        </div>
+
+
+
+        <div class="modal-button-group modal-full-width-btn">
+          <button type="button" class="btn btn-outline-white" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-icon-text"> <i class="th th-outline-tick-circle"></i>
+            Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ---------------------------- Delete Modal ----------------------------- -->

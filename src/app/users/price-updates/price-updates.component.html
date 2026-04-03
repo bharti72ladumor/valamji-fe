@@ -1,0 +1,132 @@
+<div class="page-content page-content-with-pagination-buttons">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Price Updates</h4>
+        </div>
+        <div class="page-title-right">
+            <button class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh" placement="left" container="body"
+                triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="page-filters">
+            <div class="page-filters-left">
+                <div class="form-group form-group-sm filter-search">
+                    <div class="form-group-icon-start">
+                        <i class="th th-outline-search-normal-1 icon-broder "></i>
+                        <input type="text" class="form-control" placeholder="Search by name/SKU">
+                    </div>
+                </div>
+                <div class="form-group form-group-sm">
+                    <div class="form-group-icon-end">
+                        <i class="th th-outline-calendar"></i>
+                        <input type="text" class="form-control" placeholder="Last 30 days">
+                    </div>
+                </div>
+            </div>
+            <div class="page-filters-right">
+                <div class="dropdown export-dropdown">
+                    <button type="button" class="btn btn-sm btn-outline-white dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Export
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </div>
+                <app-table-column-filter-dropdown />
+            </div>
+        </div>
+
+        <div class="card card-theme card-table-sticky">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table-theme table-hover table table-bordered table-sticky">
+                        <thead class="border-less">
+                            <tr>
+                                <th># Item Details</th>
+                                <th>Average Price</th>
+                                <th>Current SP/PCS</th>
+                                <th>Current SP/Carton</th>
+                                <th>Last Five Carton Sale</th>
+                                <th>New SP/PCS</th>
+                                <th>New SP/Carton</th>
+                                <th>Current SP/PCS <br />(Main Branch)</th>
+                                <th>Current SP/Carton <br />(Main Branch)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of [1,2,3,4,5]">
+                                <td class="tbl-user">
+                                    <div class="tbl-user-checkbox-srno">
+                                        <div class="checkbox checkbox-primary checkbox-small">
+                                            <input type="checkbox" id="tbl-checkbox1"
+                                                class="material-inputs filled-in" />
+                                            <label for="tbl-checkbox1"></label>
+                                        </div>
+                                        <span>01.</span>
+                                        <div class="tbl-user-wrapper">
+                                            <div class="tbl-user-image">
+                                                <img src="assets/images/avatar.jpg" alt="valamji">
+                                            </div>
+                                            <div class="tbl-user-text-action">
+                                                <div class="tbl-user-text">
+                                                    <p>Ink Pen</p>
+                                                    <span>SKU #58545854585</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>50</td>
+                                <td>₹ 50</td>
+                                <td>₹ 40</td>
+                                <td>
+                                    <span class="d-block w-100">40 C</span>
+                                    <span class="d-block w-100">Total Qty: 3000</span>
+                                </td>
+                                <td>
+                                    <div class="form-group form-group-sm mb-0">
+                                        <input type="text" class="form-control" placeholder="Enter" value="80">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="form-group form-group-sm mb-0">
+                                        <input type="text" class="form-control" placeholder="Enter" value="41">
+                                    </div>
+                                </td>
+                                <td>₹52</td>
+                                <td>₹52</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class='bottombar-wrapper bottom-fixed'>
+            <div class='bottombar-container'>
+                <div class='bottombar-left'>
+                    <button type="button" class="btn btn-primary btn-icon-text btn-sm"
+                        [routerLink]="['/users/inventory/item-groups']"> <i class="th th-outline-tick-circle"></i>
+                        Approve</button>
+                    <button type="button" class="btn btn-outline-secondary-two btn-icon-text btn-sm"
+                        [routerLink]="['/users/inventory/item-groups']"><i class="th th-outline-close-circle"></i>Roll
+                        Back</button>
+                </div>
+                <div class='bottombar-right'>
+                </div>
+            </div>
+        </div>
+        <div class="paginationbox pagination-fixed">
+            <app-pagination></app-pagination>
+        </div>
+    </div>
+
+
+</div>

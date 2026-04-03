@@ -1,0 +1,132 @@
+<div class="page-content">
+    <div class="page-title-wrapper">
+        <div class="page-title-left">
+            <h4>Extra Time Requests</h4>
+        </div>
+        <div class="page-title-right">
+            <button (click)="onRefresh()" class="btn btn-sm btn-icon btn-outline-white" ngbTooltip="Refresh"
+                placement="left" container="body" triggers="hover">
+                <i class="th th-outline-refresh-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="page-filters">
+            <div class="page-filters-left">
+                <div class="form-group theme-ngselect form-group-sm">
+                    <div class="form-group theme-ngselect form-group-sm">
+                        <ng-select placeholder="Employee" [multiple]="false" [clearable]="true" [items]="dropdownData()"
+                            bindLabel="label" bindValue="value">
+                        </ng-select>
+                    </div>
+                </div>
+            </div>
+            <div class="page-filters-right">
+
+            </div>
+        </div>
+
+        <div class="card card-theme card-table-sticky3">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table-theme table-hover table table-bordered ">
+                        <thead class="border-less">
+                            <tr>
+                                <th>Requested By</th>
+                                <th>Request Date</th>
+                                <th>Shift Time</th>
+                                <th>Request Extra Time</th>
+                                <th>Note</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(item of extraTimeList.get(); track $index) {
+                            <tr>
+                                <td class="tbl-user tbl-bold">
+                                    <span>{{item.userName}}</span>
+                                </td>
+                                <td>{{item.createdDate | date: 'dd/MM/yyyy'}}</td>
+                                <td>{{item.loggedInTime + ' - ' + item.loggedOutTime}}</td>
+                                <td>-</td>
+                                <td>
+                                    <div class="tbl-description">-</div>
+                                </td>
+                                <td class="text-warning">
+                                    Pending
+                                </td>
+                                <td class="tbl-action">
+                                    <div class="tbl-action-group">
+                                        <button (click)="openApproveDeclineModal(approveDeclineExtendModal, item, true)"
+                                            class="btn btn-xs btn-light-success btn-icon" ngbTooltip="Approve" placement="left" container="body"
+                                            triggers="hover">
+                                            <i class="th th-outline-tick-circle"></i>
+                                        </button>
+                                        <button (click)="openApproveDeclineModal(approveDeclineExtendModal, item, false)"
+                                            class="btn btn-xs btn-light-danger btn-icon" ngbTooltip="Reject" placement="left" container="body"
+                                            triggers="hover">
+                                            <i class="th th-outline-slash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td colspan="20" class="text-center">
+                                    <span
+                                        class="truncate">{{utilsService.serverVariableService.STRING_WHEN_NO_RECORDS_FOUND}}</span>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- <div class="paginationbox pagination-fixed">
+            <app-pagination (pagesizeData)="addPageSizeData($event)" (pageNumber)="pageNumber($event)"
+                [page]="paginationRequest.get().pageNo" [pageSize]="paginationRequest.get().pageSize"
+                [totalData]="paginationRequest.get().totalData">
+            </app-pagination>
+        </div> -->
+    </div>
+</div>
+
+<!-- ---------------------------- Approve/Decline Modal ----------------------------- -->
+<ng-template #approveDeclineExtendModal let-modal>
+    <div class="modal-theme modal-confirmation" [ngClass]="isApprove() ? 'modal-approve' : 'modal-reject'">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" (click)="modal.close()"><i class='th th-close'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-confirmation-container">
+                    @if(isApprove()) {
+                        <div class="modal-confirmation-icon">
+                            <i class="th th-outline-tick-circle"></i>
+                        </div>
+                    } @else {
+                        <div class="modal-confirmation-icon">
+                            <i class="th th-outline-slash"></i>
+                        </div>
+                    }
+                    <div class="modal-confirmation-content">
+                        <h5>Are You Sure?</h5>
+                        <p>Do you want to {{isApprove() ? 'Approve' : 'Reject'}} request for user <br />
+                            <b>{{extraTimeObj.get().userName}}</b>
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-button-group modal-full-width-btn">
+                    <button type="button" class="btn btn-outline-white" (click)="modal.close()">No</button>
+                    <button (click)="onApproveDecline(modal)" type=" button" class="btn btn-primary btn-icon-text"> <i
+                            class="th th-outline-tick-circle"></i> Yes, {{isApprove() ? 'Approve' : 'Reject'}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

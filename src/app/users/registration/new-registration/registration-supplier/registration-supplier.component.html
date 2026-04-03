@@ -1,0 +1,94 @@
+<div class="row" [formGroup]="regForm">
+  <div class="col-md-4">
+    <div class="form-group  form-group-inline-control required">
+      <label class="form-label">Supplier Short Code</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_20" [(ngModel)]="obj.shortCode"
+          formControlName="shortCode" type="text" placeholder="Enter Supplier short code" class="form-control">
+        <div class="message error-message"
+          *ngIf="regForm.controls['shortCode'].hasError('required') &&  regForm.controls['shortCode'].touched">
+          {{utilsService.validationService.SUP_SHORT_CODE_REQ}}
+        </div>
+        <div class="message error-message"
+          *ngIf="!regForm.controls['shortCode'].hasError('required') && !regForm.controls['shortCode'].valid && regForm.controls['shortCode'].touched">
+          {{utilsService.validationService.SUP_SHORT_CODE_INVALID}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control required">
+      <label class="form-label">Supplier Type</label>
+      <div class="form-control-wrapper ">
+        <div class="radio radio-primary form-check-inline" *ngFor="let item of dropdown?.SupplierType; index as i">
+          <input type="radio" id="suppType-{{i}}" [name]="'supplierType'" [(ngModel)]="obj.supplierType"
+            [value]="item.value" formControlName="supplierType">
+          <label for="suppType-{{i}}">{{item.label}}</label>
+        </div>
+        <div class="message error-message"
+          *ngIf="regForm.controls['supplierType'].hasError('required') &&  regForm.controls['supplierType'].touched">
+          {{utilsService.validationService.SUP_TYPE_REQ}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Payment Person</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" [(ngModel)]="obj.paymentPerson"
+          formControlName="paymentPerson" type="text" placeholder="Enter Payment Person" class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['paymentPerson'].hasError('required') && !regForm.controls['paymentPerson'].valid && regForm.controls['paymentPerson'].touched">
+          {{utilsService.validationService.PAYMENT_PERSON_INVALID}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Accept Payment By</label>
+      <div class="form-control-wrapper ">
+        <input [maxlength]="utilsService.validationService.MAX_30" [(ngModel)]="obj.paymentBy"
+          formControlName="paymentBy" type="text" placeholder="Enter Accept Payment By" class="form-control">
+        <div class="message error-message"
+          *ngIf="!regForm.controls['paymentBy'].hasError('required') && !regForm.controls['paymentBy'].valid && regForm.controls['paymentBy'].touched">
+          {{utilsService.validationService.ACC_PAYMENT_BY_INVALID}}
+        </div>
+      </div>
+    </div>
+    <div class="form-group  form-group-inline-control ">
+      <label class="form-label">Document Upload<i class="th th-outline-info-circle ms-1"
+          [ngbTooltip]="utilsService.validationService.FILE_INFO" placement="bottom" container="body"
+          triggers="hover"></i></label>
+      <div class="form-control-wrapper ">
+        <button class="btn btn-fileupload btn-fileupload-white mb-3">
+          <i class="bi bi-upload"></i> Choose Document
+          <input #sup_aadhar (change)="onSelectFile($event);sup_aadhar.value=''" type="file" ref="{imageRef}" [multiple]="true"
+            accept="image/x-png,image/jpeg,image/jpg,.pdf">
+        </button>
+        <div class='attachments-upload-grid-container attachments-upload-grid-container2'>
+          <div class='attachments-upload-row'>
+            <div class='attachments-upload-col' *ngFor="let item of obj.supplierDoc; index as i">
+              <div class='card-attachments-upload'>
+                <div class='attachments-image' *ngIf="utilsService.isImage(item.fileName ? item.fileName : item.originalName)">
+                    <img (click)="openLink(item.formattedName, item.originalname)" *ngIf="!item.file"
+                        [src]="item.formattedName ? (utilsService.imgPath + item.formattedName) : null" alt="valamji" />
+                    <img (click)="openLink(null, item.originalname)" loading="lazy" *ngIf="item.file"
+                        [src]="item.originalname ? (item.originalname) : null" alt="valamji" />
+                </div>
+                <div (click)="openLink(item.formattedName, item.originalname)" class='attachments-image'
+                    *ngIf="utilsService.isDocument(item.fileName ? item.fileName : item.originalName)">
+                    <img src="assets/images/files/file-pdf.svg" alt="valamji" />
+                </div>
+                <div (click)="openLink(item.formattedName, item.originalname)" class='attachments-image'
+                    *ngIf="utilsService.isExcel(item.fileName ? item.fileName : item.originalName)">
+                    <img src="assets/images/files/file-excel.svg" alt="valamji" />
+                </div>
+                <div class="attachments-text" [ngbTooltip]="item.fileName ? item.fileName : item.originalName" placement="bottom"
+                    container="body" triggers="hover">
+                    <h6 class="file-name">{{item.fileName ? item.fileName : item.originalName}}</h6>
+                </div>
+                <button (click)="removeAttachment(i, item)" class="btn-close" variant="close"><i class='th th-close'></i></button>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
